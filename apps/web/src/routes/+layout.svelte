@@ -58,6 +58,12 @@
 
 <svelte:head>
 	<meta name="theme-color" content="#ffffff" />
+	<meta name="docs-package-manager-storage-key" content={contentUiDefaults.packageManager.storageKey} />
+	<meta name="docs-package-manager-default" content={contentUiDefaults.packageManager.default} />
+	<meta
+		name="docs-package-manager-enabled"
+		content={contentUiDefaults.packageManager.enabled.join(',')}
+	/>
 	<meta property="og:site_name" content={siteName} />
 	<meta property="og:locale" content="en_US" />
 	<meta name="twitter:card" content="summary_large_image" />
