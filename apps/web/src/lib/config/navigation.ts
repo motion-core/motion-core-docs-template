@@ -1,5 +1,6 @@
 import type { DeepPartial, SectionUiConfig } from '$lib/config/content-ui';
-import { Devices, Scan } from 'carbon-icons-svelte';
+import Devices from 'carbon-icons-svelte/lib/Devices.svelte';
+import Scan from 'carbon-icons-svelte/lib/Scan.svelte';
 import type { Component } from 'svelte';
 
 export type ContentSectionLink = {
