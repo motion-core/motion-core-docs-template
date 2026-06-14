@@ -97,7 +97,9 @@
 		headingOrder.clear();
 		pulsingDotIds = [];
 		if (typeof window !== 'undefined') {
-			pulseTimers.forEach((timer) => window.clearTimeout(timer));
+			pulseTimers.forEach((timer) => {
+				window.clearTimeout(timer);
+			});
 		}
 		pulseTimers.clear();
 		if (typeof window !== 'undefined' && pendingIndicatorFrame !== null) {
@@ -522,7 +524,9 @@
 		return () => {
 			container.removeEventListener('scroll', updateActive);
 			window.removeEventListener('resize', handleResize);
-			pulseTimers.forEach((timer) => window.clearTimeout(timer));
+			pulseTimers.forEach((timer) => {
+				window.clearTimeout(timer);
+			});
 			pulseTimers.clear();
 			pulsingDotIds = [];
 			lastIndicatorIds.clear();
@@ -673,7 +677,9 @@
 						>
 							<a
 								href={`#${heading.id}`}
-								onclick={() => pulseDot(heading.id)}
+								onclick={() => {
+									pulseDot(heading.id);
+								}}
 								class={cn(
 									'flex max-w-48 items-center gap-2 py-1 font-medium tracking-normal transition-[color] duration-150 ease-out',
 									isLinkHighlighted(heading.id)

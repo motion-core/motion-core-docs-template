@@ -284,11 +284,11 @@
 								style={`
 										--command-selected-top: ${selectedIndicatorTop.toString()}px;
 										--command-selected-height: ${selectedIndicatorHeight.toString()}px;
-										--command-selected-opacity: ${selectedIndicatorVisible ? 1 : 0};
+										--command-selected-opacity: ${selectedIndicatorVisible ? '1' : '0'};
 										--command-glow-left: ${selectedGlowLeft.toString()}px;
 										--command-glow-top: ${selectedGlowTop.toString()}px;
 										--command-glow-height: ${selectedGlowHeight.toString()}px;
-										--command-glow-opacity: ${selectedGlowVisible ? 1 : 0};
+										--command-glow-opacity: ${selectedGlowVisible ? '1' : '0'};
 									`}
 							>
 								{#each results as result, i (`${result.slug}${result.anchor ?? ''}${i.toString()}`)}

@@ -141,9 +141,9 @@
 					<div
 						class="tab-active-line pointer-events-none absolute bottom-0 left-0 z-10 h-0.5 transition-[transform,width] duration-150 ease-out"
 						style={`
-								width: ${activeIndicatorWidth}px;
-								transform: translateX(${activeIndicatorLeft}px);
-							`}
+									width: ${activeIndicatorWidth.toString()}px;
+									transform: translateX(${activeIndicatorLeft.toString()}px);
+								`}
 					></div>
 				{/if}
 

@@ -354,14 +354,14 @@
 			onmouseleave={hideHoverIndicator}
 			onfocusout={handleNavFocusOut}
 			style={`
-						--sidebar-hover-top: ${hoverIndicatorTop.toString()}px;
-						--sidebar-hover-height: ${hoverIndicatorHeight.toString()}px;
-						--sidebar-hover-opacity: ${hoverIndicatorVisible ? 1 : 0};
-						--sidebar-active-left: ${activeIndicatorLeft.toString()}px;
-						--sidebar-active-top: ${activeIndicatorTop.toString()}px;
-						--sidebar-active-height: ${activeIndicatorHeight.toString()}px;
-						--sidebar-active-opacity: ${activeIndicatorVisible ? 1 : 0};
-					`}
+							--sidebar-hover-top: ${hoverIndicatorTop.toString()}px;
+							--sidebar-hover-height: ${hoverIndicatorHeight.toString()}px;
+							--sidebar-hover-opacity: ${hoverIndicatorVisible ? '1' : '0'};
+							--sidebar-active-left: ${activeIndicatorLeft.toString()}px;
+							--sidebar-active-top: ${activeIndicatorTop.toString()}px;
+							--sidebar-active-height: ${activeIndicatorHeight.toString()}px;
+							--sidebar-active-opacity: ${activeIndicatorVisible ? '1' : '0'};
+						`}
 		>
 			{#each navigation as item (item.slug)}
 				{#if item.items?.length}
@@ -371,8 +371,12 @@
 							onclick={() => {
 								toggleGroup(item.slug);
 							}}
-							onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-							onfocus={(event) => showHoverIndicator(event.currentTarget)}
+							onmouseenter={(event) => {
+								showHoverIndicator(event.currentTarget);
+							}}
+							onfocus={(event) => {
+								showHoverIndicator(event.currentTarget);
+							}}
 							class={cn(
 								'relative z-10 flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out hover:text-foreground',
 								groupIsActive ? 'text-foreground' : 'text-foreground-muted'
@@ -394,8 +398,12 @@
 										<a
 											// @ts-expect-error arg cannot be cast as `resolve`s expected type
 											href={resolve(href)}
-											onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-											onfocus={(event) => showHoverIndicator(event.currentTarget)}
+											onmouseenter={(event) => {
+												showHoverIndicator(event.currentTarget);
+											}}
+											onfocus={(event) => {
+												showHoverIndicator(event.currentTarget);
+											}}
 											use:registerActiveChild={isActive}
 											class={cn(
 												'relative block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out',
@@ -417,8 +425,12 @@
 					<a
 						// @ts-expect-error arg cannot be cast as `resolve`s expected type
 						href={resolve(href)}
-						onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-						onfocus={(event) => showHoverIndicator(event.currentTarget)}
+						onmouseenter={(event) => {
+							showHoverIndicator(event.currentTarget);
+						}}
+						onfocus={(event) => {
+							showHoverIndicator(event.currentTarget);
+						}}
 						class={cn(
 							'relative z-10 block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-colors duration-150 ease-out',
 							isActive ? 'text-accent' : 'text-foreground-muted hover:text-foreground'
