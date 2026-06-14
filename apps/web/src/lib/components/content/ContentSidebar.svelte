@@ -319,7 +319,7 @@
 
 <aside class="flex h-full min-h-0 flex-col bg-background" aria-label={navigationLabel + ' sidebar'}>
 	{#if showBranding}
-		<a href={resolve('/')} class="mb-4 flex items-center gap-2">
+		<a href={resolve('/')} class="mb-4 flex items-center gap-2 p-4 pb-0 lg:p-0">
 			<span
 				class="inline-flex shrink-0 items-center text-accent [&>svg]:size-6 [&>svg]:fill-current"
 				aria-hidden="true"
