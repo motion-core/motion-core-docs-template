@@ -1,7 +1,9 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "motion-core-web",
-	"compatibility_date": "2025-09-27",
+	"name": "motion-core-docs-template",
+	"compatibility_date": "2026-06-14",
+	"workers_dev": true,
+	"preview_urls": true,
 	"observability": {
 		"enabled": true
 	},
