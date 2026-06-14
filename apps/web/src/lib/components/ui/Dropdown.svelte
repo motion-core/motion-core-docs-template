@@ -190,7 +190,7 @@
 		>
 			{#each items as item, i (item.value)}
 				{@const itemClass = cn(
-					'flex w-full items-start gap-3 rounded-xs px-3 py-1.5 text-left text-sm transition-colors',
+					'flex w-full items-start gap-3 rounded-xs px-3 py-1.5 text-left text-sm transition-colors duration-150 ease-out',
 					item.active
 						? 'bg-accent/10 text-accent'
 						: 'text-foreground-muted hover:bg-background-muted hover:text-foreground'
