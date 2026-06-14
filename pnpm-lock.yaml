@@ -11,9 +11,6 @@ importers:
       prettier-plugin-tailwindcss:
         specifier: ^0.7.2
         version: 0.7.4(prettier-plugin-svelte@3.5.2(prettier@3.8.3)(svelte@5.55.7(@typescript-eslint/types@8.59.3)))(prettier@3.8.3)
-      rehype-slug:
-        specifier: ^6.0.0
-        version: 6.0.0
 
   apps/web:
     dependencies:
@@ -90,6 +87,9 @@ importers:
       rehype-pretty-code:
         specifier: ^0.14.1
         version: 0.14.3(shiki@4.0.2)
+      rehype-slug:
+        specifier: ^6.0.0
+        version: 6.0.0
       shiki:
         specifier: ^4.0.1
         version: 4.0.2
