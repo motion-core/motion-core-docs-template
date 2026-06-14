@@ -237,9 +237,9 @@
 		<item.icon size={16} class="my-0.5 shrink-0" />
 	{/if}
 	<div class="min-w-0 flex-1">
-		<span class="mb-0.5 line-clamp-1">{item.label}</span>
+		<span class="mb-0.5 line-clamp-1 font-medium">{item.label}</span>
 		{#if item.description}
-			<div class="leading-[1em]">
+			<div class="leading-[1em] text-pretty">
 				<span class="text-xs text-foreground-muted">{item.description}</span>
 			</div>
 		{/if}
