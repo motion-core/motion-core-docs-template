@@ -4,11 +4,9 @@
 	import { cn } from '$lib/utils/cn';
 	import { page } from '$app/state';
 	import TableOfContents from 'carbon-icons-svelte/lib/TableOfContents.svelte';
+	import type { ContentTocHeading } from '$lib/content/sections';
 
-	type TocItem = {
-		id: string;
-		text: string;
-		level: number;
+	type TocItem = ContentTocHeading & {
 		element: HTMLElement;
 	};
 
@@ -28,6 +26,7 @@
 		emptyLabel?: string;
 		minViewportWidth?: number;
 		scrollContainerId?: string;
+		headings?: ContentTocHeading[];
 	};
 
 	const props = $props();
@@ -38,8 +37,10 @@
 	const emptyLabel = $derived((props as Props).emptyLabel ?? 'No headings');
 	const minViewportWidth = $derived((props as Props).minViewportWidth ?? 1280);
 	const scrollContainerId = $derived((props as Props).scrollContainerId ?? null);
+	const initialHeadings = $derived(normalizeHeadings((props as Props).headings));
 
-	let headings = $state<Omit<TocItem, 'element'>[]>([]);
+	let headings = $state<ContentTocHeading[]>([]);
+	const renderedHeadings = $derived(headings.length > 0 ? headings : initialHeadings);
 	let activeId = $state('');
 	let indicatorTop = $state(0);
 	let indicatorHeight = $state(0);
@@ -52,7 +53,7 @@
 	let lastPulsedRangeKey = '';
 	let viewportWidth = $state(0);
 	const tocViewportActive = $derived(viewportWidth >= minViewportWidth);
-	let collectTimer: ReturnType<typeof setTimeout> | null = null;
+	let collectFrame: number | null = null;
 	let collectCleanup: (() => void) | undefined;
 
 	const ACTIVE_OFFSET = 140;
@@ -84,8 +85,44 @@
 			.replace(/[^a-z0-9]+/g, '-')
 			.replace(/^-+|-+$/g, '');
 
-	function resetTocState() {
-		headings = [];
+	function normalizeHeadings(value?: ContentTocHeading[]) {
+		return Array.isArray(value)
+			? value.filter(
+					(heading): heading is ContentTocHeading =>
+						typeof heading.id === 'string' &&
+						heading.id.length > 0 &&
+						typeof heading.text === 'string' &&
+						heading.text.length > 0 &&
+						typeof heading.level === 'number'
+				)
+			: [];
+	}
+
+	function syncHeadingOrder(nextHeadings: ContentTocHeading[]) {
+		headingOrder.clear();
+		nextHeadings.forEach(({ id }, index) => {
+			headingOrder.set(id, index);
+		});
+	}
+
+	function applyHeadings(nextHeadings: ContentTocHeading[]) {
+		headings = nextHeadings;
+		syncHeadingOrder(nextHeadings);
+		activeId = nextHeadings[0]?.id ?? '';
+		lineHeight = 0;
+		indicatorTop = 0;
+		indicatorHeight = 0;
+		indicatorBottom = 0;
+		indicatorRange = null;
+		lastPulsedRangeKey = '';
+		lastIndicatorIds.clear();
+	}
+
+	function resetTocState(options: { clearHeadings?: boolean } = {}) {
+		if (options.clearHeadings ?? true) {
+			headings = [];
+			headingOrder.clear();
+		}
 		activeId = '';
 		lineHeight = 0;
 		indicatorTop = 0;
@@ -94,7 +131,6 @@
 		indicatorRange = null;
 		lastPulsedRangeKey = '';
 		lastIndicatorIds.clear();
-		headingOrder.clear();
 		pulsingDotIds = [];
 		if (typeof window !== 'undefined') {
 			pulseTimers.forEach((timer) => {
@@ -106,6 +142,10 @@
 			window.cancelAnimationFrame(pendingIndicatorFrame);
 			pendingIndicatorFrame = null;
 		}
+	}
+
+	function syncInitialHeadings() {
+		applyHeadings(initialHeadings);
 	}
 
 	function pulseDot(id: string) {
@@ -157,10 +197,10 @@
 	}
 
 	function clearCollectionWork() {
-		if (collectTimer) {
-			clearTimeout(collectTimer);
-			collectTimer = null;
+		if (typeof window !== 'undefined' && collectFrame !== null) {
+			window.cancelAnimationFrame(collectFrame);
 		}
+		collectFrame = null;
 
 		collectCleanup?.();
 		collectCleanup = undefined;
@@ -365,12 +405,7 @@
 		});
 	}
 
-	function collectHeadings() {
-		if (typeof document === 'undefined' || !tocViewportActive) {
-			resetTocState();
-			return undefined;
-		}
-
+	function collectDomHeadings(): TocItem[] {
 		const slugCounts = new SvelteMap<string, number>();
 		const usedIds = new SvelteSet<string>();
 		const nodeList = Array.from(document.querySelectorAll(selector)).filter(
@@ -427,13 +462,30 @@
 			});
 		}
 
-		headingOrder.clear();
-		parsed.forEach(({ id }, index) => {
-			headingOrder.set(id, index);
+		return parsed;
+	}
+
+	function resolveInitialHeadingElements(): TocItem[] {
+		if (initialHeadings.length === 0) return [];
+
+		const parsed = initialHeadings.flatMap((heading): TocItem[] => {
+			const element = document.getElementById(heading.id);
+			return element instanceof HTMLElement ? [{ ...heading, element }] : [];
 		});
 
-		headings = parsed.map(({ element: _element, ...rest }) => rest);
-		activeId = parsed[0]?.id ?? '';
+		return parsed.length === initialHeadings.length ? parsed : [];
+	}
+
+	function collectHeadings() {
+		if (typeof document === 'undefined' || !tocViewportActive) {
+			resetTocState({ clearHeadings: false });
+			return undefined;
+		}
+
+		const initialParsed = resolveInitialHeadingElements();
+		const parsed = initialParsed.length > 0 ? initialParsed : collectDomHeadings();
+
+		applyHeadings(parsed.map(({ element: _element, ...rest }) => rest));
 
 		lineHeight = 0;
 		indicatorTop = 0;
@@ -498,19 +550,7 @@
 		const container = getScrollContainer();
 
 		if (parsed.length > 0) {
-			const isWindow = container === window;
-			const scrollY = isWindow ? window.scrollY : (container as HTMLElement).scrollTop;
-
-			if (scrollY < ACTIVE_OFFSET) {
-				activeId = parsed[0].id;
-				const initialRange: IndicatorRange = {
-					startId: activeId,
-					endId: activeId
-				};
-				scheduleIndicatorUpdate(initialRange);
-			} else {
-				updateActive();
-			}
+			updateActive();
 		}
 
 		const handleResize = () => {
@@ -564,16 +604,17 @@
 
 		const run = () => {
 			clearCollectionWork();
+			syncInitialHeadings();
 
 			if (!currentDeps.active) {
-				resetTocState();
+				resetTocState({ clearHeadings: false });
 				return;
 			}
 
-			collectTimer = setTimeout(() => {
-				collectTimer = null;
+			collectFrame = window.requestAnimationFrame(() => {
+				collectFrame = null;
 				collectCleanup = collectHeadings();
-			}, 50);
+			});
 		};
 
 		run();
@@ -630,7 +671,7 @@
 		selector
 	}))}
 >
-	{#if headings.length > 0}
+	{#if renderedHeadings.length > 0}
 		<nav aria-label={title}>
 			<div
 				class="mb-2 flex items-center gap-2 text-xs font-medium tracking-wide text-foreground-muted/70 uppercase"
@@ -670,7 +711,7 @@
 					class="relative flex flex-col text-sm"
 					{@attach fromAction(observeLinksWrapper, () => tocViewportActive)}
 				>
-					{#each headings as heading (heading.id)}
+					{#each renderedHeadings as heading (heading.id)}
 						<li
 							class="transition-colors duration-150 ease-out"
 							style={`padding-left: ${((heading.level - 2) * 12).toString()}px`}

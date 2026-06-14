@@ -251,6 +251,7 @@
 					<div class="min-h-0 flex-1">
 						<TableOfContents
 							selector={tocSelector}
+							headings={data.tocHeadings}
 							title={sectionUi.toc.title}
 							emptyLabel={sectionUi.toc.emptyLabel}
 							minViewportWidth={sectionUi.toc.minViewportWidth}
