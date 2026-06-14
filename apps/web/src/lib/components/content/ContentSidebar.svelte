@@ -46,7 +46,7 @@
 	);
 	const currentHash = $derived(page.url.hash);
 
-	let expandedGroupOverrides = $state<Record<string, boolean | undefined>>({});
+	let expandedGroups = $state<Partial<Record<string, boolean>>>({});
 	let navElement = $state<HTMLElement | null>(null);
 	let hoverIndicatorTop = $state(0);
 	let hoverIndicatorHeight = $state(0);
@@ -61,6 +61,8 @@
 	let pendingHoverRestoreFrame: number | null = null;
 	let pendingActiveIndicatorFrame: number | null = null;
 	let activeIndicatorFollowFrame: number | null = null;
+	let activeIndicatorRevealFrame: number | null = null;
+	let lastAutoExpandedPath = '';
 
 	function normalizePath(pathname: string) {
 		return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
@@ -100,28 +102,16 @@
 		return item.items?.some((child) => itemMatchesCurrentPath(child)) ?? false;
 	}
 
-	const autoExpandedGroups = $derived.by<Record<string, boolean | undefined>>(() => {
-		const expanded: Record<string, boolean> = {};
-		for (const item of navigation) {
-			if (item.items?.length) {
-				expanded[item.slug] = item.items.some((child) => itemMatchesCurrentPath(child));
-			}
-		}
-		return expanded;
-	});
-
 	function isGroupActive(slug: string) {
-		const override = expandedGroupOverrides[slug];
-		if (override !== undefined) return override;
+		const explicit = expandedGroups[slug];
+		if (explicit !== undefined) return explicit;
 
-		const auto = autoExpandedGroups[slug];
-		if (auto !== undefined) return auto;
-
-		return false;
+		const group = navigation.find((item) => item.slug === slug);
+		return group?.items?.some((child) => itemMatchesCurrentPath(child)) ?? false;
 	}
 
 	function toggleGroup(slug: string) {
-		expandedGroupOverrides[slug] = !isGroupActive(slug);
+		expandedGroups[slug] = !isGroupActive(slug);
 		followActiveIndicatorLayoutShift();
 	}
 
@@ -259,17 +249,63 @@
 		activeIndicatorFollowFrame = window.requestAnimationFrame(follow);
 	}
 
+	function revealActiveIndicatorWithoutMotion() {
+		if (typeof window === 'undefined') {
+			updateActiveIndicator();
+			return;
+		}
+
+		if (activeIndicatorFollowFrame !== null) {
+			scheduleActiveIndicatorUpdate();
+			return;
+		}
+
+		if (activeIndicatorRevealFrame !== null) {
+			window.cancelAnimationFrame(activeIndicatorRevealFrame);
+		}
+
+		activeIndicatorFollowsLayout = true;
+		updateActiveIndicator();
+
+		activeIndicatorRevealFrame = window.requestAnimationFrame(() => {
+			activeIndicatorRevealFrame = window.requestAnimationFrame(() => {
+				activeIndicatorRevealFrame = null;
+				if (activeIndicatorFollowFrame === null) {
+					activeIndicatorFollowsLayout = false;
+				}
+			});
+		});
+	}
+
+	function activateChildIndicator(node: HTMLElement) {
+		const shouldRevealWithoutMotion = !activeIndicatorVisible;
+		activeChildElement = node;
+
+		if (shouldRevealWithoutMotion) {
+			revealActiveIndicatorWithoutMotion();
+			return;
+		}
+
+		if (typeof window !== 'undefined' && activeIndicatorRevealFrame !== null) {
+			window.cancelAnimationFrame(activeIndicatorRevealFrame);
+			activeIndicatorRevealFrame = null;
+			if (activeIndicatorFollowFrame === null) {
+				activeIndicatorFollowsLayout = false;
+			}
+		}
+
+		scheduleActiveIndicatorUpdate();
+	}
+
 	function registerActiveChild(node: HTMLElement, isActive: boolean) {
 		if (isActive) {
-			activeChildElement = node;
-			scheduleActiveIndicatorUpdate();
+			activateChildIndicator(node);
 		}
 
 		return {
 			update(nextIsActive: boolean) {
 				if (nextIsActive) {
-					activeChildElement = node;
-					scheduleActiveIndicatorUpdate();
+					activateChildIndicator(node);
 				} else if (activeChildElement === node) {
 					activeChildElement = null;
 					scheduleActiveIndicatorUpdate();
@@ -286,11 +322,28 @@
 
 	$effect(() => {
 		const path = currentPath;
+		void path;
+
+		if (lastAutoExpandedPath === path) return;
+
+		for (const item of navigation) {
+			if (item.items?.length) {
+				const isChildActive = item.items.some((child) => contentHref(child.slug) === currentPath);
+				if (isChildActive && expandedGroups[item.slug] !== true) {
+					expandedGroups[item.slug] = true;
+					followActiveIndicatorLayoutShift();
+				}
+			}
+		}
+
+		lastAutoExpandedPath = path;
+	});
+
+	$effect(() => {
+		const path = currentPath;
 		const hash = currentHash;
-		const groups = autoExpandedGroups;
 		void path;
 		void hash;
-		void groups;
 
 		scheduleHoverIndicatorRestore();
 		scheduleActiveIndicatorUpdate();
@@ -312,6 +365,7 @@
 			if (activeIndicatorFollowFrame !== null) {
 				window.cancelAnimationFrame(activeIndicatorFollowFrame);
 				activeIndicatorFollowFrame = null;
+				activeIndicatorFollowsLayout = false;
 			}
 		};
 	});
