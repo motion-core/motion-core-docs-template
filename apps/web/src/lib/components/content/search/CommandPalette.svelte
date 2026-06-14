@@ -238,7 +238,7 @@
 		}}
 	>
 		<div
-			class="relative w-full max-w-164 transform-gpu rounded-lg bg-background card"
+			class="relative w-full max-w-164 transform-gpu rounded-lg bg-background shadow-2xl card"
 			role="document"
 			transition:scale={{
 				duration: 300,

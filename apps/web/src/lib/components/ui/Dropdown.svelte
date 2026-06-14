@@ -184,7 +184,7 @@
 
 	{#if isOpen}
 		<div
-			class="absolute z-50 mt-1 flex min-w-full flex-col gap-1 rounded-sm bg-background p-1 card"
+			class="absolute z-50 mt-1 flex min-w-full flex-col gap-1 rounded-sm bg-background p-1 shadow-2xl card"
 			role="listbox"
 			transition:popTransition
 		>
