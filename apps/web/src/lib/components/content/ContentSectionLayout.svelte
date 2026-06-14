@@ -23,15 +23,20 @@
 	};
 
 	const DEFAULT_GRID_CLASS_BASE =
-		'flex size-full min-w-0 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-4 lg:p-4 xl:justify-center';
-	const DEFAULT_GRID_CLASS_WITH_ASIDE = 'xl:grid-cols-[20rem_minmax(0,56rem)_16rem]';
+		'relative flex size-full min-w-0 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-4 lg:p-4';
+	const DEFAULT_GRID_CLASS_WITH_ASIDE = '';
 	const DEFAULT_CONTENT_WRAPPER_CLASS_BASE =
-		'inset-shadow relative mx-auto h-full w-full min-w-0 overflow-hidden border border-border bg-background-inset pt-12 lg:max-h-[calc(100dvh-2rem)] lg:overflow-visible lg:rounded-xl lg:pt-0';
-	const DEFAULT_CONTENT_WRAPPER_CLASS_WITH_ASIDE = 'max-w-4xl';
-	const DEFAULT_SCROLL_AREA_CLASS_BASE = 'mx-auto size-full lg:max-h-[calc(100dvh-2rem)]';
-	const DEFAULT_SCROLL_AREA_CLASS_NO_ASIDE = 'flex min-w-0';
-	const DEFAULT_SCROLL_VIEWPORT_CLASS_BASE = 'lg:rounded-xl overscroll-none flex flex-col';
+		'inset-shadow relative h-full w-full min-w-0 overflow-hidden border border-border bg-background-inset pt-12 lg:grid lg:max-h-[calc(100dvh-2rem)] lg:grid-cols-[minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:overflow-visible lg:rounded-xl lg:pt-0';
+	const DEFAULT_CONTENT_WRAPPER_CLASS_WITH_ASIDE =
+		'xl:grid-cols-[minmax(0,1fr)_14rem_2rem] 2xl:grid-cols-[minmax(0,52rem)_minmax(0,1fr)_14rem_2rem]';
+	const DEFAULT_SCROLL_AREA_CLASS_BASE =
+		'h-full w-full min-w-0 lg:row-start-1 lg:max-h-[calc(100dvh-2rem)]';
+	const DEFAULT_SCROLL_AREA_CLASS_NO_ASIDE = '';
+	const DEFAULT_SCROLL_AREA_CLASS_WITH_ASIDE = 'xl:col-start-1 xl:col-end-4 2xl:col-end-5';
+	const DEFAULT_SCROLL_VIEWPORT_CLASS_BASE = 'rounded-lg overscroll-none flex flex-col';
 	const DEFAULT_SCROLL_VIEWPORT_CLASS_PADDED = 'gap-8 px-4 py-8 lg:px-8';
+	const DEFAULT_SCROLL_VIEWPORT_CLASS_PADDED_WITH_ASIDE =
+		'max-w-[54rem] xl:max-w-[calc(100%-18rem)] 2xl:max-w-[54rem]';
 	const DEFAULT_SCROLL_VIEWPORT_CLASS_COMPACT = 'h-full gap-6';
 	const DEFAULT_SCROLL_VIEWPORT_STYLE =
 		'mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent);';
@@ -85,7 +90,9 @@
 		scrollAreaClass ??
 			[
 				DEFAULT_SCROLL_AREA_CLASS_BASE,
-				resolvedShowAside ? null : DEFAULT_SCROLL_AREA_CLASS_NO_ASIDE
+				resolvedShowAside
+					? DEFAULT_SCROLL_AREA_CLASS_WITH_ASIDE
+					: DEFAULT_SCROLL_AREA_CLASS_NO_ASIDE
 			]
 				.filter(Boolean)
 				.join(' ')
@@ -95,7 +102,12 @@
 			[
 				DEFAULT_SCROLL_VIEWPORT_CLASS_BASE,
 				innerViewportStyle
-					? DEFAULT_SCROLL_VIEWPORT_CLASS_PADDED
+					? [
+							DEFAULT_SCROLL_VIEWPORT_CLASS_PADDED,
+							resolvedShowAside ? DEFAULT_SCROLL_VIEWPORT_CLASS_PADDED_WITH_ASIDE : null
+						]
+							.filter(Boolean)
+							.join(' ')
 					: DEFAULT_SCROLL_VIEWPORT_CLASS_COMPACT
 			]
 				.filter(Boolean)
@@ -237,10 +249,10 @@
 			>
 				{@render main()}
 			</ScrollArea>
-		</div>
 
-		{#if aside && resolvedShowAside}
-			{@render aside()}
-		{/if}
+			{#if aside && resolvedShowAside}
+				{@render aside()}
+			{/if}
+		</div>
 	</div>
 </main>
