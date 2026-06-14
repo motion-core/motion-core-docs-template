@@ -8,6 +8,7 @@
 	import ScrollArea from '$lib/components/ui/ScrollArea.svelte';
 	import { type SectionUiConfig } from '$lib/config/content-ui';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
+	import { cn } from '$lib/utils/cn';
 
 	type SidebarConfig = {
 		navigation: ContentItem[];
@@ -23,15 +24,22 @@
 	};
 
 	const DEFAULT_GRID_CLASS_BASE =
-		'flex size-full min-w-0 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-4 lg:p-4 xl:justify-center';
-	const DEFAULT_GRID_CLASS_WITH_ASIDE = 'xl:grid-cols-[20rem_minmax(0,56rem)_16rem]';
+		'relative flex size-full min-h-0 min-w-0 lg:grid lg:grid-cols-[21rem_minmax(0,1fr)]';
+	const DEFAULT_GRID_CLASS_WITH_ASIDE = '';
+	const DEFAULT_SIDEBAR_SHELL_CLASS = 'hidden min-h-0 lg:block lg:h-full lg:p-4 lg:pr-0';
+	const DEFAULT_CONTENT_SHELL_CLASS =
+		'flex h-full min-h-0 w-full min-w-0 flex-1 lg:pt-2 lg:pr-2 lg:pb-2 lg:pl-4';
 	const DEFAULT_CONTENT_WRAPPER_CLASS_BASE =
-		'inset-shadow relative mx-auto h-full w-full min-w-0 overflow-hidden border border-border bg-background-inset pt-12 lg:max-h-[calc(100dvh-2rem)] lg:overflow-visible lg:rounded-xl lg:pt-0';
-	const DEFAULT_CONTENT_WRAPPER_CLASS_WITH_ASIDE = 'max-w-4xl';
-	const DEFAULT_SCROLL_AREA_CLASS_BASE = 'mx-auto size-full lg:max-h-[calc(100dvh-2rem)]';
-	const DEFAULT_SCROLL_AREA_CLASS_NO_ASIDE = 'flex min-w-0';
-	const DEFAULT_SCROLL_VIEWPORT_CLASS_BASE = 'lg:rounded-xl overscroll-none flex flex-col';
+		'inset-shadow relative h-full max-h-full min-h-0 w-full min-w-0 overflow-hidden border border-border bg-background-inset pt-12 lg:grid lg:grid-cols-[minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:overflow-visible lg:rounded-xl lg:pt-0';
+	const DEFAULT_CONTENT_WRAPPER_CLASS_WITH_ASIDE =
+		'xl:grid-cols-[minmax(0,1fr)_14rem_2rem] 2xl:grid-cols-[minmax(0,52rem)_minmax(0,1fr)_14rem_2rem]';
+	const DEFAULT_SCROLL_AREA_CLASS_BASE = 'h-full max-h-full min-h-0 w-full min-w-0 lg:row-start-1';
+	const DEFAULT_SCROLL_AREA_CLASS_NO_ASIDE = '';
+	const DEFAULT_SCROLL_AREA_CLASS_WITH_ASIDE = 'xl:col-start-1 xl:col-end-4 2xl:col-end-5';
+	const DEFAULT_SCROLL_VIEWPORT_CLASS_BASE = 'rounded-lg overscroll-none flex flex-col';
 	const DEFAULT_SCROLL_VIEWPORT_CLASS_PADDED = 'gap-8 px-4 py-8 lg:px-8';
+	const DEFAULT_SCROLL_VIEWPORT_CLASS_PADDED_WITH_ASIDE =
+		'max-w-[54rem] xl:max-w-[calc(100%-18rem)] 2xl:max-w-[54rem]';
 	const DEFAULT_SCROLL_VIEWPORT_CLASS_COMPACT = 'h-full gap-6';
 	const DEFAULT_SCROLL_VIEWPORT_STYLE =
 		'mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent);';
@@ -67,39 +75,35 @@
 
 	const resolvedShowAside = $derived(showAside && Boolean(aside));
 	const resolvedGridClass = $derived(
-		gridClass ??
-			[DEFAULT_GRID_CLASS_BASE, resolvedShowAside ? DEFAULT_GRID_CLASS_WITH_ASIDE : null]
-				.filter(Boolean)
-				.join(' ')
+		gridClass ?? cn(DEFAULT_GRID_CLASS_BASE, resolvedShowAside && DEFAULT_GRID_CLASS_WITH_ASIDE)
 	);
 	const resolvedContentWrapperClass = $derived(
 		contentWrapperClass ??
-			[
+			cn(
 				DEFAULT_CONTENT_WRAPPER_CLASS_BASE,
-				resolvedShowAside ? DEFAULT_CONTENT_WRAPPER_CLASS_WITH_ASIDE : null
-			]
-				.filter(Boolean)
-				.join(' ')
+				resolvedShowAside && DEFAULT_CONTENT_WRAPPER_CLASS_WITH_ASIDE
+			)
 	);
 	const resolvedScrollAreaClass = $derived(
 		scrollAreaClass ??
-			[
+			cn(
 				DEFAULT_SCROLL_AREA_CLASS_BASE,
-				resolvedShowAside ? null : DEFAULT_SCROLL_AREA_CLASS_NO_ASIDE
-			]
-				.filter(Boolean)
-				.join(' ')
+				resolvedShowAside
+					? DEFAULT_SCROLL_AREA_CLASS_WITH_ASIDE
+					: DEFAULT_SCROLL_AREA_CLASS_NO_ASIDE
+			)
 	);
 	const resolvedScrollViewportClass = $derived(
 		scrollViewportClass ??
-			[
+			cn(
 				DEFAULT_SCROLL_VIEWPORT_CLASS_BASE,
 				innerViewportStyle
-					? DEFAULT_SCROLL_VIEWPORT_CLASS_PADDED
+					? cn(
+							DEFAULT_SCROLL_VIEWPORT_CLASS_PADDED,
+							resolvedShowAside && DEFAULT_SCROLL_VIEWPORT_CLASS_PADDED_WITH_ASIDE
+						)
 					: DEFAULT_SCROLL_VIEWPORT_CLASS_COMPACT
-			]
-				.filter(Boolean)
-				.join(' ')
+			)
 	);
 	const resolvedScrollViewportStyle = $derived(
 		scrollViewportStyle ?? (innerViewportStyle ? DEFAULT_SCROLL_VIEWPORT_STYLE : undefined)
@@ -212,7 +216,7 @@
 	/>
 
 	<div class={resolvedGridClass}>
-		<div class="hidden lg:block">
+		<div class={DEFAULT_SIDEBAR_SHELL_CLASS}>
 			<ContentSidebar
 				{navigation}
 				{navigationLabel}
@@ -227,20 +231,22 @@
 			/>
 		</div>
 
-		<div class={resolvedContentWrapperClass}>
-			<ScrollArea
-				mode="vertical"
-				id={scrollContainerId}
-				class={resolvedScrollAreaClass}
-				viewportClass={resolvedScrollViewportClass}
-				viewportStyle={resolvedScrollViewportStyle}
-			>
-				{@render main()}
-			</ScrollArea>
-		</div>
+		<div class={DEFAULT_CONTENT_SHELL_CLASS}>
+			<div class={resolvedContentWrapperClass}>
+				<ScrollArea
+					mode="vertical"
+					id={scrollContainerId}
+					class={resolvedScrollAreaClass}
+					viewportClass={resolvedScrollViewportClass}
+					viewportStyle={resolvedScrollViewportStyle}
+				>
+					{@render main()}
+				</ScrollArea>
 
-		{#if aside && resolvedShowAside}
-			{@render aside()}
-		{/if}
+				{#if aside && resolvedShowAside}
+					{@render aside()}
+				{/if}
+			</div>
+		</div>
 	</div>
 </main>

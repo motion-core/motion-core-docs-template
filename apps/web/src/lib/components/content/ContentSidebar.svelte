@@ -44,8 +44,23 @@
 	const currentPath = $derived(
 		page.url.pathname.length > 1 ? page.url.pathname.replace(/\/+$/, '') : page.url.pathname
 	);
+	const currentHash = $derived(page.url.hash);
 
 	let expandedGroupOverrides = $state<Record<string, boolean | undefined>>({});
+	let navElement = $state<HTMLElement | null>(null);
+	let hoverIndicatorTop = $state(0);
+	let hoverIndicatorHeight = $state(0);
+	let hoverIndicatorVisible = $state(false);
+	let hoveredElement: HTMLElement | null = null;
+	let activeIndicatorLeft = $state(0);
+	let activeIndicatorTop = $state(0);
+	let activeIndicatorHeight = $state(0);
+	let activeIndicatorVisible = $state(false);
+	let activeIndicatorFollowsLayout = $state(false);
+	let activeChildElement: HTMLElement | null = null;
+	let pendingHoverRestoreFrame: number | null = null;
+	let pendingActiveIndicatorFrame: number | null = null;
+	let activeIndicatorFollowFrame: number | null = null;
 
 	function normalizePath(pathname: string) {
 		return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
@@ -107,12 +122,204 @@
 
 	function toggleGroup(slug: string) {
 		expandedGroupOverrides[slug] = !isGroupActive(slug);
+		followActiveIndicatorLayoutShift();
 	}
+
+	const getGroupSlideDuration = (node: Element) => {
+		const height = Math.max(0, node.scrollHeight);
+		return Math.min(420, Math.max(160, height / 1.2));
+	};
+	const groupSlide = (node: Element) => slide(node, { duration: getGroupSlideDuration(node) });
+
+	function showHoverIndicator(node: HTMLElement) {
+		if (!navElement) return;
+
+		hoveredElement = node;
+		const navRect = navElement.getBoundingClientRect();
+		const nodeRect = node.getBoundingClientRect();
+
+		hoverIndicatorTop = nodeRect.top - navRect.top;
+		hoverIndicatorHeight = nodeRect.height;
+		hoverIndicatorVisible = true;
+	}
+
+	function hideHoverIndicator() {
+		hoveredElement = null;
+		hoverIndicatorVisible = false;
+	}
+
+	function restoreHoverIndicator() {
+		if (typeof document === 'undefined' || !navElement) return;
+
+		const focusedElement =
+			document.activeElement instanceof HTMLElement && navElement.contains(document.activeElement)
+				? document.activeElement
+				: null;
+		const hoveredTarget =
+			hoveredElement?.isConnected &&
+			navElement.contains(hoveredElement) &&
+			hoveredElement.matches(':hover')
+				? hoveredElement
+				: Array.from(navElement.querySelectorAll<HTMLElement>('a[href], button')).find((node) =>
+						node.matches(':hover')
+					);
+		const target = hoveredTarget ?? focusedElement;
+
+		if (target) {
+			showHoverIndicator(target);
+		}
+	}
+
+	function scheduleHoverIndicatorRestore() {
+		if (typeof window === 'undefined') {
+			restoreHoverIndicator();
+			return;
+		}
+
+		if (pendingHoverRestoreFrame !== null) {
+			window.cancelAnimationFrame(pendingHoverRestoreFrame);
+		}
+
+		pendingHoverRestoreFrame = window.requestAnimationFrame(() => {
+			pendingHoverRestoreFrame = null;
+			restoreHoverIndicator();
+		});
+	}
+
+	function handleNavFocusOut(event: FocusEvent) {
+		if (!navElement) return;
+		if (event.relatedTarget instanceof Node && navElement.contains(event.relatedTarget)) return;
+		hideHoverIndicator();
+	}
+
+	function updateActiveIndicator() {
+		if (!navElement || !activeChildElement) {
+			activeIndicatorVisible = false;
+			return;
+		}
+
+		const navRect = navElement.getBoundingClientRect();
+		const nodeRect = activeChildElement.getBoundingClientRect();
+		const groupPanel = activeChildElement.closest('[data-sidebar-group-panel]');
+		const clipRect =
+			groupPanel instanceof HTMLElement ? groupPanel.getBoundingClientRect() : nodeRect;
+		const visibleTop = Math.max(nodeRect.top, clipRect.top);
+		const visibleBottom = Math.min(nodeRect.bottom, clipRect.bottom);
+		const visibleHeight = Math.max(0, visibleBottom - visibleTop);
+
+		activeIndicatorLeft = nodeRect.left - navRect.left - 8;
+		activeIndicatorTop = visibleTop - navRect.top;
+		activeIndicatorHeight = visibleHeight;
+		activeIndicatorVisible = visibleHeight > 0;
+	}
+
+	function scheduleActiveIndicatorUpdate() {
+		if (typeof window === 'undefined') {
+			updateActiveIndicator();
+			return;
+		}
+
+		if (pendingActiveIndicatorFrame !== null) {
+			window.cancelAnimationFrame(pendingActiveIndicatorFrame);
+		}
+
+		pendingActiveIndicatorFrame = window.requestAnimationFrame(() => {
+			pendingActiveIndicatorFrame = null;
+			updateActiveIndicator();
+		});
+	}
+
+	function followActiveIndicatorLayoutShift() {
+		if (typeof window === 'undefined') {
+			updateActiveIndicator();
+			return;
+		}
+
+		if (activeIndicatorFollowFrame !== null) {
+			window.cancelAnimationFrame(activeIndicatorFollowFrame);
+		}
+
+		activeIndicatorFollowsLayout = true;
+		const startedAt = window.performance.now();
+		const duration = 460;
+
+		const follow = (now: number) => {
+			updateActiveIndicator();
+
+			if (now - startedAt < duration) {
+				activeIndicatorFollowFrame = window.requestAnimationFrame(follow);
+				return;
+			}
+
+			activeIndicatorFollowFrame = null;
+			activeIndicatorFollowsLayout = false;
+			scheduleActiveIndicatorUpdate();
+		};
+
+		activeIndicatorFollowFrame = window.requestAnimationFrame(follow);
+	}
+
+	function registerActiveChild(node: HTMLElement, isActive: boolean) {
+		if (isActive) {
+			activeChildElement = node;
+			scheduleActiveIndicatorUpdate();
+		}
+
+		return {
+			update(nextIsActive: boolean) {
+				if (nextIsActive) {
+					activeChildElement = node;
+					scheduleActiveIndicatorUpdate();
+				} else if (activeChildElement === node) {
+					activeChildElement = null;
+					scheduleActiveIndicatorUpdate();
+				}
+			},
+			destroy() {
+				if (activeChildElement === node) {
+					activeChildElement = null;
+					scheduleActiveIndicatorUpdate();
+				}
+			}
+		};
+	}
+
+	$effect(() => {
+		const path = currentPath;
+		const hash = currentHash;
+		const groups = autoExpandedGroups;
+		void path;
+		void hash;
+		void groups;
+
+		scheduleHoverIndicatorRestore();
+		scheduleActiveIndicatorUpdate();
+
+		if (typeof window === 'undefined') return;
+
+		window.addEventListener('resize', scheduleActiveIndicatorUpdate);
+
+		return () => {
+			window.removeEventListener('resize', scheduleActiveIndicatorUpdate);
+			if (pendingActiveIndicatorFrame !== null) {
+				window.cancelAnimationFrame(pendingActiveIndicatorFrame);
+				pendingActiveIndicatorFrame = null;
+			}
+			if (pendingHoverRestoreFrame !== null) {
+				window.cancelAnimationFrame(pendingHoverRestoreFrame);
+				pendingHoverRestoreFrame = null;
+			}
+			if (activeIndicatorFollowFrame !== null) {
+				window.cancelAnimationFrame(activeIndicatorFollowFrame);
+				activeIndicatorFollowFrame = null;
+			}
+		};
+	});
 </script>
 
 <aside class="flex h-full min-h-0 flex-col bg-background" aria-label={navigationLabel + ' sidebar'}>
 	{#if showBranding}
-		<a href={resolve('/')} class="mb-4 flex items-center gap-2">
+		<a href={resolve('/')} class="mb-4 flex items-center gap-2 p-4 pb-0 lg:p-0">
 			<span
 				class="inline-flex shrink-0 items-center text-accent [&>svg]:size-6 [&>svg]:fill-current"
 				aria-hidden="true"
@@ -139,58 +346,94 @@
 		viewportClass="px-4 py-4 lg:px-0 min-h-0"
 		viewportStyle="mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent);"
 	>
-		<nav class="flex flex-col space-y-1" aria-label={navigationLabel}>
+		<nav
+			class="sidebar-nav relative flex flex-col gap-1"
+			class:sidebar-nav-layout-shift={activeIndicatorFollowsLayout}
+			aria-label={navigationLabel}
+			bind:this={navElement}
+			onmouseleave={hideHoverIndicator}
+			onfocusout={handleNavFocusOut}
+			style={`
+							--sidebar-hover-top: ${hoverIndicatorTop.toString()}px;
+							--sidebar-hover-height: ${hoverIndicatorHeight.toString()}px;
+							--sidebar-hover-opacity: ${hoverIndicatorVisible ? '1' : '0'};
+							--sidebar-active-left: ${activeIndicatorLeft.toString()}px;
+							--sidebar-active-top: ${activeIndicatorTop.toString()}px;
+							--sidebar-active-height: ${activeIndicatorHeight.toString()}px;
+							--sidebar-active-opacity: ${activeIndicatorVisible ? '1' : '0'};
+						`}
+		>
 			{#each navigation as item (item.slug)}
 				{#if item.items?.length}
 					{@const groupIsActive = isGroupActive(item.slug)}
-					<button
-						onclick={() => {
-							toggleGroup(item.slug);
-						}}
-						class={cn(
-							'flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-all duration-150 ease-out hover:bg-background-muted hover:text-foreground',
-							groupIsActive ? 'text-foreground' : 'text-foreground-muted'
-						)}
-					>
-						<span>{item.name}</span>
-						<ChevronRight
-							class={cn('size-4 transition-transform duration-150', groupIsActive && 'rotate-90')}
-						/>
-					</button>
-					{#if groupIsActive}
-						<div
-							transition:slide={{ duration: 220 }}
-							class="relative flex flex-col gap-1 overflow-hidden pl-5 before:absolute before:top-1 before:bottom-1 before:left-3 before:w-px before:bg-border"
+					<div class="flex flex-col">
+						<button
+							onclick={() => {
+								toggleGroup(item.slug);
+							}}
+							onmouseenter={(event) => {
+								showHoverIndicator(event.currentTarget);
+							}}
+							onfocus={(event) => {
+								showHoverIndicator(event.currentTarget);
+							}}
+							class={cn(
+								'relative z-10 flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out hover:text-foreground',
+								groupIsActive ? 'text-foreground' : 'text-foreground-muted'
+							)}
 						>
-							{#each item.items as child (child.slug)}
-								{@const href = contentHref(child.slug)}
-								{@const isActive = currentPath === href}
-								<a
-									// @ts-expect-error arg cannot be cast as `resolve`s expected type
-									href={resolve(href)}
-									class={cn(
-										'block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-all duration-150 ease-out',
-										isActive
-											? 'bg-accent/10 text-accent'
-											: 'text-foreground-muted hover:bg-background-muted hover:text-foreground'
-									)}
+							<span>{item.name}</span>
+							<ChevronRight
+								class={cn('size-4 transition-transform duration-150', groupIsActive && 'rotate-90')}
+							/>
+						</button>
+						{#if groupIsActive}
+							<div data-sidebar-group-panel transition:groupSlide class="overflow-hidden">
+								<div
+									class="relative z-10 flex flex-col gap-0 pl-5 before:absolute before:top-0 before:bottom-0 before:left-3 before:w-px before:bg-border"
 								>
-									{child.name}
-								</a>
-							{/each}
-						</div>
-					{/if}
+									{#each item.items as child (child.slug)}
+										{@const href = contentHref(child.slug)}
+										{@const isActive = currentPath === href}
+										<a
+											// @ts-expect-error arg cannot be cast as `resolve`s expected type
+											href={resolve(href)}
+											onmouseenter={(event) => {
+												showHoverIndicator(event.currentTarget);
+											}}
+											onfocus={(event) => {
+												showHoverIndicator(event.currentTarget);
+											}}
+											use:registerActiveChild={isActive}
+											class={cn(
+												'relative block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out',
+												isActive
+													? 'sidebar-active-child text-accent'
+													: 'text-foreground-muted hover:text-foreground'
+											)}
+										>
+											{child.name}
+										</a>
+									{/each}
+								</div>
+							</div>
+						{/if}
+					</div>
 				{:else}
 					{@const href = contentHref(item.slug)}
 					{@const isActive = currentPath === href}
 					<a
 						// @ts-expect-error arg cannot be cast as `resolve`s expected type
 						href={resolve(href)}
+						onmouseenter={(event) => {
+							showHoverIndicator(event.currentTarget);
+						}}
+						onfocus={(event) => {
+							showHoverIndicator(event.currentTarget);
+						}}
 						class={cn(
-							'block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-all duration-150 ease-out',
-							isActive
-								? 'bg-accent/10 text-accent'
-								: 'text-foreground-muted hover:bg-background-muted hover:text-foreground'
+							'relative z-10 block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-colors duration-150 ease-out',
+							isActive ? 'text-accent' : 'text-foreground-muted hover:text-foreground'
 						)}
 					>
 						{item.name}
@@ -217,3 +460,62 @@
 		{/if}
 	</div>
 </aside>
+
+<style>
+	.sidebar-nav::before {
+		content: '';
+		position: absolute;
+		inset-inline: 0px;
+		top: 0;
+		height: var(--sidebar-hover-height);
+		border-radius: var(--radius-sm);
+		background: var(--color-background-muted);
+		opacity: var(--sidebar-hover-opacity);
+		pointer-events: none;
+		transform: translateY(var(--sidebar-hover-top));
+		transition:
+			transform 150ms ease-out,
+			height 150ms ease-out,
+			opacity 150ms ease-out;
+		will-change: transform, height, opacity;
+		z-index: 0;
+	}
+
+	.sidebar-nav::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 1px;
+		height: var(--sidebar-active-height);
+		border-radius: 9999px;
+		background-image: linear-gradient(
+			to bottom,
+			transparent,
+			oklch(from var(--color-accent) l c h / 0.68) 18%,
+			var(--color-accent) 50%,
+			oklch(from var(--color-accent) l c h / 0.68) 82%,
+			transparent
+		);
+		filter: drop-shadow(0 0 6px oklch(from var(--color-accent) l c h / 0.38));
+		opacity: var(--sidebar-active-opacity);
+		pointer-events: none;
+		transform: translate(var(--sidebar-active-left), var(--sidebar-active-top));
+		transition:
+			transform 150ms ease-out,
+			height 150ms ease-out,
+			opacity 150ms ease-out;
+		will-change: transform, height, opacity;
+		z-index: 20;
+	}
+
+	.sidebar-nav-layout-shift::after {
+		transition: opacity 150ms ease-out;
+	}
+
+	@media (max-width: 1023.98px) {
+		.sidebar-nav::before {
+			display: none;
+		}
+	}
+</style>

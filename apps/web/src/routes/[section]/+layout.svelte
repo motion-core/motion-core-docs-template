@@ -243,28 +243,29 @@
 
 	{#snippet aside()}
 		{#if showRightAside}
-			<aside class="hidden xl:block xl:w-full" aria-label="Table of contents and document actions">
-				<div class="sticky top-8 flex h-full max-h-[calc(100dvh-4rem)] min-h-0 flex-col">
-					{#if showToc}
-						<div class="min-h-0 flex-1">
-							<TableOfContents
-								selector={tocSelector}
-								title={sectionUi.toc.title}
-								emptyLabel={sectionUi.toc.emptyLabel}
-								minViewportWidth={sectionUi.toc.minViewportWidth}
-								{scrollContainerId}
-							/>
-						</div>
-					{/if}
-					{#if showDocActions}
-						<DocShareActions
-							{rawPath}
-							{rawUrl}
-							{githubUrl}
-							pageActionsConfig={sectionUi.pageActions}
+			<aside
+				class="z-50 hidden max-h-full min-h-0 w-56 flex-col justify-between overflow-hidden py-8 xl:col-start-2 xl:row-start-1 xl:flex 2xl:col-start-3"
+				aria-label="Table of contents and document actions"
+			>
+				{#if showToc}
+					<div class="min-h-0 flex-1">
+						<TableOfContents
+							selector={tocSelector}
+							title={sectionUi.toc.title}
+							emptyLabel={sectionUi.toc.emptyLabel}
+							minViewportWidth={sectionUi.toc.minViewportWidth}
+							{scrollContainerId}
 						/>
-					{/if}
-				</div>
+					</div>
+				{/if}
+				{#if showDocActions}
+					<DocShareActions
+						{rawPath}
+						{rawUrl}
+						{githubUrl}
+						pageActionsConfig={sectionUi.pageActions}
+					/>
+				{/if}
 			</aside>
 		{/if}
 	{/snippet}

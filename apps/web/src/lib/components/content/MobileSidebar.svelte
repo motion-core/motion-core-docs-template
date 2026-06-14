@@ -216,51 +216,68 @@
 
 {#if isVisible}
 	<div
-		class="fixed inset-0 z-50 flex lg:hidden"
-		class:pointer-events-none={!isOpen}
+		class="overlay fixed inset-0 z-50 bg-background-inset/80 backdrop-blur-sm lg:hidden"
+		class:active={isOpen}
+		onclick={closePanel}
+		role="button"
+		tabindex="-1"
+		onkeydown={(event) => {
+			if (event.key === 'Escape') closePanel();
+		}}
+		aria-label="Close sidebar"
+		aria-hidden={!isOpen}
+	></div>
+
+	<div
+		id={panelId}
+		class="sidebar fixed inset-y-0 right-0 z-50 w-3/4 max-w-sm overflow-hidden border-l border-border bg-background-inset text-foreground-muted lg:hidden"
+		class:active={isOpen}
 		role="dialog"
 		aria-modal="true"
 		aria-label={navigationLabel}
+		ontransitionend={handleSidebarTransitionEnd}
 	>
-		<div
-			class="absolute inset-0 bg-black/30 transition-opacity duration-200 ease-out"
-			class:opacity-0={!isOpen}
-			class:pointer-events-none={!isOpen}
-			onclick={closePanel}
-		></div>
-		<aside
-			id={panelId}
-			class="relative ml-auto flex h-full w-70 max-w-[85vw] transform flex-col border-l border-border bg-background transition-transform duration-200 ease-out"
-			class:translate-x-0={isOpen}
-			class:translate-x-full={!isOpen}
-			ontransitionend={handleSidebarTransitionEnd}
-		>
-			<div class="flex items-center justify-end border-b border-border px-4 py-1.5">
-				<button
-					id={closeButtonId}
-					onclick={closePanel}
-					class="inline-flex size-10 items-center justify-center rounded-sm text-foreground transition-colors duration-150 ease-out hover:bg-background-muted"
-					aria-label="Close menu"
-				>
-					<Close size={22} />
-				</button>
-			</div>
+		<div class="absolute top-0 right-0 flex justify-end p-4">
+			<button id={closeButtonId} onclick={closePanel} aria-label="Close menu">
+				<Close size={32} class="size-6" />
+			</button>
+		</div>
 
-			<div class="flex min-h-0 flex-1 flex-col">
-				<ContentSidebar
-					{navigation}
-					{navigationLabel}
-					{basePath}
-					{showSearch}
-					{showThemeToggle}
-					{showRepositoryLink}
-					{repositoryUrl}
-					{repositoryAriaLabel}
-					{searchConfig}
-					{sectionLinks}
-					showBranding={false}
-				/>
-			</div>
-		</aside>
+		<ContentSidebar
+			{navigation}
+			{navigationLabel}
+			{basePath}
+			{showSearch}
+			{showThemeToggle}
+			{showRepositoryLink}
+			{repositoryUrl}
+			{repositoryAriaLabel}
+			{searchConfig}
+			{sectionLinks}
+		/>
 	</div>
 {/if}
+
+<style>
+	.overlay {
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 200ms ease-out;
+		will-change: opacity;
+	}
+
+	.overlay.active {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.sidebar {
+		transform: translateX(100%);
+		transition: transform 200ms ease-out;
+		will-change: transform;
+	}
+
+	.sidebar.active {
+		transform: translateX(0);
+	}
+</style>
