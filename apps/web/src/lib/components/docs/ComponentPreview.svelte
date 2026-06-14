@@ -205,7 +205,7 @@
 					</div>
 					<div class="mr-2 w-fit flex-none">
 						{#if activeSource}
-							<CopyCodeButton class="size-6" code={activeSource.code} />
+							<CopyCodeButton code={activeSource.code} />
 						{/if}
 					</div>
 				</div>

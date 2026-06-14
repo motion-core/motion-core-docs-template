@@ -4,7 +4,7 @@
 	import Copy from 'carbon-icons-svelte/lib/Copy.svelte';
 	import Checkmark from 'carbon-icons-svelte/lib/Checkmark.svelte';
 
-	let { code, class: className }: { code: string; class: string } = $props();
+	let { code, class: className }: { code: string; class?: string } = $props();
 
 	let copied = $state(false);
 
