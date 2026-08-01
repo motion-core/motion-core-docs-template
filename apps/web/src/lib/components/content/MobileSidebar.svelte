@@ -7,8 +7,7 @@
 	import { contentUiDefaults, type SectionUiConfig } from '$lib/config/content-ui';
 	import { getContentSectionLinks } from '$lib/content/sections';
 	import { siteConfig } from '$lib/config/site';
-	import Menu from 'carbon-icons-svelte/lib/Menu.svelte';
-	import Close from 'carbon-icons-svelte/lib/Close.svelte';
+	import { AppCloseIcon, AppMenuIcon } from '$lib/components/icons';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
 
 	const defaultSectionLinks = getContentSectionLinks();
@@ -210,7 +209,7 @@
 		class="-mr-2 inline-flex size-10 items-center justify-center gap-2 rounded-sm text-sm whitespace-nowrap text-foreground transition-colors duration-150 ease-out hover:bg-background-muted lg:hidden"
 		aria-label="Toggle menu"
 	>
-		<Menu size={20} />
+		<AppMenuIcon size={20} />
 	</button>
 </div>
 
@@ -239,7 +238,7 @@
 	>
 		<div class="absolute top-0 right-0 flex justify-end p-4">
 			<button id={closeButtonId} onclick={closePanel} aria-label="Close menu">
-				<Close size={32} class="size-6" />
+				<AppCloseIcon size={32} class="size-6" />
 			</button>
 		</div>
 

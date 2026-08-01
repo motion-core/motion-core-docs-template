@@ -9,8 +9,7 @@
 	import Dropdown from '$lib/components/ui/Dropdown.svelte';
 	import ThemeToggle from '$lib/components/ui/ThemeToggle.svelte';
 	import SearchTrigger from '$lib/components/content/search/SearchTrigger.svelte';
-	import ChevronRight from 'carbon-icons-svelte/lib/ChevronRight.svelte';
-	import LogoGithub from 'carbon-icons-svelte/lib/LogoGithub.svelte';
+	import { AppChevronRightIcon, AppGitHubIcon } from '$lib/components/icons';
 	import { getHref } from '$lib/content/manifest';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
 	import { resolve } from '$app/paths';
@@ -437,7 +436,7 @@
 							)}
 						>
 							<span>{item.name}</span>
-							<ChevronRight
+							<AppChevronRightIcon
 								class={cn('size-4 transition-transform duration-150', groupIsActive && 'rotate-90')}
 							/>
 						</button>
@@ -509,7 +508,7 @@
 				rel="external"
 				aria-label={`${repositoryAriaLabel} (opens in a new tab)`}
 			>
-				<LogoGithub class="size-4 flex-none" />
+				<AppGitHubIcon class="size-4 flex-none" />
 			</a>
 		{/if}
 	</div>
