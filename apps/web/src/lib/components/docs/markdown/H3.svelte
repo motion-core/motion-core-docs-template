@@ -3,8 +3,7 @@
 	import { cn } from '$lib/utils/cn';
 	import { copyToClipboard } from '$lib/utils/copy';
 
-	import Copy from 'carbon-icons-svelte/lib/Copy.svelte';
-	import Checkmark from 'carbon-icons-svelte/lib/Checkmark.svelte';
+	import { AppCheckIcon, AppCopyIcon } from '$lib/components/icons';
 
 	type ComponentProps = {
 		id?: string;
@@ -79,7 +78,7 @@
 							copied ? 'scale-[0.25] opacity-0 blur-xs' : 'blur-0 scale-100 opacity-100'
 						)}
 					>
-						<Copy size={16} />
+						<AppCopyIcon size={16} />
 					</span>
 
 					<span
@@ -88,7 +87,7 @@
 							copied ? 'blur-0 scale-100 opacity-100' : 'scale-[0.25] opacity-0 blur-xs'
 						)}
 					>
-						<Checkmark size={16} />
+						<AppCheckIcon size={16} />
 					</span>
 				</button>
 			</div>

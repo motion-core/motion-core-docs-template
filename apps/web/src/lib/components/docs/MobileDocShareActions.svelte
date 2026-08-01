@@ -8,9 +8,7 @@
 	} from '$lib/config/content-ui';
 	import { portal } from '$lib/utils/use-portal';
 	import { copyToClipboard } from '$lib/utils/copy';
-	import Checkmark from 'carbon-icons-svelte/lib/Checkmark.svelte';
-	import LogoGithub from 'carbon-icons-svelte/lib/LogoGithub.svelte';
-	import OverflowMenuHorizontal from 'carbon-icons-svelte/lib/OverflowMenuHorizontal.svelte';
+	import { AppCheckIcon, AppGitHubIcon, AppMoreHorizontalIcon } from '$lib/components/icons';
 	import { onMount, tick } from 'svelte';
 
 	type Props = {
@@ -259,7 +257,7 @@
 								out:fly={{ y: -20, duration: 200, easing: backOut }}
 							>
 								{#if copyState === 'success'}
-									<Checkmark class="size-4 flex-none" />
+									<AppCheckIcon class="size-4 flex-none" />
 								{:else}
 									<svg
 										role="img"
@@ -299,7 +297,7 @@
 					aria-controls={dropdownId}
 					aria-expanded={isDropdownOpen}
 				>
-					<OverflowMenuHorizontal class="size-4" />
+					<AppMoreHorizontalIcon class="size-4" />
 				</button>
 
 				{#if isDropdownOpen}
@@ -321,7 +319,7 @@
 								role="menuitem"
 								class="group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-colors hover:bg-background-muted hover:text-foreground"
 							>
-								<LogoGithub class="size-4 flex-none" />
+								<AppGitHubIcon class="size-4 flex-none" />
 								{pageActionsConfig.repositoryLinkLabel}
 								<span class="sr-only">{opensInNewTabLabel}</span>
 							</a>

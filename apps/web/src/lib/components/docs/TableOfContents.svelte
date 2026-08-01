@@ -3,7 +3,8 @@
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 	import { cn } from '$lib/utils/cn';
 	import { page } from '$app/state';
-	import TableOfContents from 'carbon-icons-svelte/lib/TableOfContents.svelte';
+	import { AppTableOfContentsIcon } from '$lib/components/icons';
+	import ScrollArea from '$lib/components/ui/ScrollArea.svelte';
 	import type { ContentTocHeading } from '$lib/content/sections';
 
 	type TocItem = ContentTocHeading & {
@@ -672,17 +673,22 @@
 	}))}
 >
 	{#if renderedHeadings.length > 0}
-		<nav aria-label={title}>
+		<nav class="flex h-full min-h-0 flex-col" aria-label={title}>
 			<div
-				class="mb-2 flex items-center gap-2 text-xs font-medium tracking-wide text-foreground-muted/70 uppercase"
+				class="flex flex-none items-center gap-2 text-xs font-medium tracking-wide text-foreground-muted/70 uppercase"
 			>
-				<TableOfContents size={16} />
+				<AppTableOfContentsIcon size={16} />
 				{title}
 			</div>
-			<div class="relative mx-1 flex">
-				<div
-					class="pointer-events-none absolute top-0 left-[2.5px] h-full w-10"
-					style={`
+			<ScrollArea
+				class="min-h-0 flex-1"
+				viewportClass="overscroll-contain py-2"
+				viewportStyle="mask-image: linear-gradient(to bottom, transparent, black 8px, black calc(100% - 8px), transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 8px, black calc(100% - 8px), transparent);"
+			>
+				<div class="relative mx-1 flex">
+					<div
+						class="pointer-events-none absolute top-0 left-[2.5px] h-full w-10"
+						style={`
 	                    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${svgWidth.toString()} ${lineHeight.toString()}' width='${svgWidth.toString()}' height='${lineHeight.toString()}' preserveAspectRatio='none'%3E%3Cpath d='${svgPath}' stroke='black' stroke-width='1' fill='none'/%3E%3C/svg%3E");
                     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${svgWidth.toString()} ${lineHeight.toString()}' width='${svgWidth.toString()}' height='${lineHeight.toString()}' preserveAspectRatio='none'%3E%3Cpath d='${svgPath}' stroke='black' stroke-width='1' fill='none'/%3E%3C/svg%3E");
                     mask-repeat: no-repeat;
@@ -692,64 +698,65 @@
                     mask-size: 100% 100%;
                     -webkit-mask-size: 100% 100%;
                 `}
-				>
-					<div class="absolute inset-0 h-full w-full bg-border"></div>
+					>
+						<div class="absolute inset-0 h-full w-full bg-border"></div>
 
-					{#if indicatorHeight > 0}
-						<div
-							class="toc-active-line absolute left-0 w-full transition-[top,bottom] duration-450 ease-out"
-							style={`
+						{#if indicatorHeight > 0}
+							<div
+								class="toc-active-line absolute left-0 w-full transition-[top,bottom] duration-450 ease-out"
+								style={`
 	                            top: ${indicatorTop.toString()}px;
 	                            bottom: ${Math.max(0, lineHeight - indicatorBottom).toString()}px;
                         `}
-						></div>
-					{/if}
-				</div>
+							></div>
+						{/if}
+					</div>
 
-				<ol
-					id={linksWrapperId}
-					class="relative flex flex-col text-sm"
-					{@attach fromAction(observeLinksWrapper, () => tocViewportActive)}
-				>
-					{#each renderedHeadings as heading (heading.id)}
-						<li
-							class="transition-colors duration-150 ease-out"
-							style={`padding-left: ${((heading.level - 2) * 12).toString()}px`}
-						>
-							<a
-								href={`#${heading.id}`}
-								onclick={() => {
-									pulseDot(heading.id);
-								}}
-								class={cn(
-									'flex max-w-48 items-center gap-2 py-1 font-medium tracking-normal transition-[color] duration-150 ease-out',
-									isLinkHighlighted(heading.id)
-										? 'text-accent'
-										: 'text-foreground-muted hover:text-foreground'
-								)}
-								{@attach fromAction(registerLink, () => heading.id)}
+					<ol
+						id={linksWrapperId}
+						class="relative flex flex-col text-sm"
+						{@attach fromAction(observeLinksWrapper, () => tocViewportActive)}
+					>
+						{#each renderedHeadings as heading (heading.id)}
+							<li
+								class="transition-colors duration-150 ease-out"
+								style={`padding-left: ${((heading.level - 2) * 12).toString()}px`}
 							>
-								<span
-									aria-hidden="true"
+								<a
+									href={`#${heading.id}`}
+									onclick={() => {
+										pulseDot(heading.id);
+									}}
 									class={cn(
-										'toc-dot relative size-1.5 flex-none rounded-full transition-[background-color,box-shadow,scale] duration-150 ease-out',
-										isLinkHighlighted(heading.id) && 'toc-dot-active',
-										pulsingDotIds.includes(heading.id) && 'toc-dot-pulse'
+										'flex max-w-48 items-center gap-2 py-1 font-medium tracking-normal transition-[color] duration-150 ease-out',
+										isLinkHighlighted(heading.id)
+											? 'text-accent'
+											: 'text-foreground-muted hover:text-foreground'
 									)}
-								></span>
-								<span
-									class={cn(
-										'min-w-0 truncate pl-1',
-										isLinkHighlighted(heading.id) && 'text-accent'
-									)}
+									{@attach fromAction(registerLink, () => heading.id)}
 								>
-									{heading.text}
-								</span>
-							</a>
-						</li>
-					{/each}
-				</ol>
-			</div>
+									<span
+										aria-hidden="true"
+										class={cn(
+											'toc-dot relative size-1.5 flex-none rounded-full transition-[background-color,box-shadow,scale] duration-150 ease-out',
+											isLinkHighlighted(heading.id) && 'toc-dot-active',
+											pulsingDotIds.includes(heading.id) && 'toc-dot-pulse'
+										)}
+									></span>
+									<span
+										class={cn(
+											'min-w-0 truncate pl-1',
+											isLinkHighlighted(heading.id) && 'text-accent'
+										)}
+									>
+										{heading.text}
+									</span>
+								</a>
+							</li>
+						{/each}
+					</ol>
+				</div>
+			</ScrollArea>
 		</nav>
 	{:else}
 		<div class="hidden text-sm tracking-normal text-foreground-muted/70 lg:block">{emptyLabel}</div>

@@ -1,6 +1,5 @@
 import type { DeepPartial, SectionUiConfig } from '$lib/config/content-ui';
-import Devices from 'carbon-icons-svelte/lib/Devices.svelte';
-import Scan from 'carbon-icons-svelte/lib/Scan.svelte';
+import { AppAssemblyIcon, AppBookIcon } from '$lib/components/icons';
 import type { Component } from 'svelte';
 
 export type ContentSectionLink = {
@@ -35,7 +34,7 @@ export const contentSections: ContentSectionConfig[] = [
 	{
 		id: 'docs',
 		label: 'Docs',
-		icon: Scan,
+		icon: AppBookIcon,
 		description: 'An introction on how to use this template',
 		navigation: [
 			{
@@ -61,7 +60,7 @@ export const contentSections: ContentSectionConfig[] = [
 	{
 		id: 'examples',
 		label: 'Examples',
-		icon: Devices,
+		icon: AppAssemblyIcon,
 		description: 'Dummy examples to showcase the template’s sections',
 		navigation: [
 			{

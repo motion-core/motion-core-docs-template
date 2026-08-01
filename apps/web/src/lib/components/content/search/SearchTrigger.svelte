@@ -2,7 +2,7 @@
 	import { searchState } from '$lib/stores/search.svelte';
 	import { contentUiDefaults, type SectionUiConfig } from '$lib/config/content-ui';
 	import { cn } from '$lib/utils/cn';
-	import Search from 'carbon-icons-svelte/lib/Search.svelte';
+	import { AppSearchIcon } from '$lib/components/icons';
 
 	let {
 		class: className,
@@ -21,7 +21,7 @@
 			searchState.open();
 		}}
 	>
-		<Search size={16} class="text-foreground-muted/70" />
+		<AppSearchIcon size={16} class="text-foreground-muted/70" />
 		<span class="flex-1 text-left">{searchConfig.triggerPlaceholder}</span>
 		{#if searchConfig.hotkey.enabled}
 			<kbd
