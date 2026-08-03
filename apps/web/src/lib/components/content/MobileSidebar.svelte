@@ -221,6 +221,8 @@
 		onclick={toggle}
 		class="focus-ring -mr-2 inline-flex size-10 items-center justify-center gap-2 rounded-sm text-sm whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none lg:hidden"
 		aria-label="Toggle menu"
+		aria-controls={panelId}
+		aria-expanded={isOpen}
 	>
 		<AppMenuIcon size={20} />
 	</button>
@@ -247,6 +249,7 @@
 		role="dialog"
 		aria-modal="true"
 		aria-label={navigationLabel}
+		inert={!isOpen}
 		ontransitionend={handleSidebarTransitionEnd}
 	>
 		<div class="absolute top-0 right-0 flex justify-end p-4">

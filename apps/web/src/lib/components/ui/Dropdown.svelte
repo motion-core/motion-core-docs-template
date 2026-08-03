@@ -32,26 +32,28 @@
 	let itemRefEls: (HTMLElement | undefined)[] = $state([]);
 	let clickRatioX = $state(0.5);
 
-	function open() {
+	function open(initialIndex?: number) {
 		isOpen = true;
 		const activeIdx = items.findIndex((item) => item.active);
-		focusedIndex = activeIdx >= 0 ? activeIdx : 0;
+		focusedIndex = initialIndex ?? (activeIdx >= 0 ? activeIdx : 0);
 	}
 
-	function openFromEvent(e: MouseEvent | KeyboardEvent) {
+	function openFromEvent(e: MouseEvent | KeyboardEvent, initialIndex?: number) {
 		if (e instanceof MouseEvent && triggerEl) {
 			const rect = triggerEl.getBoundingClientRect();
 			clickRatioX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
 		} else {
 			clickRatioX = 0.5;
 		}
-		open();
+		open(initialIndex);
 	}
 
-	function close() {
+	function close({ restoreFocus = true }: { restoreFocus?: boolean } = {}) {
 		isOpen = false;
 		focusedIndex = 0;
-		triggerEl?.focus();
+		if (restoreFocus) {
+			triggerEl?.focus();
+		}
 	}
 
 	function toggle(e: MouseEvent) {
@@ -63,9 +65,9 @@
 	}
 
 	function handleTriggerKeydown(e: KeyboardEvent) {
-		if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+		if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
 			e.preventDefault();
-			openFromEvent(e);
+			openFromEvent(e, e.key === 'ArrowUp' ? Math.max(0, items.length - 1) : undefined);
 		}
 	}
 
@@ -77,6 +79,7 @@
 
 	function onkeydown(e: KeyboardEvent) {
 		if (!isOpen) return;
+		if (e.key !== 'Escape' && items.length === 0) return;
 
 		switch (e.key) {
 			case 'Escape':
@@ -85,12 +88,22 @@
 				break;
 			case 'ArrowDown':
 				e.preventDefault();
-				focusedIndex = Math.min(focusedIndex + 1, items.length - 1);
+				focusedIndex = (focusedIndex + 1) % items.length;
 				itemRefEls[focusedIndex]?.focus();
 				break;
 			case 'ArrowUp':
 				e.preventDefault();
-				focusedIndex = Math.max(focusedIndex - 1, 0);
+				focusedIndex = (focusedIndex - 1 + items.length) % items.length;
+				itemRefEls[focusedIndex]?.focus();
+				break;
+			case 'Home':
+				e.preventDefault();
+				focusedIndex = 0;
+				itemRefEls[focusedIndex]?.focus();
+				break;
+			case 'End':
+				e.preventDefault();
+				focusedIndex = Math.max(0, items.length - 1);
 				itemRefEls[focusedIndex]?.focus();
 				break;
 			case 'Enter':
@@ -99,9 +112,14 @@
 				itemRefEls[focusedIndex]?.click();
 				break;
 			}
-			case 'Tab':
-				close();
-				break;
+		}
+	}
+
+	function handleFocusOut(e: FocusEvent) {
+		if (!isOpen || !containerEl) return;
+		const nextTarget = e.relatedTarget;
+		if (!(nextTarget instanceof Node) || !containerEl.contains(nextTarget)) {
+			close({ restoreFocus: false });
 		}
 	}
 
@@ -164,6 +182,7 @@
 	class={cn('relative inline-block', className)}
 	{...restProps}
 	{onkeydown}
+	onfocusout={handleFocusOut}
 >
 	<div
 		bind:this={triggerEl}
