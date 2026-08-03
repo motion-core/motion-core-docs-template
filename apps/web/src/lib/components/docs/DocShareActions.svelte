@@ -146,17 +146,21 @@
 			onmouseleave={hideHoverIndicator}
 			onfocusout={handleActionsFocusOut}
 			style={`
-				--doc-share-hover-top: ${hoverIndicatorTop}px;
-				--doc-share-hover-height: ${hoverIndicatorHeight}px;
-				--doc-share-hover-opacity: ${hoverIndicatorVisible ? 1 : 0};
+				--doc-share-hover-top: ${hoverIndicatorTop.toString()}px;
+				--doc-share-hover-height: ${hoverIndicatorHeight.toString()}px;
+				--doc-share-hover-opacity: ${hoverIndicatorVisible ? '1' : '0'};
 			`}
 		>
 			{#if canShowCopy}
 				<button
 					type="button"
 					onclick={() => void handleCopy()}
-					onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-					onfocus={(event) => showHoverIndicator(event.currentTarget)}
+					onmouseenter={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
+					onfocus={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
 					aria-live="polite"
 					aria-disabled={copyState === 'success'}
 					class={`${actionItemClass} overflow-hidden`}
@@ -208,8 +212,12 @@
 					href={githubUrl}
 					target="_blank"
 					rel="external"
-					onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-					onfocus={(event) => showHoverIndicator(event.currentTarget)}
+					onmouseenter={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
+					onfocus={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
 				>
 					<AppGitHubIcon class="size-4 flex-none" />
 					<span>{pageActionsConfig.repositoryLinkLabel}</span>
@@ -224,8 +232,12 @@
 					href={chatGptUrl}
 					target="_blank"
 					rel="external"
-					onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-					onfocus={(event) => showHoverIndicator(event.currentTarget)}
+					onmouseenter={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
+					onfocus={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
 				>
 					<svg
 						role="img"
@@ -251,8 +263,12 @@
 					href={claudeUrl}
 					target="_blank"
 					rel="external"
-					onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-					onfocus={(event) => showHoverIndicator(event.currentTarget)}
+					onmouseenter={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
+					onfocus={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
 				>
 					<svg
 						role="img"

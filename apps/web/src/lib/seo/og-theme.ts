@@ -11,7 +11,7 @@ type OgThemeColors = {
 
 export function extractCustomProperties(css: string, selector: string): Map<string, string> {
 	const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const blockMatch = css.match(new RegExp(`${escapedSelector}\\s*\\{([\\s\\S]*?)\\}`));
+	const blockMatch = new RegExp(`${escapedSelector}\\s*\\{([\\s\\S]*?)\\}`).exec(css);
 
 	if (!blockMatch) throw new Error(`Could not find the ${selector} theme block in layout.css`);
 
@@ -41,9 +41,10 @@ export function resolveCustomProperty(
 }
 
 export function toSvgColor(color: string): string {
-	const match = color.match(
-		/^oklch\(\s*([\d.]+)(%)?\s+([\d.]+)(%)?\s+([\d.]+)(?:deg)?(?:\s*\/\s*([\d.]+)(%)?)?\s*\)$/i
-	);
+	const match =
+		/^oklch\(\s*([\d.]+)(%)?\s+([\d.]+)(%)?\s+([\d.]+)(?:deg)?(?:\s*\/\s*([\d.]+)(%)?)?\s*\)$/i.exec(
+			color
+		);
 
 	if (!match) return color;
 
@@ -85,12 +86,12 @@ export function toSvgColor(color: string): string {
 
 export function withAlpha(color: string, alpha: number): string {
 	const srgbColor = toSvgColor(color);
-	const match = srgbColor.match(/^#([\da-f]{2})([\da-f]{2})([\da-f]{2})(?:[\da-f]{2})?$/i);
+	const match = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})(?:[\da-f]{2})?$/i.exec(srgbColor);
 	if (!match) return color;
 
 	const [, red, green, blue] = match;
 	const clampedAlpha = Math.max(0, Math.min(1, alpha));
-	return `rgba(${Number.parseInt(red, 16)}, ${Number.parseInt(green, 16)}, ${Number.parseInt(blue, 16)}, ${clampedAlpha})`;
+	return `rgba(${Number.parseInt(red, 16).toString()}, ${Number.parseInt(green, 16).toString()}, ${Number.parseInt(blue, 16).toString()}, ${clampedAlpha.toString()})`;
 }
 
 const rootThemeProperties = extractCustomProperties(layoutCss, ':root');
