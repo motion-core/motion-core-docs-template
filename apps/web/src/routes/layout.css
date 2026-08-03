@@ -108,6 +108,10 @@ html {
 		@apply bg-background font-sans text-foreground antialiased;
 	}
 
+	/*
+	 * Temporary safety net until generated Shiki <pre> elements are removed from
+	 * the tab order. Component-level focus rings take precedence where present.
+	 */
 	* {
 		outline: 2px solid transparent;
 		outline-offset: 2px;
@@ -124,6 +128,13 @@ html {
 	::selection {
 		background-color: oklch(from var(--color-accent) l c h / 0.25);
 		color: var(--color-foreground);
+	}
+}
+
+@media (forced-colors: active) {
+	.focus-ring:focus-visible {
+		outline: 2px solid Highlight;
+		outline-offset: 2px;
 	}
 }
 
@@ -164,6 +175,10 @@ html {
 	position: relative;
 	isolation: isolate;
 	box-shadow:
+		var(--tw-inset-shadow),
+		var(--tw-inset-ring-shadow),
+		var(--tw-ring-offset-shadow),
+		var(--tw-ring-shadow),
 		inset 0px 1px 1px -0.5px rgba(0, 0, 0, 0.06),
 		inset 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06),
 		inset 0px 6px 6px -3px rgba(0, 0, 0, 0.06),
@@ -173,6 +188,36 @@ html {
 
 @utility card {
 	box-shadow:
+		var(--tw-inset-shadow),
+		var(--tw-inset-ring-shadow),
+		var(--tw-ring-offset-shadow),
+		var(--tw-ring-shadow),
+		0 -0.5px rgba(255, 255, 255, 0.08),
+		0 4px 8px rgba(0, 0, 0, 0.06),
+		0 0 0 0.5px oklch(from var(--highlight) l c h / 8%),
+		0 1px 6px -4px #000;
+}
+
+/* Keep component depth shadows when Tailwind applies its focus ring shadow. */
+.inset-shadow.focus-ring:focus-visible {
+	box-shadow:
+		var(--tw-inset-shadow),
+		var(--tw-inset-ring-shadow),
+		var(--tw-ring-offset-shadow),
+		var(--tw-ring-shadow),
+		inset 0px 1px 1px -0.5px rgba(0, 0, 0, 0.06),
+		inset 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06),
+		inset 0px 6px 6px -3px rgba(0, 0, 0, 0.06),
+		inset 0 -0.5px rgba(255, 255, 255, 0.08),
+		inset 0 0 0 0.5px oklch(from var(--highlight) l c h / 8%);
+}
+
+.card.focus-ring:focus-visible {
+	box-shadow:
+		var(--tw-inset-shadow),
+		var(--tw-inset-ring-shadow),
+		var(--tw-ring-offset-shadow),
+		var(--tw-ring-shadow),
 		0 -0.5px rgba(255, 255, 255, 0.08),
 		0 4px 8px rgba(0, 0, 0, 0.06),
 		0 0 0 0.5px oklch(from var(--highlight) l c h / 8%),
