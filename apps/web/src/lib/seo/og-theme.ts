@@ -9,9 +9,9 @@ type OgThemeColors = {
 	border: string;
 };
 
-function extractCustomProperties(selector: string): Map<string, string> {
+export function extractCustomProperties(css: string, selector: string): Map<string, string> {
 	const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-	const blockMatch = layoutCss.match(new RegExp(`${escapedSelector}\\s*\\{([\\s\\S]*?)\\}`));
+	const blockMatch = css.match(new RegExp(`${escapedSelector}\\s*\\{([\\s\\S]*?)\\}`));
 
 	if (!blockMatch) throw new Error(`Could not find the ${selector} theme block in layout.css`);
 
@@ -24,7 +24,7 @@ function extractCustomProperties(selector: string): Map<string, string> {
 	return properties;
 }
 
-function resolveCustomProperty(
+export function resolveCustomProperty(
 	name: string,
 	properties: Map<string, string>,
 	stack = new Set<string>()
@@ -93,8 +93,11 @@ export function withAlpha(color: string, alpha: number): string {
 	return `rgba(${Number.parseInt(red, 16)}, ${Number.parseInt(green, 16)}, ${Number.parseInt(blue, 16)}, ${clampedAlpha})`;
 }
 
-const rootThemeProperties = extractCustomProperties(':root');
-const darkThemeProperties = new Map([...rootThemeProperties, ...extractCustomProperties('.dark')]);
+const rootThemeProperties = extractCustomProperties(layoutCss, ':root');
+const darkThemeProperties = new Map([
+	...rootThemeProperties,
+	...extractCustomProperties(layoutCss, '.dark')
+]);
 
 const resolveTheme = (properties: Map<string, string>): OgThemeColors => ({
 	backgroundInset: resolveCustomProperty('--background-inset', properties),

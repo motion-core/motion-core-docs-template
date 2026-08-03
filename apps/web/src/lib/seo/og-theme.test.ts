@@ -8,7 +8,13 @@ vi.mock('../../routes/layout.css?raw', async () => {
 	};
 });
 
-import { ogThemeColors, toSvgColor, withAlpha } from './og-theme';
+import {
+	extractCustomProperties,
+	ogThemeColors,
+	resolveCustomProperty,
+	toSvgColor,
+	withAlpha
+} from './og-theme';
 
 describe('OG theme colors', () => {
 	it('resolves nested CSS token references for both themes', () => {
@@ -28,5 +34,25 @@ describe('OG theme colors', () => {
 		expect(toSvgColor('oklch(1 0 0 / 0.5)')).toBe('#ffffff80');
 		expect(withAlpha('oklch(1 0 0)', 0.58)).toBe('rgba(255, 255, 255, 0.58)');
 		expect(withAlpha(ogThemeColors.dark.foreground, 0.58)).toBe('rgba(244, 244, 245, 0.58)');
+	});
+
+	it('reports missing theme blocks and token references', () => {
+		expect(() => extractCustomProperties(':root { --foreground: white; }', '.dark')).toThrow(
+			'Could not find the .dark theme block'
+		);
+		expect(() => resolveCustomProperty('--missing', new Map())).toThrow(
+			'Could not find --missing in the CSS theme tokens'
+		);
+	});
+
+	it('rejects circular custom-property references', () => {
+		const properties = new Map([
+			['--first', 'var(--second)'],
+			['--second', 'var(--first)']
+		]);
+
+		expect(() => resolveCustomProperty('--first', properties)).toThrow(
+			'Circular CSS custom property reference detected for --first'
+		);
 	});
 });
