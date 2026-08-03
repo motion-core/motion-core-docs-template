@@ -507,13 +507,13 @@
 		</nav>
 	</ScrollArea>
 
-	<div class="flex items-center gap-1 p-4 lg:p-0">
+	<div class="flex min-h-10 items-center gap-2 p-4 lg:p-0">
 		{#if showThemeToggle}
 			<ThemeToggle />
 		{/if}
 		{#if showRepositoryLink}
 			<a
-				class="group transition-scale inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none"
+				class="hit-target-compact group transition-scale inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none"
 				href={repositoryUrl}
 				target="_blank"
 				rel="external"

@@ -14,7 +14,7 @@
 <button
 	type="button"
 	class={cn(
-		'group transition-scale inset-shadow relative inline-flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none',
+		'hit-target-compact group transition-scale inset-shadow relative inline-flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none',
 		className
 	)}
 	onclick={themeStore.toggle}
