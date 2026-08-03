@@ -42,6 +42,8 @@
 	let triggerRef: HTMLDivElement | undefined;
 	let isTooltipEnabled = $state(true);
 	let prefersReducedMotion = $state(false);
+	let arrowX = $state('50%');
+	let arrowY = $state('50%');
 
 	const componentId = $props.id();
 	const tooltipId = `${componentId}-tooltip`;
@@ -49,12 +51,12 @@
 	const describedBy = $derived(content ? tooltipId : isOpen ? popupId : undefined);
 	const arrowClass = $derived(
 		{
-			top: 'top-[calc(100%-1px)] left-1/2 -translate-x-1/2 border-x-[5px] border-t-[5px] border-x-transparent border-t-foreground',
+			top: 'top-[calc(100%-1px)] -translate-x-1/2 border-x-[5px] border-t-[5px] border-x-transparent border-t-foreground',
 			right:
-				'right-[calc(100%-1px)] top-1/2 -translate-y-1/2 border-y-[5px] border-r-[5px] border-y-transparent border-r-foreground',
+				'right-[calc(100%-1px)] -translate-y-1/2 border-y-[5px] border-r-[5px] border-y-transparent border-r-foreground',
 			bottom:
-				'bottom-[calc(100%-1px)] left-1/2 -translate-x-1/2 border-x-[5px] border-b-[5px] border-x-transparent border-b-foreground',
-			left: 'left-[calc(100%-1px)] top-1/2 -translate-y-1/2 border-y-[5px] border-l-[5px] border-y-transparent border-l-foreground'
+				'bottom-[calc(100%-1px)] -translate-x-1/2 border-x-[5px] border-b-[5px] border-x-transparent border-b-foreground',
+			left: 'left-[calc(100%-1px)] -translate-y-1/2 border-y-[5px] border-l-[5px] border-y-transparent border-l-foreground'
 		}[side]
 	);
 	const tooltipTransition = $derived.by(() => {
@@ -170,6 +172,16 @@
 		const maxLeft = window.innerWidth - tooltipWidth - viewportPadding;
 		top = Math.min(Math.max(viewportPadding, top), Math.max(viewportPadding, maxTop));
 		left = Math.min(Math.max(viewportPadding, left), Math.max(viewportPadding, maxLeft));
+
+		const arrowPadding = 8;
+		if (side === 'top' || side === 'bottom') {
+			const triggerCenter = triggerRect.left + triggerRect.width / 2;
+			arrowX = `${Math.min(Math.max(triggerCenter - left, arrowPadding), tooltipWidth - arrowPadding)}px`;
+		} else {
+			const triggerCenter = triggerRect.top + triggerRect.height / 2;
+			arrowY = `${Math.min(Math.max(triggerCenter - top, arrowPadding), tooltipHeight - arrowPadding)}px`;
+		}
+
 		node.style.top = `${Math.round(top)}px`;
 		node.style.left = `${Math.round(left)}px`;
 	}
@@ -260,7 +272,11 @@
 			{:else}
 				{content}
 			{/if}
-			<span class={cn('absolute h-0 w-0', arrowClass)}></span>
+			<span
+				class={cn('absolute h-0 w-0', arrowClass)}
+				style:left={side === 'top' || side === 'bottom' ? arrowX : undefined}
+				style:top={side === 'left' || side === 'right' ? arrowY : undefined}
+			></span>
 		</div>
 	{/if}
 </div>
