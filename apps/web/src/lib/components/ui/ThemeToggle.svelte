@@ -15,13 +15,11 @@
 
 <Tooltip content={ariaLabel}>
 	{#snippet children({ describedBy })}
-		<div
-			class="card-outer flex size-8 items-center justify-center rounded-sm bg-background-inset p-1"
-		>
+		<div class="flex size-8 items-center justify-center">
 			<button
 				type="button"
 				class={cn(
-					'focus-ring hit-target-compact group relative inline-flex size-6 items-center justify-center rounded-[calc(var(--radius-base)*1.25)] bg-background text-foreground card transition-[scale,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none',
+					'focus-ring hit-target-compact group inset-shadow relative inline-flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground transition-[scale,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none',
 					className
 				)}
 				onclick={themeStore.toggle}
