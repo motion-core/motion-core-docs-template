@@ -154,7 +154,7 @@
 					<button
 						onclick={() => (packageManagerStore.active = pm)}
 						class={cn(
-							'focus-ring package-manager-tab relative z-20 px-4 py-3 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
+							'focus-ring package-manager-tab relative z-20 px-4 py-3 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none',
 							packageManagerStore.active === pm
 								? 'text-accent'
 								: 'text-foreground-muted hover:text-foreground'
@@ -227,7 +227,8 @@
 			opacity: 0;
 		}
 
-		:global(html[data-docs-package-manager]:not([data-docs-package-manager-ready])) .tab-active-line {
+		:global(html[data-docs-package-manager]:not([data-docs-package-manager-ready]))
+			.tab-active-line {
 			opacity: 0;
 		}
 
@@ -239,7 +240,8 @@
 			display: block;
 		}
 
-		:global(html[data-docs-package-manager]:not([data-docs-package-manager-ready])) .package-manager-tab {
+		:global(html[data-docs-package-manager]:not([data-docs-package-manager-ready]))
+			.package-manager-tab {
 			color: var(--color-foreground-muted);
 		}
 

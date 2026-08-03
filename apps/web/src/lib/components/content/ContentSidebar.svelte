@@ -383,7 +383,7 @@
 	{#if showBranding}
 		<a
 			href={resolve('/')}
-			class="focus-ring mb-4 flex items-center gap-2 rounded-sm p-4 pb-0 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent lg:p-0"
+			class="focus-ring mb-4 flex items-center gap-2 rounded-sm p-4 pb-0 outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset lg:p-0"
 		>
 			<span
 				class="inline-flex shrink-0 items-center text-accent [&>svg]:size-6 [&>svg]:fill-current"
@@ -443,7 +443,7 @@
 								showHoverIndicator(event.currentTarget);
 							}}
 							class={cn(
-								'focus-ring relative z-10 flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
+								'focus-ring relative z-10 flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none',
 								groupIsActive ? 'text-foreground' : 'text-foreground-muted'
 							)}
 						>
@@ -474,7 +474,7 @@
 											}}
 											use:registerActiveChild={isActive}
 											class={cn(
-												'focus-ring relative block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
+												'focus-ring relative block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none',
 												isActive
 													? 'sidebar-active-child text-accent'
 													: 'text-foreground-muted hover:text-foreground'
@@ -500,7 +500,7 @@
 							showHoverIndicator(event.currentTarget);
 						}}
 						class={cn(
-							'focus-ring relative z-10 block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
+							'focus-ring relative z-10 block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none',
 							isActive ? 'text-accent' : 'text-foreground-muted hover:text-foreground'
 						)}
 					>

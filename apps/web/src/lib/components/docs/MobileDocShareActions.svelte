@@ -323,7 +323,7 @@
 								target="_blank"
 								rel="external"
 								role="menuitem"
-								class="focus-ring group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-[color,background-color,box-shadow] outline-none hover:bg-background-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none"
+								class="focus-ring group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-[color,background-color,box-shadow] outline-none hover:bg-background-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none"
 							>
 								<AppGitHubIcon class="size-4 flex-none" />
 								{pageActionsConfig.repositoryLinkLabel}
@@ -337,7 +337,7 @@
 								target="_blank"
 								rel="external"
 								role="menuitem"
-								class="focus-ring group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-[color,background-color,box-shadow] outline-none hover:bg-background-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none"
+								class="focus-ring group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-[color,background-color,box-shadow] outline-none hover:bg-background-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none"
 							>
 								<svg
 									role="img"
@@ -362,7 +362,7 @@
 								target="_blank"
 								rel="external"
 								role="menuitem"
-								class="focus-ring group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-[color,background-color,box-shadow] outline-none hover:bg-background-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none"
+								class="focus-ring group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-[color,background-color,box-shadow] outline-none hover:bg-background-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none"
 							>
 								<svg
 									role="img"
