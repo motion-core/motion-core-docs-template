@@ -41,6 +41,7 @@
 	componentPreviewCounter += 1;
 	const tabsInstanceId = `component-preview-${componentPreviewCounter.toString()}`;
 	const panelId = `${tabsInstanceId}-panel`;
+	const codeScrollId = `${tabsInstanceId}-code-scroll`;
 
 	let previewKey = $state(0);
 
@@ -301,9 +302,9 @@
 			{/if}
 			<div id={panelId} role="tabpanel" aria-labelledby={activeTabId} class="flex-1">
 				<ScrollArea
-					id="component-preview"
+					mode="both"
+					id={codeScrollId}
 					class="relative max-h-96"
-					thumbTabbable={false}
 					viewportTabbable={false}
 				>
 					<div
@@ -315,8 +316,7 @@
 								htmlLight={highlightedSources[activeSource.name].light}
 								htmlDark={highlightedSources[activeSource.name].dark}
 								unstyled={true}
-								scrollThumbTabbable={true}
-								scrollViewportTabbable={false}
+								scrollable={false}
 							/>
 						{:else if codeSlot}
 							{@render codeSlot()}

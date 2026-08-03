@@ -8,6 +8,7 @@
 		lang?: string;
 		class?: string;
 		unstyled?: boolean;
+		scrollable?: boolean;
 		scrollThumbTabbable?: boolean;
 		scrollViewportTabbable?: boolean;
 	};
@@ -19,6 +20,7 @@
 		lang,
 		class: className,
 		unstyled = false,
+		scrollable,
 		scrollThumbTabbable,
 		scrollViewportTabbable
 	}: Props = $props();
@@ -29,6 +31,7 @@
 	class={className}
 	data-language={lang}
 	{unstyled}
+	{scrollable}
 	{scrollThumbTabbable}
 	{scrollViewportTabbable}
 >
