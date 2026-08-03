@@ -11,12 +11,7 @@
 </script>
 
 {#if searchConfig.enabled}
-	<div
-		class={cn(
-			'inset-shadow relative h-9 w-full rounded-sm bg-background-inset',
-			className
-		)}
-	>
+	<div class={cn('inset-shadow relative h-9 w-full rounded-sm bg-background-inset', className)}>
 		<button
 			type="button"
 			class="focus-ring group absolute inset-0 flex items-center gap-2 rounded-sm px-3 py-1.5 text-sm font-medium text-foreground-muted/70 transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"

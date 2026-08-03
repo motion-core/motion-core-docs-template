@@ -126,10 +126,13 @@
 			return;
 		}
 
-		closeTimeout = setTimeout(() => {
-			if (!isPointerInside) closeNow();
-			closeTimeout = undefined;
-		}, Math.max(0, closeDelay));
+		closeTimeout = setTimeout(
+			() => {
+				if (!isPointerInside) closeNow();
+				closeTimeout = undefined;
+			},
+			Math.max(0, closeDelay)
+		);
 	}
 
 	function attachTrigger(node: HTMLDivElement) {

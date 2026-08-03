@@ -219,7 +219,7 @@
 	<button
 		id={toggleButtonId}
 		onclick={toggle}
-		class="focus-ring -mr-2 inline-flex size-10 items-center justify-center gap-2 rounded-sm text-sm whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none lg:hidden"
+		class="focus-ring -mr-2 inline-flex size-10 items-center justify-center gap-2 rounded-sm text-sm whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none lg:hidden"
 		aria-label="Toggle menu"
 		aria-controls={panelId}
 		aria-expanded={isOpen}
@@ -256,7 +256,7 @@
 			<button
 				id={closeButtonId}
 				onclick={closePanel}
-				class="focus-ring hit-target inline-flex size-10 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+				class="focus-ring hit-target inline-flex size-10 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
 				aria-label="Close menu"
 			>
 				<AppCloseIcon size={32} class="size-6" />
