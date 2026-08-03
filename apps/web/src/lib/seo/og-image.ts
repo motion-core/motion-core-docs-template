@@ -24,7 +24,6 @@ type TakumiChild = TakumiElement | string;
 export type OgImageOptions = {
 	title: string;
 	description: string;
-	eyebrow?: string;
 	titleFontSize?: number;
 	titleLineHeight?: number;
 	descriptionLineHeight?: number;
@@ -157,7 +156,6 @@ const horizontalDivider = (top: number) =>
 const createComponent = ({
 	title,
 	description,
-	eyebrow,
 	titleFontSize = 64,
 	titleLineHeight = 1.02,
 	descriptionLineHeight = 1.3
@@ -209,29 +207,6 @@ const createComponent = ({
 				height: 42
 			}
 		}),
-		...(eyebrow
-			? [
-					el(
-						'div',
-						{
-							style: {
-								position: 'absolute',
-								top: OG_GRID_INSET + 24,
-								right: OG_GRID_INSET + 18,
-								display: 'flex',
-								maxWidth: 640,
-								fontSize: 22,
-								fontWeight: 500,
-								letterSpacing: '0.04em',
-								textTransform: 'uppercase',
-								color: colors.foregroundMuted,
-								textAlign: 'right'
-							}
-						},
-						eyebrow
-					)
-				]
-			: []),
 		el(
 			'div',
 			{

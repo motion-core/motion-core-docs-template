@@ -27,8 +27,8 @@ export const siteConfig = {
 		'template',
 		'motion core documentation template'
 	],
-	/** Default social preview image path. */
-	ogImage: '/og-image.jpg',
+	/** Default social preview image endpoint. */
+	ogImage: '/og',
 	/** External profile links used by docs actions and metadata. */
 	links: {
 		github: 'https://example.com/',
