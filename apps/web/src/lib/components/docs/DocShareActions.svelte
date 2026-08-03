@@ -8,6 +8,7 @@
 	} from '$lib/config/content-ui';
 	import { copyToClipboard } from '$lib/utils/copy';
 	import { AppCheckIcon, AppExternalLinkIcon, AppGitHubIcon } from '$lib/components/icons';
+	import { motionDuration, motionDistance } from '$lib/utils/motion';
 
 	type Props = {
 		rawPath?: string | null;
@@ -43,7 +44,7 @@
 		canShowCopy || canShowRepository || Boolean(chatGptUrl) || Boolean(claudeUrl)
 	);
 	const actionItemClass =
-		'relative z-10 flex items-center gap-2 rounded-sm px-3 py-1.5 text-left font-medium tracking-normal text-foreground-muted transition-colors duration-150 ease-out hover:text-foreground focus-visible:text-foreground';
+		'relative z-10 flex items-center gap-2 rounded-sm px-3 py-1.5 text-left font-medium tracking-normal text-foreground-muted transition-colors duration-150 ease-out hover:text-foreground focus-visible:text-foreground motion-reduce:transition-none';
 
 	const copyLabel = $derived(
 		copyState === 'copying'
@@ -165,8 +166,12 @@
 							<span
 								class="flex items-center gap-2"
 								style="grid-area: content;"
-								in:fly={{ y: 20, duration: 450, easing: backOut }}
-								out:fly={{ y: -20, duration: 300, easing: backOut }}
+								in:fly={{ y: motionDistance(20), duration: motionDuration(450), easing: backOut }}
+								out:fly={{
+									y: motionDistance(-20),
+									duration: motionDuration(300),
+									easing: backOut
+								}}
 							>
 								{#if copyState === 'success'}
 									<AppCheckIcon class="size-4 flex-none" />

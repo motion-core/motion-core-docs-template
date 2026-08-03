@@ -13,6 +13,7 @@
 	import { getHref } from '$lib/content/manifest';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
 	import { resolve } from '$app/paths';
+	import { motionDuration, prefersReducedMotion } from '$lib/utils/motion';
 
 	const {
 		navigation,
@@ -118,7 +119,8 @@
 		const height = Math.max(0, node.scrollHeight);
 		return Math.min(420, Math.max(160, height / 1.2));
 	};
-	const groupSlide = (node: Element) => slide(node, { duration: getGroupSlideDuration(node) });
+	const groupSlide = (node: Element) =>
+		slide(node, { duration: motionDuration(getGroupSlideDuration(node)) });
 
 	function showHoverIndicator(node: HTMLElement) {
 		if (!navElement) return;
@@ -226,6 +228,12 @@
 
 		if (activeIndicatorFollowFrame !== null) {
 			window.cancelAnimationFrame(activeIndicatorFollowFrame);
+		}
+
+		if (prefersReducedMotion()) {
+			activeIndicatorFollowsLayout = false;
+			updateActiveIndicator();
+			return;
 		}
 
 		activeIndicatorFollowsLayout = true;
@@ -431,13 +439,16 @@
 								showHoverIndicator(event.currentTarget);
 							}}
 							class={cn(
-								'relative z-10 flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out hover:text-foreground',
+								'relative z-10 flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out hover:text-foreground motion-reduce:transition-none',
 								groupIsActive ? 'text-foreground' : 'text-foreground-muted'
 							)}
 						>
 							<span>{item.name}</span>
 							<AppChevronRightIcon
-								class={cn('size-4 transition-transform duration-150', groupIsActive && 'rotate-90')}
+								class={cn(
+									'size-4 transition-transform duration-150 motion-reduce:transition-none',
+									groupIsActive && 'rotate-90'
+								)}
 							/>
 						</button>
 						{#if groupIsActive}
@@ -459,7 +470,7 @@
 											}}
 											use:registerActiveChild={isActive}
 											class={cn(
-												'relative block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out',
+												'relative block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out motion-reduce:transition-none',
 												isActive
 													? 'sidebar-active-child text-accent'
 													: 'text-foreground-muted hover:text-foreground'
@@ -485,7 +496,7 @@
 							showHoverIndicator(event.currentTarget);
 						}}
 						class={cn(
-							'relative z-10 block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-colors duration-150 ease-out',
+							'relative z-10 block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-colors duration-150 ease-out motion-reduce:transition-none',
 							isActive ? 'text-accent' : 'text-foreground-muted hover:text-foreground'
 						)}
 					>
@@ -502,7 +513,7 @@
 		{/if}
 		{#if showRepositoryLink}
 			<a
-				class="group transition-scale inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95]"
+				class="group transition-scale inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none"
 				href={repositoryUrl}
 				target="_blank"
 				rel="external"

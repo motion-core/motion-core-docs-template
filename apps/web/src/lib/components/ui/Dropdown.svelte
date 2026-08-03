@@ -3,6 +3,7 @@
 	import { AppChevronRightIcon } from '$lib/components/icons';
 	import { resolve } from '$app/paths';
 	import { type Component } from 'svelte';
+	import { motionDuration, motionDistance } from '$lib/utils/motion';
 
 	export type DropdownItem<T = string> = {
 		label: string;
@@ -139,10 +140,11 @@
 
 	function popTransition(_node: Element) {
 		const originX = String(clickRatioX * 100);
+		const startScale = motionDistance(0.05);
 		return {
-			duration: 100,
+			duration: motionDuration(100),
 			css: (t: number) => {
-				const s = String(1 - (1 - 0.95) * (1 - t));
+				const s = String(1 - startScale * (1 - t));
 				return (
 					'opacity: ' +
 					String(t) +
@@ -171,7 +173,7 @@
 		aria-expanded={isOpen}
 		onclick={toggle}
 		onkeydown={handleTriggerKeydown}
-		class="inset-shadow inline-flex w-full cursor-default items-center justify-between gap-1 rounded-sm bg-background-inset px-3 py-1.5 text-sm font-medium text-foreground-muted/70 transition-colors hover:text-foreground-muted"
+		class="inset-shadow inline-flex w-full cursor-default items-center justify-between gap-1 rounded-sm bg-background-inset px-3 py-1.5 text-sm font-medium text-foreground-muted/70 transition-colors hover:text-foreground-muted motion-reduce:transition-none"
 	>
 		<span class="flex items-center gap-1.5 select-none">
 			{#if activeSection?.icon}
@@ -190,7 +192,7 @@
 		>
 			{#each items as item, i (item.value)}
 				{@const itemClass = cn(
-					'flex w-full items-start gap-3 rounded-xs px-3 py-1.5 text-left text-sm transition-colors duration-150 ease-out',
+					'flex w-full items-start gap-3 rounded-xs px-3 py-1.5 text-left text-sm transition-colors duration-150 ease-out motion-reduce:transition-none',
 					item.active
 						? 'bg-accent/10 text-accent'
 						: 'text-foreground-muted hover:bg-background-muted hover:text-foreground'
