@@ -61,8 +61,8 @@
 		</span>
 
 		{#if id}
-			<div
-				class="inset-shadow flex items-center rounded-sm p-1 opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none"
+			<span
+				class="inset-shadow flex items-center rounded-sm p-1 opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none"
 			>
 				<button
 					type="button"
@@ -90,7 +90,7 @@
 						<AppCheckIcon size={16} />
 					</span>
 				</button>
-			</div>
+			</span>
 		{/if}
 	</span>
 </h4>

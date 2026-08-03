@@ -119,11 +119,13 @@
 			highlighted[pm] = {
 				light: highlighter.codeToHtml(cmd, {
 					lang: 'bash',
-					theme: 'github-light'
+					theme: 'github-light',
+					tabindex: false
 				}),
 				dark: highlighter.codeToHtml(cmd, {
 					lang: 'bash',
-					theme: 'github-dark'
+					theme: 'github-dark',
+					tabindex: false
 				})
 			};
 		}

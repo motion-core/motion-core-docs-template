@@ -141,13 +141,15 @@ const config: Config = {
 					const lightHtml = escapeSvelte(
 						highlighter.codeToHtml(code, {
 							lang: safeLang,
-							theme: themes.light
+							theme: themes.light,
+							tabindex: false
 						})
 					);
 					const darkHtml = escapeSvelte(
 						highlighter.codeToHtml(code, {
 							lang: safeLang,
-							theme: themes.dark
+							theme: themes.dark,
+							tabindex: false
 						})
 					);
 					const htmlLightProp = JSON.stringify(lightHtml);
