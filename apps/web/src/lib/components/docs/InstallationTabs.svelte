@@ -190,7 +190,7 @@
 			class="relative flex items-center justify-between rounded-t-md after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border after:shadow-2xs after:shadow-white after:content-[''] dark:after:bg-background-inset dark:after:shadow-border"
 		>
 			<div
-				class="relative flex items-center"
+				class="relative flex min-w-0 flex-1 items-center overflow-x-auto"
 				role="tablist"
 				aria-label="Package manager"
 				bind:this={tabList}
@@ -233,7 +233,9 @@
 				{/each}
 			</div>
 
-			<CopyCodeButton code={activeCommand} class="mr-2" />
+			<div class="mr-2 flex w-fit flex-none items-center">
+				<CopyCodeButton code={activeCommand} />
+			</div>
 		</div>
 
 		<div
