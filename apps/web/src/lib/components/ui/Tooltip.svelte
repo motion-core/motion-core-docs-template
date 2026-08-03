@@ -179,19 +179,21 @@
 		const arrowPadding = 8;
 		if (side === 'top' || side === 'bottom') {
 			const triggerCenter = triggerRect.left + triggerRect.width / 2;
-			arrowX = `${Math.min(Math.max(triggerCenter - left, arrowPadding), tooltipWidth - arrowPadding)}px`;
+			arrowX = `${Math.min(Math.max(triggerCenter - left, arrowPadding), tooltipWidth - arrowPadding).toString()}px`;
 		} else {
 			const triggerCenter = triggerRect.top + triggerRect.height / 2;
-			arrowY = `${Math.min(Math.max(triggerCenter - top, arrowPadding), tooltipHeight - arrowPadding)}px`;
+			arrowY = `${Math.min(Math.max(triggerCenter - top, arrowPadding), tooltipHeight - arrowPadding).toString()}px`;
 		}
 
-		node.style.top = `${Math.round(top)}px`;
-		node.style.left = `${Math.round(left)}px`;
+		node.style.top = `${Math.round(top).toString()}px`;
+		node.style.left = `${Math.round(left).toString()}px`;
 	}
 
 	function attachTooltip(node: HTMLDivElement) {
 		document.body.appendChild(node);
-		const updatePosition = () => positionTooltip(node);
+		const updatePosition = () => {
+			positionTooltip(node);
+		};
 		const animationFrame = requestAnimationFrame(updatePosition);
 		const resizeObserver = new ResizeObserver(updatePosition);
 

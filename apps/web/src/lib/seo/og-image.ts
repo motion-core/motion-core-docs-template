@@ -186,7 +186,7 @@ const createComponent = ({
 				backgroundImage: `radial-gradient(ellipse 50% 80% at 50% 50%, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 0.92) 100%), radial-gradient(ellipse 100% 110% at 50% 0%, ${colors.backgroundInset} 37%, ${colors.accent} 69%, ${colors.foreground} 100%)`,
 				backgroundPosition: 'center',
 				backgroundRepeat: 'no-repeat',
-				backgroundSize: `${OG_WIDTH}px ${OG_HEIGHT}px`,
+				backgroundSize: `${OG_WIDTH.toString()}px ${OG_HEIGHT.toString()}px`,
 				filter: 'blur(90px)'
 			}
 		}),
