@@ -65,7 +65,10 @@
 			<span
 				class="card-outer flex items-center rounded-sm p-1 opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none"
 			>
-				<Tooltip content={copied ? 'Heading link copied' : 'Copies a link to this heading'}>
+				<Tooltip>
+					{#snippet tooltip()}
+						{copied ? 'Copied heading link' : 'Copy heading link'}
+					{/snippet}
 					{#snippet children({ describedBy })}
 						<button
 							type="button"
