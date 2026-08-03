@@ -145,6 +145,10 @@ html {
 	--hit-target-block-size: 2.5rem;
 }
 
+.hit-target-inline-32 {
+	--hit-target-inline-size: 2rem;
+}
+
 .hit-target::before,
 .hit-target-compact::before {
 	position: absolute;
