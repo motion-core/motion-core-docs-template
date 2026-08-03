@@ -1,0 +1,25 @@
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('../../routes/layout.css?raw', async () => {
+	const { readFile } = await import('node:fs/promises');
+	return {
+		default: await readFile(new URL('../../routes/layout.css', import.meta.url), 'utf8')
+	};
+});
+
+import { ogThemeColors, toSvgColor, withAlpha } from './og-theme';
+
+describe('OG theme colors', () => {
+	it('resolves nested CSS token references for both themes', () => {
+		expect(ogThemeColors.light.backgroundInset).toBe('oklch(0.9764 0.0013 265)');
+		expect(ogThemeColors.dark.backgroundInset).toBe('oklch(0.1599 0.0039 265)');
+		expect(ogThemeColors.dark.accent).toBe('oklch(0.6996 0.181959 44.4414)');
+	});
+
+	it('converts OKLCH colors and alpha to SVG-safe colors', () => {
+		expect(toSvgColor('oklch(1 0 0)')).toBe('#ffffff');
+		expect(toSvgColor('oklch(0 0 0)')).toBe('#000000');
+		expect(toSvgColor('oklch(1 0 0 / 0.5)')).toBe('#ffffff80');
+		expect(withAlpha('oklch(1 0 0)', 0.58)).toBe('rgba(255, 255, 255, 0.58)');
+	});
+});
