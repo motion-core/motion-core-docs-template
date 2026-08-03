@@ -39,7 +39,7 @@
 <button
 	type="button"
 	class={cn(
-		'hit-target group transition-scale inset-shadow relative flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none',
+		'focus-ring hit-target group inset-shadow relative flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground transition-[scale,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none',
 		className
 	)}
 	onclick={(event) => {

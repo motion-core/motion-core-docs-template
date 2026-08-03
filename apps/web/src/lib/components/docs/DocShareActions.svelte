@@ -44,7 +44,7 @@
 		canShowCopy || canShowRepository || Boolean(chatGptUrl) || Boolean(claudeUrl)
 	);
 	const actionItemClass =
-		'relative z-10 flex items-center gap-2 rounded-sm px-3 py-1.5 text-left font-medium tracking-normal text-foreground-muted transition-colors duration-150 ease-out hover:text-foreground focus-visible:text-foreground motion-reduce:transition-none';
+		'focus-ring relative z-10 flex items-center gap-2 rounded-sm px-3 py-1.5 text-left font-medium tracking-normal text-foreground-muted transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none';
 
 	const copyLabel = $derived(
 		copyState === 'copying'

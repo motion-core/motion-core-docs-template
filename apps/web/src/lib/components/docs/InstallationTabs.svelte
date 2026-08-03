@@ -152,7 +152,7 @@
 					<button
 						onclick={() => (packageManagerStore.active = pm)}
 						class={cn(
-							'package-manager-tab relative z-20 px-4 py-3 text-sm font-medium tracking-normal transition-colors duration-150 ease-out outline-none select-none motion-reduce:transition-none',
+							'focus-ring package-manager-tab relative z-20 px-4 py-3 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
 							packageManagerStore.active === pm
 								? 'text-accent'
 								: 'text-foreground-muted hover:text-foreground'
