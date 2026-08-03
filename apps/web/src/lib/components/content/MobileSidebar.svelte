@@ -205,7 +205,7 @@
 >
 	<a
 		href={resolve('/')}
-		class="inline-flex items-center gap-1 px-2 py-2 text-sm tracking-tight text-foreground transition-colors duration-150 ease-out hover:text-foreground motion-reduce:transition-none"
+		class="focus-ring inline-flex items-center gap-1 rounded-sm px-2 py-2 text-sm tracking-tight text-foreground transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
 	>
 		<span
 			class="inline-flex shrink-0 items-center text-accent [&>svg]:size-4 [&>svg]:fill-current"
@@ -219,7 +219,7 @@
 	<button
 		id={toggleButtonId}
 		onclick={toggle}
-		class="-mr-2 inline-flex size-10 items-center justify-center gap-2 rounded-sm text-sm whitespace-nowrap text-foreground transition-colors duration-150 ease-out hover:bg-background-muted motion-reduce:transition-none lg:hidden"
+		class="focus-ring -mr-2 inline-flex size-10 items-center justify-center gap-2 rounded-sm text-sm whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none lg:hidden"
 		aria-label="Toggle menu"
 	>
 		<AppMenuIcon size={20} />
@@ -253,7 +253,7 @@
 			<button
 				id={closeButtonId}
 				onclick={closePanel}
-				class="hit-target inline-flex size-10 items-center justify-center"
+				class="focus-ring hit-target inline-flex size-10 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
 				aria-label="Close menu"
 			>
 				<AppCloseIcon size={32} class="size-6" />
