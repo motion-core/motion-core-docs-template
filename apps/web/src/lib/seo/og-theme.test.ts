@@ -21,5 +21,6 @@ describe('OG theme colors', () => {
 		expect(toSvgColor('oklch(0 0 0)')).toBe('#000000');
 		expect(toSvgColor('oklch(1 0 0 / 0.5)')).toBe('#ffffff80');
 		expect(withAlpha('oklch(1 0 0)', 0.58)).toBe('rgba(255, 255, 255, 0.58)');
+		expect(withAlpha(ogThemeColors.dark.foreground, 0.58)).toBe('rgba(244, 244, 245, 0.58)');
 	});
 });

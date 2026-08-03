@@ -87,13 +87,12 @@ const colors = {
 	backgroundInset: toSvgColor(ogThemeColors.dark.backgroundInset),
 	background: toSvgColor(ogThemeColors.dark.background),
 	foreground: toSvgColor(ogThemeColors.dark.foreground),
-	foregroundMuted: toSvgColor(ogThemeColors.dark.foregroundMuted),
 	accent: toSvgColor(ogThemeColors.dark.accent),
 	border: toSvgColor(ogThemeColors.dark.border)
 };
 
 const logoDataUri = `data:image/svg+xml,${encodeURIComponent(
-	brandLogoRaw.replaceAll('currentColor', withAlpha(colors.foreground, 0.64))
+	brandLogoRaw.replaceAll('currentColor', withAlpha(colors.foreground, 0.58))
 )}`;
 
 const verticalDivider = (left: number) =>
@@ -243,7 +242,7 @@ const createComponent = ({
 					style: {
 						display: 'flex',
 						maxWidth: OG_WIDTH - OG_GRID_INSET * 2 - 36,
-						color: colors.foregroundMuted,
+						color: withAlpha(colors.foreground, 0.58),
 						fontSize: 25,
 						fontWeight: 400,
 						lineHeight: descriptionLineHeight,
