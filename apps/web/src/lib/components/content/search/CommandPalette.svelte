@@ -31,6 +31,12 @@
 	let selectedResultElement: HTMLElement | null = null;
 	let selectedResultIsChild = false;
 	let pendingSelectedIndicatorFrame: number | null = null;
+	let restoreFocusElement: HTMLElement | null = null;
+	const resultsListId = 'command-palette-results';
+
+	function resultId(index: number) {
+		return `command-palette-result-${index.toString()}`;
+	}
 
 	function handleGlobalKeydown(e: KeyboardEvent) {
 		const hotkey = searchConfig.hotkey;
@@ -42,7 +48,11 @@
 		const matchesKey = e.key.toLowerCase() === hotkey.key.toLowerCase();
 		if (matchesModifier && matchesKey) {
 			e.preventDefault();
-			searchState.toggle();
+			if (searchState.isOpen) {
+				close();
+			} else {
+				searchState.open();
+			}
 		}
 	}
 
@@ -56,6 +66,13 @@
 	$effect(() => {
 		if (!searchConfig.enabled) return;
 		if (searchState.isOpen && inputRef) {
+			if (
+				!restoreFocusElement &&
+				document.activeElement instanceof HTMLElement &&
+				document.activeElement !== inputRef
+			) {
+				restoreFocusElement = document.activeElement;
+			}
 			inputRef.focus();
 		}
 	});
@@ -151,8 +168,16 @@
 		};
 	});
 
-	function close() {
+	function close({ restoreFocus = true }: { restoreFocus?: boolean } = {}) {
+		const focusTarget = restoreFocusElement;
+		restoreFocusElement = null;
 		searchState.close();
+
+		if (restoreFocus && focusTarget) {
+			requestAnimationFrame(() => {
+				focusTarget.focus();
+			});
+		}
 	}
 
 	function handleKeydown(e: KeyboardEvent) {
@@ -161,6 +186,12 @@
 		if (e.key === 'Escape') {
 			e.preventDefault();
 			close();
+			return;
+		}
+
+		if (e.key === 'Tab') {
+			e.preventDefault();
+			inputRef?.focus();
 			return;
 		}
 
@@ -174,6 +205,12 @@
 		} else if (e.key === 'ArrowUp') {
 			e.preventDefault();
 			selectedIndex = (selectedIndex - 1 + results.length) % results.length;
+		} else if (e.key === 'Home') {
+			e.preventDefault();
+			selectedIndex = 0;
+		} else if (e.key === 'End') {
+			e.preventDefault();
+			selectedIndex = results.length - 1;
 		} else if (e.key === 'Enter') {
 			e.preventDefault();
 			if (results[selectedIndex]) {
@@ -196,11 +233,11 @@
 		const href = `${result.slug}${result.anchor ?? ''}`;
 		// @ts-expect-error arg cannot be cast as `resolve`'s expected type
 		void goto(resolve(href));
-		close();
+		close({ restoreFocus: false });
 	}
 
 	onNavigate(() => {
-		close();
+		close({ restoreFocus: false });
 	});
 
 	function highlight(text: string, search: string) {
@@ -221,7 +258,9 @@
 	<div
 		class="fixed inset-0 z-60 bg-background-inset/80 backdrop-blur-sm"
 		transition:fade={{ duration: motionDuration(150) }}
-		onclick={close}
+		onclick={() => {
+			close();
+		}}
 		role="presentation"
 	></div>
 
@@ -265,6 +304,11 @@
 					class="command-palette-input flex h-12 w-full bg-transparent text-base tracking-normal text-foreground placeholder:text-foreground-muted/70 focus:outline-none focus-visible:border-none! focus-visible:ring-0! focus-visible:ring-offset-0! focus-visible:outline-none!"
 					placeholder={searchConfig.dialogPlaceholder}
 					aria-label={searchConfig.dialogPlaceholder}
+					role="combobox"
+					aria-autocomplete="list"
+					aria-expanded="true"
+					aria-controls={results.length > 0 ? resultsListId : undefined}
+					aria-activedescendant={results[selectedIndex] ? resultId(selectedIndex) : undefined}
 				/>
 				<kbd
 					class="pointer-events-none inset-shadow relative hidden h-5 items-center gap-1 rounded-[calc(var(--radius-base)*1.5)] bg-background-inset px-1.5 font-mono text-[10px] font-medium tracking-normal text-foreground-muted/70 select-none sm:flex"
@@ -282,8 +326,13 @@
 						<ScrollArea
 							viewportStyle="mask-image: linear-gradient(to bottom, transparent, black 8px, black calc(100% - 8px), transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 8px, black calc(100% - 8px), transparent);"
 							viewportClass="max-h-96 p-2"
+							thumbTabbable={false}
+							viewportTabbable={false}
 						>
 							<div
+								id={resultsListId}
+								role="listbox"
+								aria-label="Search results"
 								class="command-results relative flex flex-col"
 								bind:this={resultsRef}
 								style={`
@@ -301,6 +350,11 @@
 										result.matchType === 'heading' || result.matchType === 'content'}
 									{@const isSelected = i === selectedIndex}
 									<button
+										id={resultId(i)}
+										type="button"
+										role="option"
+										aria-selected={isSelected}
+										tabindex="-1"
 										class={cn(
 											'group relative z-10 flex w-full flex-col items-start gap-1 rounded-sm px-3 py-2 text-sm font-medium tracking-normal transition-colors duration-150 ease-out motion-reduce:transition-none',
 											isChild && 'pl-8',
