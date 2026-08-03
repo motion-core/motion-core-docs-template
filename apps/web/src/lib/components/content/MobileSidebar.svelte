@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { onDestroy } from 'svelte';
+	import { onDestroy, tick } from 'svelte';
 	import ContentSidebar from '$lib/components/content/ContentSidebar.svelte';
 	import { brandingConfig } from '$lib/config/branding';
 	import { contentUiDefaults, type SectionUiConfig } from '$lib/config/content-ui';
@@ -68,6 +68,11 @@
 		return node instanceof HTMLButtonElement ? node : null;
 	}
 
+	async function focusCloseButtonAfterUpdate() {
+		await tick();
+		getCloseButton()?.focus();
+	}
+
 	function open() {
 		const activeElement =
 			canUseDocument && document.activeElement instanceof HTMLElement
@@ -78,25 +83,21 @@
 
 		if (isVisible) {
 			isOpen = true;
-			requestAnimationFrame(() => {
-				getCloseButton()?.focus();
-			});
+			void focusCloseButtonAfterUpdate();
 			return;
 		}
 
 		if (prefersReducedMotion()) {
 			isVisible = true;
 			isOpen = true;
-			requestAnimationFrame(() => {
-				getCloseButton()?.focus();
-			});
+			void focusCloseButtonAfterUpdate();
 			return;
 		}
 
 		isVisible = true;
 		requestAnimationFrame(() => {
 			isOpen = true;
-			getCloseButton()?.focus();
+			void focusCloseButtonAfterUpdate();
 		});
 	}
 
