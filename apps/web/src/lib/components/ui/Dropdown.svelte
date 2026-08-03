@@ -173,7 +173,7 @@
 		aria-expanded={isOpen}
 		onclick={toggle}
 		onkeydown={handleTriggerKeydown}
-		class="inset-shadow inline-flex w-full cursor-default items-center justify-between gap-1 rounded-sm bg-background-inset px-3 py-1.5 text-sm font-medium text-foreground-muted/70 transition-colors hover:text-foreground-muted motion-reduce:transition-none"
+		class="focus-ring inset-shadow inline-flex w-full cursor-default items-center justify-between gap-1 rounded-sm bg-background-inset px-3 py-1.5 text-sm font-medium text-foreground-muted/70 transition-[color,box-shadow] hover:text-foreground-muted outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none"
 	>
 		<span class="flex items-center gap-1.5 select-none">
 			{#if activeSection?.icon}
@@ -192,7 +192,7 @@
 		>
 			{#each items as item, i (item.value)}
 				{@const itemClass = cn(
-					'flex w-full items-start gap-3 rounded-xs px-3 py-1.5 text-left text-sm transition-colors duration-150 ease-out motion-reduce:transition-none',
+					'focus-ring flex w-full items-start gap-3 rounded-xs px-3 py-1.5 text-left text-sm transition-[color,background-color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
 					item.active
 						? 'bg-accent/10 text-accent'
 						: 'text-foreground-muted hover:bg-background-muted hover:text-foreground'

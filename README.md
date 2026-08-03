@@ -45,6 +45,13 @@ pnpm build
 pnpm deploy:web
 ```
 
+## Accessibility Decisions
+
+- **Command Palette focus:** DOM focus remains on the search input while keyboard navigation
+  updates the highlighted result and its accent indicator. The palette intentionally suppresses
+  the standard component focus ring because it would compete with that selected-result treatment.
+  Revisit this exception if the palette changes to move DOM focus between result items.
+
 ## License
 
 MIT. See `LICENSE`.

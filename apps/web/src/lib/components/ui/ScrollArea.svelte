@@ -324,7 +324,7 @@
 				aria-valuenow={viewport?.scrollTop ?? 0}
 				tabindex={thumbTabbable ? 0 : -1}
 				class={cn(
-					'relative rounded-full bg-foreground/10 transition-colors duration-150 hover:bg-foreground/30 active:bg-foreground/50 motion-reduce:transition-none',
+					'focus-ring relative rounded-full bg-foreground/10 transition-[background-color,box-shadow] duration-150 outline-none hover:bg-foreground/30 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:bg-foreground/50 motion-reduce:transition-none',
 					isDragging && dragAxis === 'vertical' && 'bg-foreground/50'
 				)}
 				style:height={`${verticalThumbSize.toString()}px`}
@@ -361,7 +361,7 @@
 				aria-valuenow={viewport?.scrollLeft ?? 0}
 				tabindex={thumbTabbable ? 0 : -1}
 				class={cn(
-					'relative h-full rounded-full bg-foreground/10 transition-colors duration-150 hover:bg-foreground/30 active:bg-foreground/50 motion-reduce:transition-none',
+					'focus-ring relative h-full rounded-full bg-foreground/10 transition-[background-color,box-shadow] duration-150 outline-none hover:bg-foreground/30 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:bg-foreground/50 motion-reduce:transition-none',
 					isDragging && dragAxis === 'horizontal' && 'bg-foreground/50'
 				)}
 				style:width={`${horizontalThumbSize.toString()}px`}

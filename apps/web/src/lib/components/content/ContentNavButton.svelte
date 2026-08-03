@@ -30,7 +30,7 @@
 		// @ts-expect-error arg cannot be cast as `resolve`s expected type
 		href={resolve(href)}
 		class={cn(
-			'group relative flex flex-col rounded-md bg-background px-4 py-3 card transition-[background-color] duration-150 ease-out hover:bg-background-muted motion-reduce:transition-none'
+			'focus-ring group relative flex flex-col rounded-md bg-background px-4 py-3 card transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none'
 		)}
 	>
 		<span class="text-xs font-normal tracking-wide text-foreground-muted/70 uppercase">

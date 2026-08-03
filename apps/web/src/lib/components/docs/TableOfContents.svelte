@@ -729,7 +729,7 @@
 										pulseDot(heading.id);
 									}}
 									class={cn(
-										'flex max-w-48 items-center gap-2 py-1 font-medium tracking-normal transition-[color] duration-150 ease-out motion-reduce:transition-none',
+										'focus-ring flex max-w-48 items-center gap-2 rounded-xs py-1 font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
 										isLinkHighlighted(heading.id)
 											? 'text-accent'
 											: 'text-foreground-muted hover:text-foreground'
