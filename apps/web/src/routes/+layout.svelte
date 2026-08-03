@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { CommandPalette, contentUiDefaults, siteConfig } from '$lib';
 	import { getContentSectionByPathname, getContentSectionUiConfig } from '$lib/content/sections';
+	import { themeStore } from '$lib/stores/theme.svelte';
 	import type { SectionUiConfig } from '$lib/config/content-ui';
 	import { type Snippet } from 'svelte';
 
@@ -57,8 +58,14 @@
 </script>
 
 <svelte:head>
-	<meta name="theme-color" content="#ffffff" />
-	<meta name="docs-package-manager-storage-key" content={contentUiDefaults.packageManager.storageKey} />
+	<meta
+		name="theme-color"
+		content={themeStore.isDark ? siteConfig.themeColor.dark : siteConfig.themeColor.light}
+	/>
+	<meta
+		name="docs-package-manager-storage-key"
+		content={contentUiDefaults.packageManager.storageKey}
+	/>
 	<meta name="docs-package-manager-default" content={contentUiDefaults.packageManager.default} />
 	<meta
 		name="docs-package-manager-enabled"

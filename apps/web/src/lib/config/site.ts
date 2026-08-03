@@ -29,6 +29,11 @@ export const siteConfig = {
 	],
 	/** Default social preview image endpoint. */
 	ogImage: '/og',
+	/** Browser chrome colors synchronized with the light and dark inset surfaces. */
+	themeColor: {
+		light: '#f7f7f8',
+		dark: '#0c0d0f'
+	},
 	/** External profile links used by docs actions and metadata. */
 	links: {
 		github: 'https://example.com/',

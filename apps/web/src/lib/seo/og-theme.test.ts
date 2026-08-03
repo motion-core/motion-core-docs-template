@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { siteConfig } from '$lib/config/site';
 
 vi.mock('../../routes/layout.css?raw', async () => {
 	const { readFile } = await import('node:fs/promises');
@@ -14,6 +15,11 @@ describe('OG theme colors', () => {
 		expect(ogThemeColors.light.backgroundInset).toBe('oklch(0.9764 0.0013 265)');
 		expect(ogThemeColors.dark.backgroundInset).toBe('oklch(0.1599 0.0039 265)');
 		expect(ogThemeColors.dark.accent).toBe('oklch(0.6996 0.181959 44.4414)');
+	});
+
+	it('keeps browser chrome colors synchronized with inset surfaces', () => {
+		expect(siteConfig.themeColor.light).toBe(toSvgColor(ogThemeColors.light.backgroundInset));
+		expect(siteConfig.themeColor.dark).toBe(toSvgColor(ogThemeColors.dark.backgroundInset));
 	});
 
 	it('converts OKLCH colors and alpha to SVG-safe colors', () => {
