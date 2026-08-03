@@ -425,6 +425,14 @@
 		z-index: 20;
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		.command-results::before,
+		.command-results::after {
+			transition: none;
+			will-change: auto;
+		}
+	}
+
 	@media (max-width: 1023.98px) {
 		.command-results::before {
 			display: none;

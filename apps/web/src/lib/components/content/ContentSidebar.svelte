@@ -577,6 +577,15 @@
 		transition: opacity 150ms ease-out;
 	}
 
+	@media (prefers-reduced-motion: reduce) {
+		.sidebar-nav::before,
+		.sidebar-nav::after,
+		.sidebar-nav-layout-shift::after {
+			transition: none;
+			will-change: auto;
+		}
+	}
+
 	@media (max-width: 1023.98px) {
 		.sidebar-nav::before {
 			display: none;

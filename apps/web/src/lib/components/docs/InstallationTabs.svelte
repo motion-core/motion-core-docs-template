@@ -140,7 +140,7 @@
 			<div class="relative flex items-center" bind:this={tabList}>
 				{#if activeIndicatorWidth > 0}
 					<div
-						class="tab-active-line pointer-events-none absolute bottom-0 left-0 z-10 h-0.5 transition-[transform,width] duration-150 ease-out"
+						class="tab-active-line pointer-events-none absolute bottom-0 left-0 z-10 h-0.5 transition-[transform,width] duration-150 ease-out motion-reduce:transition-none"
 						style={`
 									width: ${activeIndicatorWidth.toString()}px;
 									transform: translateX(${activeIndicatorLeft.toString()}px);
@@ -152,7 +152,7 @@
 					<button
 						onclick={() => (packageManagerStore.active = pm)}
 						class={cn(
-							'package-manager-tab relative z-20 px-4 py-2.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out outline-none select-none',
+							'package-manager-tab relative z-20 px-4 py-2.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out outline-none select-none motion-reduce:transition-none',
 							packageManagerStore.active === pm
 								? 'text-accent'
 								: 'text-foreground-muted hover:text-foreground'

@@ -6,6 +6,7 @@
 	import { AppTableOfContentsIcon } from '$lib/components/icons';
 	import ScrollArea from '$lib/components/ui/ScrollArea.svelte';
 	import type { ContentTocHeading } from '$lib/content/sections';
+	import { prefersReducedMotion } from '$lib/utils/motion';
 
 	type TocItem = ContentTocHeading & {
 		element: HTMLElement;
@@ -150,7 +151,7 @@
 	}
 
 	function pulseDot(id: string) {
-		if (typeof window === 'undefined' || !id) return;
+		if (typeof window === 'undefined' || !id || prefersReducedMotion()) return;
 
 		const existingTimer = pulseTimers.get(id);
 		if (existingTimer) {
@@ -703,7 +704,7 @@
 
 						{#if indicatorHeight > 0}
 							<div
-								class="toc-active-line absolute left-0 w-full transition-[top,bottom] duration-450 ease-out"
+								class="toc-active-line absolute left-0 w-full transition-[top,bottom] duration-450 ease-out motion-reduce:transition-none"
 								style={`
 	                            top: ${indicatorTop.toString()}px;
 	                            bottom: ${Math.max(0, lineHeight - indicatorBottom).toString()}px;
@@ -719,7 +720,7 @@
 					>
 						{#each renderedHeadings as heading (heading.id)}
 							<li
-								class="transition-colors duration-150 ease-out"
+								class="transition-colors duration-150 ease-out motion-reduce:transition-none"
 								style={`padding-left: ${((heading.level - 2) * 12).toString()}px`}
 							>
 								<a
@@ -728,7 +729,7 @@
 										pulseDot(heading.id);
 									}}
 									class={cn(
-										'flex max-w-48 items-center gap-2 py-1 font-medium tracking-normal transition-[color] duration-150 ease-out',
+										'flex max-w-48 items-center gap-2 py-1 font-medium tracking-normal transition-[color] duration-150 ease-out motion-reduce:transition-none',
 										isLinkHighlighted(heading.id)
 											? 'text-accent'
 											: 'text-foreground-muted hover:text-foreground'
@@ -738,7 +739,7 @@
 									<span
 										aria-hidden="true"
 										class={cn(
-											'toc-dot relative size-1.5 flex-none rounded-full transition-[background-color,box-shadow,scale] duration-150 ease-out',
+											'toc-dot relative size-1.5 flex-none rounded-full transition-[background-color,box-shadow,scale] duration-150 ease-out motion-reduce:transform-none motion-reduce:transition-none',
 											isLinkHighlighted(heading.id) && 'toc-dot-active',
 											pulsingDotIds.includes(heading.id) && 'toc-dot-pulse'
 										)}
@@ -820,6 +821,12 @@
 
 		100% {
 			transform: scale(1);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.toc-dot-pulse {
+			animation: none;
 		}
 	}
 </style>

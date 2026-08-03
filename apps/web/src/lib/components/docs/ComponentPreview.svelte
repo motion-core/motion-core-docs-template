@@ -256,7 +256,7 @@
 					>
 						{#if activeIndicatorWidth > 0}
 							<div
-								class="tab-active-line pointer-events-none absolute bottom-0 left-0 z-10 h-0.5 transition-[transform,width] duration-150 ease-out"
+								class="tab-active-line pointer-events-none absolute bottom-0 left-0 z-10 h-0.5 transition-[transform,width] duration-150 ease-out motion-reduce:transition-none"
 								style={`
 									width: ${activeIndicatorWidth.toString()}px;
 									transform: translateX(${activeIndicatorLeft.toString()}px);
@@ -273,7 +273,7 @@
 								aria-controls={panelId}
 								tabindex={index === selectedTab ? 0 : -1}
 								class={cn(
-									'relative z-20 px-4 py-2.5 text-sm font-medium tracking-normal whitespace-nowrap transition-colors duration-150 ease-out outline-none select-none',
+									'relative z-20 px-4 py-2.5 text-sm font-medium tracking-normal whitespace-nowrap transition-colors duration-150 ease-out outline-none select-none motion-reduce:transition-none',
 									index === selectedTab
 										? 'text-accent'
 										: 'text-foreground-muted hover:text-foreground'

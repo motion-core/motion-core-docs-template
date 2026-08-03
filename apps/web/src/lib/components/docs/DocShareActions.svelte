@@ -293,4 +293,11 @@
 		will-change: transform, height, opacity;
 		z-index: 0;
 	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.doc-share-actions::before {
+			transition: none;
+			will-change: auto;
+		}
+	}
 </style>
