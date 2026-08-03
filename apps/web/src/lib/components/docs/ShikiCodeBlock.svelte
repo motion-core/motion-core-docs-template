@@ -8,12 +8,30 @@
 		lang?: string;
 		class?: string;
 		unstyled?: boolean;
+		scrollThumbTabbable?: boolean;
+		scrollViewportTabbable?: boolean;
 	};
 
-	let { code, htmlLight, htmlDark, lang, class: className, unstyled = false }: Props = $props();
+	let {
+		code,
+		htmlLight,
+		htmlDark,
+		lang,
+		class: className,
+		unstyled = false,
+		scrollThumbTabbable,
+		scrollViewportTabbable
+	}: Props = $props();
 </script>
 
-<Pre {code} class={className} data-language={lang} {unstyled}>
+<Pre
+	{code}
+	class={className}
+	data-language={lang}
+	{unstyled}
+	{scrollThumbTabbable}
+	{scrollViewportTabbable}
+>
 	<div class="shiki-theme-light">
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		{@html htmlLight}
