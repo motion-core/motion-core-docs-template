@@ -90,11 +90,13 @@
 			highlightedSources[tab.name] = {
 				light: highlighter.codeToHtml(tab.code, {
 					lang,
-					theme: 'github-light'
+					theme: 'github-light',
+					tabindex: false
 				}),
 				dark: highlighter.codeToHtml(tab.code, {
 					lang,
-					theme: 'github-dark'
+					theme: 'github-dark',
+					tabindex: false
 				})
 			};
 		}
