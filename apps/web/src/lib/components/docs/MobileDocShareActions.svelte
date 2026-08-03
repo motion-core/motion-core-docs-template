@@ -270,6 +270,7 @@
 										fill="none"
 										aria-hidden="true"
 										class="size-4 flex-none"
+										class:text-warning={copyState === 'error'}
 									>
 										<title>Markdown</title>
 										<path
