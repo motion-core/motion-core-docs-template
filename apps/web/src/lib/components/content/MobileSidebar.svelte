@@ -250,7 +250,12 @@
 		ontransitionend={handleSidebarTransitionEnd}
 	>
 		<div class="absolute top-0 right-0 flex justify-end p-4">
-			<button id={closeButtonId} onclick={closePanel} aria-label="Close menu">
+			<button
+				id={closeButtonId}
+				onclick={closePanel}
+				class="hit-target inline-flex size-10 items-center justify-center"
+				aria-label="Close menu"
+			>
 				<AppCloseIcon size={32} class="size-6" />
 			</button>
 		</div>

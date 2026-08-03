@@ -235,7 +235,7 @@
 	});
 
 	const buttonClass =
-		"card relative inline-flex h-9 w-full font-medium shrink-0 overflow-hidden items-center justify-center gap-2 rounded-sm bg-background px-4 py-2 text-sm whitespace-nowrap text-foreground transition-[background-color] duration-150 ease-out hover:bg-background-muted disabled:pointer-events-none disabled:opacity-50 has-[>svg]:px-3 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 flex-1 motion-reduce:transition-none";
+		"card relative inline-flex h-11 w-full font-medium shrink-0 overflow-hidden items-center justify-center gap-2 rounded-sm bg-background px-4 py-2 text-sm whitespace-nowrap text-foreground transition-[background-color] duration-150 ease-out hover:bg-background-muted disabled:pointer-events-none disabled:opacity-50 has-[>svg]:px-3 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 flex-1 motion-reduce:transition-none";
 </script>
 
 {#if hasActions}
@@ -296,7 +296,7 @@
 					id={dropdownTriggerId}
 					type="button"
 					onclick={toggleDropdown}
-					class="{buttonClass} w-auto! px-2.5!"
+					class="{buttonClass} hit-target w-auto! overflow-visible! px-2.5!"
 					aria-label={pageActionsConfig.moreActionsAriaLabel}
 					aria-haspopup="menu"
 					aria-controls={dropdownId}

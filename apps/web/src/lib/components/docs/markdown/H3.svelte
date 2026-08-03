@@ -67,7 +67,7 @@
 				<button
 					type="button"
 					class={cn(
-						'relative inline-flex size-6 shrink-0 items-center justify-center rounded-xs bg-background text-foreground card transition-[scale] duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none'
+						'hit-target relative inline-flex size-6 shrink-0 items-center justify-center rounded-xs bg-background text-foreground card transition-[scale] duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none'
 					)}
 					onclick={copyHeadingUrl}
 					aria-label={copied ? 'Copied heading link' : 'Copy heading link'}

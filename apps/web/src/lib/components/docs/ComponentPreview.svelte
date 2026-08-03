@@ -273,7 +273,7 @@
 								aria-controls={panelId}
 								tabindex={index === selectedTab ? 0 : -1}
 								class={cn(
-									'relative z-20 px-4 py-2.5 text-sm font-medium tracking-normal whitespace-nowrap transition-colors duration-150 ease-out outline-none select-none motion-reduce:transition-none',
+									'relative z-20 px-4 py-3 text-sm font-medium tracking-normal whitespace-nowrap transition-colors duration-150 ease-out outline-none select-none motion-reduce:transition-none',
 									index === selectedTab
 										? 'text-accent'
 										: 'text-foreground-muted hover:text-foreground'

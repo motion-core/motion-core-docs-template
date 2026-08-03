@@ -127,6 +127,39 @@ html {
 	}
 }
 
+/*
+ * Invisible pointer areas for controls that are intentionally smaller than the
+ * recommended touch target. Neighbouring compact targets should meet at their
+ * edges instead of overlapping.
+ */
+.hit-target,
+.hit-target-compact {
+	--hit-target-inline-size: 2.75rem;
+	--hit-target-block-size: 2.75rem;
+
+	position: relative;
+}
+
+.hit-target-compact {
+	--hit-target-inline-size: 2.25rem;
+	--hit-target-block-size: 2.5rem;
+}
+
+.hit-target-inline-32 {
+	--hit-target-inline-size: 2rem;
+}
+
+.hit-target::before,
+.hit-target-compact::before {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	inline-size: max(100%, var(--hit-target-inline-size));
+	block-size: max(100%, var(--hit-target-block-size));
+	content: '';
+	transform: translate(-50%, -50%);
+}
+
 @utility inset-shadow {
 	position: relative;
 	isolation: isolate;
