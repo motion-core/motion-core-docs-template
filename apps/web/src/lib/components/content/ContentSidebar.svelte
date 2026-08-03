@@ -8,6 +8,7 @@
 	import ScrollArea from '$lib/components/ui/ScrollArea.svelte';
 	import Dropdown from '$lib/components/ui/Dropdown.svelte';
 	import ThemeToggle from '$lib/components/ui/ThemeToggle.svelte';
+	import Tooltip from '$lib/components/ui/Tooltip.svelte';
 	import SearchTrigger from '$lib/components/content/search/SearchTrigger.svelte';
 	import { AppChevronRightIcon, AppGitHubIcon } from '$lib/components/icons';
 	import { getHref } from '$lib/content/manifest';
@@ -515,19 +516,27 @@
 			<ThemeToggle class="hit-target-inline-32" />
 		{/if}
 		{#if showRepositoryLink}
-			<div
-				class="card-outer flex size-8 items-center justify-center rounded-sm bg-background-inset p-1"
-			>
-				<a
-					class="focus-ring hit-target-compact hit-target-inline-32 group relative inline-flex size-6 cursor-pointer items-center justify-center rounded-[calc(var(--radius-base)*1.25)] bg-background text-foreground card transition-[scale,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none"
-					href={repositoryUrl}
-					target="_blank"
-					rel="external"
-					aria-label={`${repositoryAriaLabel} (opens in a new tab)`}
-				>
-					<AppGitHubIcon class="size-4 flex-none" />
-				</a>
-			</div>
+			<Tooltip content="Opens in a new tab">
+				{#snippet tooltip()}
+					{repositoryAriaLabel}
+				{/snippet}
+				{#snippet children({ describedBy })}
+					<div
+						class="card-outer flex size-8 items-center justify-center rounded-sm bg-background-inset p-1"
+					>
+						<a
+							class="focus-ring hit-target-compact hit-target-inline-32 group relative inline-flex size-6 cursor-pointer items-center justify-center rounded-[calc(var(--radius-base)*1.25)] bg-background text-foreground card transition-[scale,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none"
+							href={repositoryUrl}
+							target="_blank"
+							rel="external"
+							aria-label={repositoryAriaLabel}
+							aria-describedby={describedBy}
+						>
+							<AppGitHubIcon class="size-4 flex-none" />
+						</a>
+					</div>
+				{/snippet}
+			</Tooltip>
 		{/if}
 	</div>
 </aside>
