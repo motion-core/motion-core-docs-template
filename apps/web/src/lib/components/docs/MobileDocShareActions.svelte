@@ -241,7 +241,7 @@
 {#if hasActions}
 	<div class="relative z-20 mt-8 flex w-full gap-2 lg:hidden">
 		{#if canShowCopy}
-			<div class="inset-shadow w-full rounded-md bg-background-inset p-1.5">
+			<div class="card-outer w-full rounded-md bg-background-inset p-1.5">
 				<button
 					type="button"
 					onclick={() => void handleCopy()}
@@ -291,7 +291,7 @@
 		{/if}
 
 		{#if hasMenuActions}
-			<div class="inset-shadow relative rounded-md bg-background-inset p-1.5">
+			<div class="card-outer relative rounded-md bg-background-inset p-1.5">
 				<button
 					id={dropdownTriggerId}
 					type="button"
