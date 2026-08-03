@@ -179,7 +179,11 @@
 
 <div
 	bind:this={containerEl}
-	class={cn('inset-shadow relative inline-block rounded-sm bg-background-inset', className)}
+	class={cn(
+		'inset-shadow relative inline-block rounded-sm bg-background-inset',
+		isOpen && 'z-50',
+		className
+	)}
 	{...restProps}
 	{onkeydown}
 	onfocusout={handleFocusOut}
@@ -205,7 +209,7 @@
 
 	{#if isOpen}
 		<div
-			class="absolute z-50 mt-1 flex min-w-full flex-col gap-1 rounded-sm bg-background p-1 shadow-2xl card"
+			class="absolute top-full left-0 z-50 mt-1 flex min-w-full flex-col gap-1 rounded-sm bg-background p-1 shadow-2xl card"
 			role="listbox"
 			transition:popTransition
 		>
