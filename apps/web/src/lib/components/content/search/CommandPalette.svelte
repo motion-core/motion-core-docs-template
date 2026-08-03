@@ -268,6 +268,7 @@
 		class="fixed inset-0 z-60 flex items-start justify-center p-4 sm:pt-[10vh]"
 		role="dialog"
 		aria-modal="true"
+		aria-label={searchConfig.dialogPlaceholder}
 		tabindex="-1"
 		onclick={(e) => {
 			if (e.target === e.currentTarget) close();
