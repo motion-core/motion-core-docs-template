@@ -108,23 +108,6 @@ html {
 		@apply bg-background font-sans text-foreground antialiased;
 	}
 
-	/*
-	 * Temporary safety net until generated Shiki <pre> elements are removed from
-	 * the tab order. Component-level focus rings take precedence where present.
-	 */
-	* {
-		outline: 2px solid transparent;
-		outline-offset: 2px;
-		transition:
-			outline-color 0.15s ease-out,
-			outline-offset 0.15s ease-out;
-	}
-
-	*:focus-visible {
-		outline-color: var(--color-accent);
-		outline-offset: 2px;
-	}
-
 	::selection {
 		background-color: oklch(from var(--color-accent) l c h / 0.25);
 		color: var(--color-foreground);
