@@ -55,7 +55,7 @@
 
 	const docOgImage = $derived(
 		sectionUi.pageActions.enabled && metadata
-			? new URL(`/${sectionId}/og/${metadata.slug}`, siteOrigin).href
+			? new URL(`/${sectionId}/og/${metadata.slug || 'index'}`, siteOrigin).href
 			: new URL(siteConfig.ogImage, siteOrigin).href
 	);
 
