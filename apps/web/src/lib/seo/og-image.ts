@@ -203,8 +203,8 @@ const createComponent = ({
 					left: OG_GRID_INSET + 18,
 					display: 'flex',
 					alignItems: 'center',
-					gap: 16,
-					height: 42
+					gap: 14,
+					height: 28
 				}
 			},
 			el('img', {
@@ -212,8 +212,8 @@ const createComponent = ({
 				alt: '',
 				style: {
 					display: 'flex',
-					width: 72,
-					height: 42
+					width: 48,
+					height: 28
 				}
 			}),
 			el(
@@ -222,7 +222,7 @@ const createComponent = ({
 					style: {
 						display: 'flex',
 						color: withAlpha(colors.foreground, 0.58),
-						fontSize: 56,
+						fontSize: 28,
 						fontWeight: 500,
 						letterSpacing: '-0.02em',
 						lineHeight: 1
