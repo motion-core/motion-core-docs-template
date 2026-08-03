@@ -34,7 +34,8 @@
 		thumbTabbable = true,
 		viewportTabbable = true
 	}: Props = $props();
-	const viewportId = $derived(id ?? undefined);
+	const generatedId = $props.id();
+	const viewportId = $derived(id ?? `scroll-area-${generatedId}`);
 
 	let viewport = $state<HTMLDivElement | null>(null);
 	let isDragging = $state(false);
@@ -55,6 +56,8 @@
 	let isScrolling = $state(false);
 	let isHoveringVerticalTrack = $state(false);
 	let isHoveringHorizontalTrack = $state(false);
+	let isVerticalThumbFocused = $state(false);
+	let isHorizontalThumbFocused = $state(false);
 	let scrollTimeout: ReturnType<typeof setTimeout> | undefined;
 
 	const verticalEnabled = $derived(mode === 'vertical' || mode === 'both');
@@ -306,7 +309,10 @@
 		<div
 			class={cn(
 				'absolute top-0 right-0 w-2.5 p-px transition-opacity duration-300 motion-reduce:transition-none',
-				isScrolling || (isDragging && dragAxis === 'vertical') || isHoveringVerticalTrack
+				isScrolling ||
+					(isDragging && dragAxis === 'vertical') ||
+					isHoveringVerticalTrack ||
+					isVerticalThumbFocused
 					? 'opacity-100'
 					: 'opacity-0'
 			)}
@@ -335,6 +341,8 @@
 				onkeydown={(event) => {
 					onThumbKeyDown(event, 'vertical');
 				}}
+				onfocus={() => (isVerticalThumbFocused = true)}
+				onblur={() => (isVerticalThumbFocused = false)}
 			></div>
 		</div>
 	{/if}
@@ -343,7 +351,10 @@
 		<div
 			class={cn(
 				'absolute bottom-0 left-0 h-2.5 p-px transition-opacity duration-300 motion-reduce:transition-none',
-				isScrolling || (isDragging && dragAxis === 'horizontal') || isHoveringHorizontalTrack
+				isScrolling ||
+					(isDragging && dragAxis === 'horizontal') ||
+					isHoveringHorizontalTrack ||
+					isHorizontalThumbFocused
 					? 'opacity-100'
 					: 'opacity-0'
 			)}
@@ -372,6 +383,8 @@
 				onkeydown={(event) => {
 					onThumbKeyDown(event, 'horizontal');
 				}}
+				onfocus={() => (isHorizontalThumbFocused = true)}
+				onblur={() => (isHorizontalThumbFocused = false)}
 			></div>
 		</div>
 	{/if}
