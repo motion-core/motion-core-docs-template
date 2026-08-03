@@ -1,3 +1,7 @@
+<script module lang="ts">
+	let installationTabsCounter = 0;
+</script>
+
 <script lang="ts">
 	import { SvelteMap } from 'svelte/reactivity';
 	import { cn } from '$lib/utils/cn';
@@ -18,6 +22,9 @@
 	};
 
 	let { pkg = siteConfig.package.name, args, isDev = false }: Props = $props();
+	installationTabsCounter += 1;
+	const tabsInstanceId = `installation-tabs-${installationTabsCounter.toString()}`;
+	const panelId = `${tabsInstanceId}-panel`;
 	let tabList = $state<HTMLDivElement | null>(null);
 	let activeIndicatorLeft = $state(0);
 	let activeIndicatorWidth = $state(0);
@@ -42,6 +49,49 @@
 	);
 
 	const activeCommand = $derived(commands[packageManagerStore.active]);
+	const activeIndex = $derived(Math.max(0, packageManagers.indexOf(packageManagerStore.active)));
+	const activeTabId = $derived(`${tabsInstanceId}-tab-${activeIndex.toString()}`);
+
+	function setActiveTab(index: number) {
+		packageManagerStore.active = packageManagers[index];
+	}
+
+	function focusTabByIndex(index: number) {
+		const tabElement = tabRefs.get(packageManagers[index]);
+		tabElement?.focus();
+	}
+
+	function handleTabKeydown(event: KeyboardEvent, index: number) {
+		const lastIndex = packageManagers.length - 1;
+		if (lastIndex < 0) return;
+		let nextIndex: number;
+
+		switch (event.key) {
+			case 'ArrowRight':
+			case 'ArrowDown':
+				event.preventDefault();
+				nextIndex = index === lastIndex ? 0 : index + 1;
+				break;
+			case 'ArrowLeft':
+			case 'ArrowUp':
+				event.preventDefault();
+				nextIndex = index === 0 ? lastIndex : index - 1;
+				break;
+			case 'Home':
+				event.preventDefault();
+				nextIndex = 0;
+				break;
+			case 'End':
+				event.preventDefault();
+				nextIndex = lastIndex;
+				break;
+			default:
+				return;
+		}
+
+		setActiveTab(nextIndex);
+		focusTabByIndex(nextIndex);
+	}
 
 	function registerTab(node: HTMLElement, pm: PackageManager) {
 		tabRefs.set(pm, node as HTMLButtonElement);
@@ -139,7 +189,12 @@
 		<div
 			class="relative flex items-center justify-between rounded-t-md after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border after:shadow-2xs after:shadow-white after:content-[''] dark:after:bg-background-inset dark:after:shadow-border"
 		>
-			<div class="relative flex items-center" bind:this={tabList}>
+			<div
+				class="relative flex items-center"
+				role="tablist"
+				aria-label="Package manager"
+				bind:this={tabList}
+			>
 				{#if activeIndicatorWidth > 0}
 					<div
 						class="tab-active-line pointer-events-none absolute bottom-0 left-0 z-10 h-0.5 transition-[transform,width] duration-150 ease-out motion-reduce:transition-none"
@@ -150,9 +205,20 @@
 					></div>
 				{/if}
 
-				{#each packageManagers as pm (pm)}
+				{#each packageManagers as pm, index (pm)}
 					<button
-						onclick={() => (packageManagerStore.active = pm)}
+						type="button"
+						id={`${tabsInstanceId}-tab-${index.toString()}`}
+						role="tab"
+						aria-selected={index === activeIndex}
+						aria-controls={panelId}
+						tabindex={index === activeIndex ? 0 : -1}
+						onclick={() => {
+							setActiveTab(index);
+						}}
+						onkeydown={(event) => {
+							handleTabKeydown(event, index);
+						}}
 						class={cn(
 							'focus-ring package-manager-tab relative z-20 px-4 py-3 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none',
 							packageManagerStore.active === pm
@@ -171,6 +237,9 @@
 		</div>
 
 		<div
+			id={panelId}
+			role="tabpanel"
+			aria-labelledby={activeTabId}
 			class="min-h-12.5 p-4 [&>div]:mt-0 [&>div]:rounded-none [&>div]:border-0 [&>div]:bg-transparent [&>div]:p-0 [&>div]:shadow-none [&>div]:[box-shadow:none]!"
 		>
 			<Pre code="" unstyled={true}>

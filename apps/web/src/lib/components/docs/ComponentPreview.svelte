@@ -315,6 +315,8 @@
 								htmlLight={highlightedSources[activeSource.name].light}
 								htmlDark={highlightedSources[activeSource.name].dark}
 								unstyled={true}
+								scrollThumbTabbable={true}
+								scrollViewportTabbable={false}
 							/>
 						{:else if codeSlot}
 							{@render codeSlot()}

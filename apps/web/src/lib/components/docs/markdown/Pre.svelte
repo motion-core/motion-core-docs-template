@@ -9,6 +9,8 @@
 		children?: Snippet;
 		code?: string;
 		unstyled?: boolean;
+		scrollThumbTabbable?: boolean;
+		scrollViewportTabbable?: boolean;
 		[prop: string]: unknown;
 	};
 
@@ -16,6 +18,8 @@
 	const className = $derived((props as ComponentProps).class ?? '');
 	const code = $derived((props as ComponentProps).code ?? '');
 	const unstyled = $derived((props as ComponentProps).unstyled ?? false);
+	const scrollThumbTabbable = $derived((props as ComponentProps).scrollThumbTabbable ?? false);
+	const scrollViewportTabbable = $derived((props as ComponentProps).scrollViewportTabbable ?? true);
 	const children = $derived((props as ComponentProps).children);
 	const restProps = $derived.by(() => {
 		const {
@@ -23,6 +27,8 @@
 			children: _children,
 			code: _code,
 			unstyled: _unstyled,
+			scrollThumbTabbable: _scrollThumbTabbable,
+			scrollViewportTabbable: _scrollViewportTabbable,
 			...rest
 		} = props as ComponentProps;
 		return rest;
@@ -39,7 +45,12 @@
 			className
 		)}
 	>
-		<ScrollArea mode="horizontal" class="w-full" thumbTabbable={false}>
+		<ScrollArea
+			mode="horizontal"
+			class="w-full"
+			thumbTabbable={scrollThumbTabbable}
+			viewportTabbable={scrollViewportTabbable}
+		>
 			{@render children?.()}
 		</ScrollArea>
 		{#if code}
