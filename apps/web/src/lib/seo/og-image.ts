@@ -1,7 +1,7 @@
 import ImageResponse from '@takumi-rs/image-response';
 import interLatin400DataUri from '@fontsource/inter/files/inter-latin-400-normal.woff2?inline';
 import interLatin500DataUri from '@fontsource/inter/files/inter-latin-500-normal.woff2?inline';
-import { brandLogoRaw } from '$lib';
+import { brandLogoRaw, brandingConfig } from '$lib';
 import { ogThemeColors, toSvgColor, withAlpha } from '$lib/seo/og-theme';
 
 export const OG_WIDTH = 1200;
@@ -194,18 +194,43 @@ const createComponent = ({
 		verticalDivider(OG_WIDTH - OG_GRID_INSET),
 		horizontalDivider(OG_GRID_INSET),
 		horizontalDivider(OG_HEIGHT - OG_GRID_INSET),
-		el('img', {
-			src: logoDataUri,
-			alt: '',
-			style: {
-				position: 'absolute',
-				top: OG_GRID_INSET + 18,
-				left: OG_GRID_INSET + 18,
-				display: 'flex',
-				width: 72,
-				height: 42
-			}
-		}),
+		el(
+			'div',
+			{
+				style: {
+					position: 'absolute',
+					top: OG_GRID_INSET + 18,
+					left: OG_GRID_INSET + 18,
+					display: 'flex',
+					alignItems: 'center',
+					gap: 16,
+					height: 42
+				}
+			},
+			el('img', {
+				src: logoDataUri,
+				alt: '',
+				style: {
+					display: 'flex',
+					width: 72,
+					height: 42
+				}
+			}),
+			el(
+				'div',
+				{
+					style: {
+						display: 'flex',
+						color: withAlpha(colors.foreground, 0.58),
+						fontSize: 28,
+						fontWeight: 500,
+						letterSpacing: '-0.02em',
+						lineHeight: 1
+					}
+				},
+				brandingConfig.name
+			)
+		),
 		el(
 			'div',
 			{
