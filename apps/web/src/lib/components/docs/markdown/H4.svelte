@@ -4,6 +4,7 @@
 	import { copyToClipboard } from '$lib/utils/copy';
 
 	import { AppCheckIcon, AppCopyIcon } from '$lib/components/icons';
+	import Tooltip from '$lib/components/ui/Tooltip.svelte';
 
 	type ComponentProps = {
 		id?: string;
@@ -64,32 +65,37 @@
 			<span
 				class="card-outer flex items-center rounded-sm p-1 opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none"
 			>
-				<button
-					type="button"
-					class={cn(
-						'focus-ring hit-target relative inline-flex size-6 shrink-0 items-center justify-center rounded-xs bg-background text-foreground card transition-[scale,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none'
-					)}
-					onclick={copyHeadingUrl}
-					aria-label={copied ? 'Copied heading link' : 'Copy heading link'}
-				>
-					<span
-						class={cn(
-							'absolute inline-flex items-center justify-center transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale] motion-reduce:transform-none motion-reduce:blur-none motion-reduce:transition-none motion-reduce:will-change-auto',
-							copied ? 'scale-[0.25] opacity-0 blur-xs' : 'blur-0 scale-100 opacity-100'
-						)}
-					>
-						<AppCopyIcon size={16} />
-					</span>
+				<Tooltip content={copied ? 'Heading link copied' : 'Copies a link to this heading'}>
+					{#snippet children({ describedBy })}
+						<button
+							type="button"
+							class={cn(
+								'focus-ring hit-target relative inline-flex size-6 shrink-0 items-center justify-center rounded-xs bg-background text-foreground card transition-[scale,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none'
+							)}
+							onclick={copyHeadingUrl}
+							aria-label={copied ? 'Copied heading link' : 'Copy heading link'}
+							aria-describedby={describedBy}
+						>
+							<span
+								class={cn(
+									'absolute inline-flex items-center justify-center transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale] motion-reduce:transform-none motion-reduce:blur-none motion-reduce:transition-none motion-reduce:will-change-auto',
+									copied ? 'scale-[0.25] opacity-0 blur-xs' : 'blur-0 scale-100 opacity-100'
+								)}
+							>
+								<AppCopyIcon size={16} />
+							</span>
 
-					<span
-						class={cn(
-							'absolute inline-flex items-center justify-center transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale] motion-reduce:transform-none motion-reduce:blur-none motion-reduce:transition-none motion-reduce:will-change-auto',
-							copied ? 'blur-0 scale-100 opacity-100' : 'scale-[0.25] opacity-0 blur-xs'
-						)}
-					>
-						<AppCheckIcon size={16} />
-					</span>
-				</button>
+							<span
+								class={cn(
+									'absolute inline-flex items-center justify-center transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale] motion-reduce:transform-none motion-reduce:blur-none motion-reduce:transition-none motion-reduce:will-change-auto',
+									copied ? 'blur-0 scale-100 opacity-100' : 'scale-[0.25] opacity-0 blur-xs'
+								)}
+							>
+								<AppCheckIcon size={16} />
+							</span>
+						</button>
+					{/snippet}
+				</Tooltip>
 			</span>
 		{/if}
 	</span>
