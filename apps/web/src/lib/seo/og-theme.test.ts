@@ -19,7 +19,7 @@ import {
 describe('OG theme colors', () => {
 	it('resolves nested CSS token references for both themes', () => {
 		expect(ogThemeColors.light.backgroundInset).toBe('oklch(0.9764 0.0013 265)');
-		expect(ogThemeColors.dark.backgroundInset).toBe('oklch(0.1599 0.0039 265)');
+		expect(ogThemeColors.dark.backgroundInset).toBe('oklch(0.2099 0.0039 265)');
 		expect(ogThemeColors.dark.accent).toBe('oklch(0.6996 0.181959 44.4414)');
 	});
 
