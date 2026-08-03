@@ -515,15 +515,19 @@
 			<ThemeToggle class="hit-target-inline-32" />
 		{/if}
 		{#if showRepositoryLink}
-			<a
-				class="focus-ring hit-target-compact hit-target-inline-32 group inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground transition-[scale,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none"
-				href={repositoryUrl}
-				target="_blank"
-				rel="external"
-				aria-label={`${repositoryAriaLabel} (opens in a new tab)`}
+			<div
+				class="card-outer flex size-8 items-center justify-center rounded-sm bg-background-inset p-1"
 			>
-				<AppGitHubIcon class="size-4 flex-none" />
-			</a>
+				<a
+					class="focus-ring hit-target-compact hit-target-inline-32 group relative inline-flex size-6 cursor-pointer items-center justify-center rounded-[calc(var(--radius-base)*1.25)] bg-background text-foreground card transition-[scale,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none"
+					href={repositoryUrl}
+					target="_blank"
+					rel="external"
+					aria-label={`${repositoryAriaLabel} (opens in a new tab)`}
+				>
+					<AppGitHubIcon class="size-4 flex-none" />
+				</a>
+			</div>
 		{/if}
 	</div>
 </aside>
