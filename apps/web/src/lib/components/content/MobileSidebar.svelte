@@ -9,6 +9,7 @@
 	import { siteConfig } from '$lib/config/site';
 	import { AppCloseIcon, AppMenuIcon } from '$lib/components/icons';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
+	import { prefersReducedMotion } from '$lib/utils/motion';
 
 	const defaultSectionLinks = getContentSectionLinks();
 
@@ -83,6 +84,15 @@
 			return;
 		}
 
+		if (prefersReducedMotion()) {
+			isVisible = true;
+			isOpen = true;
+			requestAnimationFrame(() => {
+				getCloseButton()?.focus();
+			});
+			return;
+		}
+
 		isVisible = true;
 		requestAnimationFrame(() => {
 			isOpen = true;
@@ -102,6 +112,9 @@
 	function close(options: { restoreFocus?: boolean } = {}) {
 		const { restoreFocus = true } = options;
 		isOpen = false;
+		if (prefersReducedMotion()) {
+			isVisible = false;
+		}
 		setBodyOverflow('');
 
 		if (restoreFocus) {
@@ -192,7 +205,7 @@
 >
 	<a
 		href={resolve('/')}
-		class="inline-flex items-center gap-1 px-2 py-2 text-sm tracking-tight text-foreground transition-colors duration-150 ease-out hover:text-foreground"
+		class="inline-flex items-center gap-1 px-2 py-2 text-sm tracking-tight text-foreground transition-colors duration-150 ease-out hover:text-foreground motion-reduce:transition-none"
 	>
 		<span
 			class="inline-flex shrink-0 items-center text-accent [&>svg]:size-4 [&>svg]:fill-current"
@@ -206,7 +219,7 @@
 	<button
 		id={toggleButtonId}
 		onclick={toggle}
-		class="-mr-2 inline-flex size-10 items-center justify-center gap-2 rounded-sm text-sm whitespace-nowrap text-foreground transition-colors duration-150 ease-out hover:bg-background-muted lg:hidden"
+		class="-mr-2 inline-flex size-10 items-center justify-center gap-2 rounded-sm text-sm whitespace-nowrap text-foreground transition-colors duration-150 ease-out hover:bg-background-muted motion-reduce:transition-none lg:hidden"
 		aria-label="Toggle menu"
 	>
 		<AppMenuIcon size={20} />
@@ -278,5 +291,19 @@
 
 	.sidebar.active {
 		transform: translateX(0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.overlay {
+			transition: none;
+			will-change: auto;
+		}
+
+		.sidebar,
+		.sidebar.active {
+			transform: translateX(0);
+			transition: none;
+			will-change: auto;
+		}
 	}
 </style>

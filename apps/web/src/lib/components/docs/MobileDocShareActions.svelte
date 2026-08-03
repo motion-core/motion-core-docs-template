@@ -10,6 +10,7 @@
 	import { copyToClipboard } from '$lib/utils/copy';
 	import { AppCheckIcon, AppGitHubIcon, AppMoreHorizontalIcon } from '$lib/components/icons';
 	import { onMount, tick } from 'svelte';
+	import { motionDuration, motionDistance } from '$lib/utils/motion';
 
 	type Props = {
 		rawPath?: string | null;
@@ -234,7 +235,7 @@
 	});
 
 	const buttonClass =
-		"card relative inline-flex h-9 w-full font-medium shrink-0 overflow-hidden items-center justify-center gap-2 rounded-sm bg-background px-4 py-2 text-sm whitespace-nowrap text-foreground transition-[background-color] duration-150 ease-out hover:bg-background-muted disabled:pointer-events-none disabled:opacity-50 has-[>svg]:px-3 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 flex-1";
+		"card relative inline-flex h-9 w-full font-medium shrink-0 overflow-hidden items-center justify-center gap-2 rounded-sm bg-background px-4 py-2 text-sm whitespace-nowrap text-foreground transition-[background-color] duration-150 ease-out hover:bg-background-muted disabled:pointer-events-none disabled:opacity-50 has-[>svg]:px-3 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 flex-1 motion-reduce:transition-none";
 </script>
 
 {#if hasActions}
@@ -251,10 +252,14 @@
 					<span class="grid place-items-center" style="grid-template-areas: 'content';">
 						{#key copyState}
 							<span
-								class="flex items-center gap-2 font-medium tracking-normal text-foreground will-change-transform"
+								class="flex items-center gap-2 font-medium tracking-normal text-foreground will-change-transform motion-reduce:will-change-auto"
 								style="grid-area: content;"
-								in:fly={{ y: 20, duration: 300, easing: backOut }}
-								out:fly={{ y: -20, duration: 200, easing: backOut }}
+								in:fly={{ y: motionDistance(20), duration: motionDuration(300), easing: backOut }}
+								out:fly={{
+									y: motionDistance(-20),
+									duration: motionDuration(200),
+									easing: backOut
+								}}
 							>
 								{#if copyState === 'success'}
 									<AppCheckIcon class="size-4 flex-none" />
@@ -308,8 +313,8 @@
 						class="z-50 flex w-48 origin-top-right flex-col gap-0.5 rounded-md bg-background p-1 card"
 						role="menu"
 						aria-label={pageActionsConfig.moreActionsAriaLabel}
-						in:fly={{ y: -5, duration: 200, easing: backOut }}
-						out:fly={{ y: -5, duration: 150, easing: backOut }}
+						in:fly={{ y: motionDistance(-5), duration: motionDuration(200), easing: backOut }}
+						out:fly={{ y: motionDistance(-5), duration: motionDuration(150), easing: backOut }}
 					>
 						{#if canShowRepository}
 							<a
@@ -317,7 +322,7 @@
 								target="_blank"
 								rel="external"
 								role="menuitem"
-								class="group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-colors hover:bg-background-muted hover:text-foreground"
+								class="group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-colors hover:bg-background-muted hover:text-foreground motion-reduce:transition-none"
 							>
 								<AppGitHubIcon class="size-4 flex-none" />
 								{pageActionsConfig.repositoryLinkLabel}
@@ -331,7 +336,7 @@
 								target="_blank"
 								rel="external"
 								role="menuitem"
-								class="group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-colors hover:bg-background-muted hover:text-foreground"
+								class="group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-colors hover:bg-background-muted hover:text-foreground motion-reduce:transition-none"
 							>
 								<svg
 									role="img"
@@ -356,7 +361,7 @@
 								target="_blank"
 								rel="external"
 								role="menuitem"
-								class="group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-colors hover:bg-background-muted hover:text-foreground"
+								class="group flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm font-medium tracking-normal text-foreground-muted transition-colors hover:bg-background-muted hover:text-foreground motion-reduce:transition-none"
 							>
 								<svg
 									role="img"

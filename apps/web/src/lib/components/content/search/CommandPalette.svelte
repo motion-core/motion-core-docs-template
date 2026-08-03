@@ -10,6 +10,7 @@
 	import ScrollArea from '$lib/components/ui/ScrollArea.svelte';
 	import { onMount } from 'svelte';
 	import { AppEnterIcon, AppSearchIcon } from '$lib/components/icons';
+	import { motionDuration, motionDistance } from '$lib/utils/motion';
 
 	const { searchConfig = contentUiDefaults.search }: { searchConfig?: SectionUiConfig['search'] } =
 		$props();
@@ -219,7 +220,7 @@
 {#if searchConfig.enabled && searchState.isOpen}
 	<div
 		class="fixed inset-0 z-60 bg-background-inset/80 backdrop-blur-sm"
-		transition:fade={{ duration: 150 }}
+		transition:fade={{ duration: motionDuration(150) }}
 		onclick={close}
 		role="presentation"
 	></div>
@@ -240,8 +241,8 @@
 			class="relative w-full max-w-164 transform-gpu rounded-lg bg-background shadow-2xl card"
 			role="document"
 			transition:scale={{
-				duration: 300,
-				start: 0.95,
+				duration: motionDuration(300),
+				start: 1 - motionDistance(0.05),
 				easing: cubicOut
 			}}
 			onoutroend={() => {
@@ -268,7 +269,7 @@
 			</div>
 
 			<div
-				class="overflow-hidden transition-[height] duration-300 ease-out"
+				class="overflow-hidden transition-[height] duration-300 ease-out motion-reduce:transition-none"
 				style="height: {contentHeight}px"
 			>
 				<div bind:clientHeight={contentHeight}>
@@ -296,7 +297,7 @@
 									{@const isSelected = i === selectedIndex}
 									<button
 										class={cn(
-											'group relative z-10 flex w-full flex-col items-start gap-1 rounded-sm px-3 py-2 text-sm font-medium tracking-normal transition-colors duration-150 ease-out',
+											'group relative z-10 flex w-full flex-col items-start gap-1 rounded-sm px-3 py-2 text-sm font-medium tracking-normal transition-colors duration-150 ease-out motion-reduce:transition-none',
 											isChild && 'pl-8',
 											isSelected ? 'text-foreground' : 'text-foreground hover:text-foreground'
 										)}
@@ -422,6 +423,14 @@
 			opacity 150ms ease-out;
 		will-change: transform, height, opacity;
 		z-index: 20;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.command-results::before,
+		.command-results::after {
+			transition: none;
+			will-change: auto;
+		}
 	}
 
 	@media (max-width: 1023.98px) {

@@ -305,7 +305,7 @@
 	{#if showVerticalTrack}
 		<div
 			class={cn(
-				'absolute top-0 right-0 w-2.5 p-px transition-opacity duration-300',
+				'absolute top-0 right-0 w-2.5 p-px transition-opacity duration-300 motion-reduce:transition-none',
 				isScrolling || (isDragging && dragAxis === 'vertical') || isHoveringVerticalTrack
 					? 'opacity-100'
 					: 'opacity-0'
@@ -324,7 +324,7 @@
 				aria-valuenow={viewport?.scrollTop ?? 0}
 				tabindex={thumbTabbable ? 0 : -1}
 				class={cn(
-					'relative rounded-full bg-foreground/10 transition-colors duration-150 hover:bg-foreground/30 active:bg-foreground/50',
+					'relative rounded-full bg-foreground/10 transition-colors duration-150 hover:bg-foreground/30 active:bg-foreground/50 motion-reduce:transition-none',
 					isDragging && dragAxis === 'vertical' && 'bg-foreground/50'
 				)}
 				style:height={`${verticalThumbSize.toString()}px`}
@@ -342,7 +342,7 @@
 	{#if showHorizontalTrack}
 		<div
 			class={cn(
-				'absolute bottom-0 left-0 h-2.5 p-px transition-opacity duration-300',
+				'absolute bottom-0 left-0 h-2.5 p-px transition-opacity duration-300 motion-reduce:transition-none',
 				isScrolling || (isDragging && dragAxis === 'horizontal') || isHoveringHorizontalTrack
 					? 'opacity-100'
 					: 'opacity-0'
@@ -361,7 +361,7 @@
 				aria-valuenow={viewport?.scrollLeft ?? 0}
 				tabindex={thumbTabbable ? 0 : -1}
 				class={cn(
-					'relative h-full rounded-full bg-foreground/10 transition-colors duration-150 hover:bg-foreground/30 active:bg-foreground/50',
+					'relative h-full rounded-full bg-foreground/10 transition-colors duration-150 hover:bg-foreground/30 active:bg-foreground/50 motion-reduce:transition-none',
 					isDragging && dragAxis === 'horizontal' && 'bg-foreground/50'
 				)}
 				style:width={`${horizontalThumbSize.toString()}px`}

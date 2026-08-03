@@ -14,7 +14,7 @@
 <button
 	type="button"
 	class={cn(
-		'group transition-scale inset-shadow relative inline-flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95]',
+		'group transition-scale inset-shadow relative inline-flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none',
 		className
 	)}
 	onclick={themeStore.toggle}
@@ -40,6 +40,15 @@
 			filter 150ms ease-out,
 			scale 150ms ease-out;
 		will-change: opacity, filter, scale;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.theme-toggle-icon {
+			filter: none;
+			scale: 1;
+			transition: none;
+			will-change: auto;
+		}
 	}
 
 	.theme-toggle-sun {
