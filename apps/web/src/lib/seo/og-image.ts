@@ -222,7 +222,7 @@ const createComponent = ({
 					style: {
 						display: 'flex',
 						color: withAlpha(colors.foreground, 0.58),
-						fontSize: 28,
+						fontSize: 56,
 						fontWeight: 500,
 						letterSpacing: '-0.02em',
 						lineHeight: 1
