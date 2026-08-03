@@ -250,8 +250,13 @@
 				contentHeight = 0;
 			}}
 		>
+			<!--
+				Intentional focus-ring exception: DOM focus stays on the search input while the
+				active result indicator communicates keyboard position. A second ring around
+				the palette input would compete with that selected-result treatment.
+			-->
 			<div
-				class="focus-within-ring relative flex items-center px-3 transition-[box-shadow] duration-150 focus-within:ring-2 focus-within:ring-inset focus-within:ring-accent motion-reduce:transition-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border after:shadow-2xs after:shadow-white after:content-[''] dark:after:bg-background-inset dark:after:shadow-border"
+				class="relative flex items-center px-3 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border after:shadow-2xs after:shadow-white after:content-[''] dark:after:bg-background-inset dark:after:shadow-border"
 			>
 				<AppSearchIcon size={24} class="mr-2 text-foreground-muted/70" />
 				<input
@@ -297,7 +302,7 @@
 									{@const isSelected = i === selectedIndex}
 									<button
 										class={cn(
-											'focus-ring group relative z-10 flex w-full flex-col items-start gap-1 rounded-sm px-3 py-2 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
+											'group relative z-10 flex w-full flex-col items-start gap-1 rounded-sm px-3 py-2 text-sm font-medium tracking-normal transition-colors duration-150 ease-out motion-reduce:transition-none',
 											isChild && 'pl-8',
 											isSelected ? 'text-foreground' : 'text-foreground hover:text-foreground'
 										)}
