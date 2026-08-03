@@ -380,7 +380,10 @@
 
 <aside class="flex h-full min-h-0 flex-col bg-background" aria-label={navigationLabel + ' sidebar'}>
 	{#if showBranding}
-		<a href={resolve('/')} class="mb-4 flex items-center gap-2 p-4 pb-0 lg:p-0">
+		<a
+			href={resolve('/')}
+			class="focus-ring mb-4 flex items-center gap-2 rounded-sm p-4 pb-0 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent lg:p-0"
+		>
 			<span
 				class="inline-flex shrink-0 items-center text-accent [&>svg]:size-6 [&>svg]:fill-current"
 				aria-hidden="true"
@@ -439,7 +442,7 @@
 								showHoverIndicator(event.currentTarget);
 							}}
 							class={cn(
-								'relative z-10 flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out hover:text-foreground motion-reduce:transition-none',
+								'focus-ring relative z-10 flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
 								groupIsActive ? 'text-foreground' : 'text-foreground-muted'
 							)}
 						>
@@ -470,7 +473,7 @@
 											}}
 											use:registerActiveChild={isActive}
 											class={cn(
-												'relative block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out motion-reduce:transition-none',
+												'focus-ring relative block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
 												isActive
 													? 'sidebar-active-child text-accent'
 													: 'text-foreground-muted hover:text-foreground'
@@ -496,7 +499,7 @@
 							showHoverIndicator(event.currentTarget);
 						}}
 						class={cn(
-							'relative z-10 block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-colors duration-150 ease-out motion-reduce:transition-none',
+							'focus-ring relative z-10 block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
 							isActive ? 'text-accent' : 'text-foreground-muted hover:text-foreground'
 						)}
 					>
@@ -513,7 +516,7 @@
 		{/if}
 		{#if showRepositoryLink}
 			<a
-				class="hit-target-compact hit-target-inline-32 group transition-scale inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none"
+				class="focus-ring hit-target-compact hit-target-inline-32 group inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground transition-[scale,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none"
 				href={repositoryUrl}
 				target="_blank"
 				rel="external"
