@@ -179,7 +179,7 @@
 
 <div
 	bind:this={containerEl}
-	class={cn('relative inline-block', className)}
+	class={cn('inset-shadow relative inline-block rounded-sm bg-background-inset', className)}
 	{...restProps}
 	{onkeydown}
 	onfocusout={handleFocusOut}
@@ -192,7 +192,7 @@
 		aria-expanded={isOpen}
 		onclick={toggle}
 		onkeydown={handleTriggerKeydown}
-		class="focus-ring inset-shadow inline-flex w-full cursor-default items-center justify-between gap-1 rounded-sm bg-background-inset px-3 py-1.5 text-sm font-medium text-foreground-muted/70 transition-[color,box-shadow] hover:text-foreground-muted outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none"
+		class="focus-ring relative inline-flex w-full cursor-default items-center justify-between gap-1 rounded-sm px-3 py-1.5 text-sm font-medium text-foreground-muted/70 transition-[color,box-shadow] duration-150 ease-out hover:text-foreground-muted outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
 	>
 		<span class="flex items-center gap-1.5 select-none">
 			{#if activeSection?.icon}

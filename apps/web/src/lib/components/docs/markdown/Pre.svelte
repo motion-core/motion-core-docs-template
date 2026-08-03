@@ -29,7 +29,7 @@
 	});
 </script>
 
-<div class="inset-shadow mt-8 rounded-lg bg-background-inset p-1.5">
+<div class="card-outer mt-8 rounded-lg bg-background-inset p-1.5">
 	<div
 		{...restProps}
 		class={cn(
