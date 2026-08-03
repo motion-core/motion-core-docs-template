@@ -27,8 +27,13 @@ export const siteConfig = {
 		'template',
 		'motion core documentation template'
 	],
-	/** Default social preview image path. */
-	ogImage: '/og-image.jpg',
+	/** Default social preview image endpoint. */
+	ogImage: '/og',
+	/** Browser chrome colors synchronized with the light and dark inset surfaces. */
+	themeColor: {
+		light: '#f7f7f8',
+		dark: '#17181a'
+	},
 	/** External profile links used by docs actions and metadata. */
 	links: {
 		github: 'https://example.com/',

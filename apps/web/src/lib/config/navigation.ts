@@ -35,7 +35,7 @@ export const contentSections: ContentSectionConfig[] = [
 		id: 'docs',
 		label: 'Docs',
 		icon: AppBookIcon,
-		description: 'An introction on how to use this template',
+		description: 'An introduction to using this template',
 		navigation: [
 			{
 				slug: 'reference',

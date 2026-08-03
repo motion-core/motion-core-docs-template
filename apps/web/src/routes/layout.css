@@ -1,10 +1,27 @@
 @import 'tailwindcss';
 @import '@fontsource/inter/latin.css';
 
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 html {
 	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-delay: 0ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-delay: 0ms !important;
+		transition-duration: 0.01ms !important;
+	}
 }
 
 :root {
@@ -19,8 +36,9 @@ html {
 	--foreground-muted: oklch(0.5493 0.0081 var(--base-hue));
 	--accent: oklch(0.6996 0.201959 44.4414);
 	--accent-secondary: oklch(0.5096 0.151959 44.4414);
-	--border: oklch(0 0.0013 var(--base-hue) / 0.08);
-	--highlight: oklch(0 0.0013 var(--base-hue));
+	--warning: oklch(0.668 0.18 27.518);
+	--border: oklch(0 0.0013 var(--base-hue) / 0.06);
+	--highlight: oklch(0 0.0013 var(--base-hue) / 0);
 }
 
 .dark {
@@ -31,11 +49,12 @@ html {
 	--foreground-muted: oklch(0.669 0.0107 var(--base-hue));
 	--accent: oklch(0.6996 0.181959 44.4414);
 	--accent-secondary: oklch(0.5096 0.131959 44.4414);
-	--border: oklch(1 0.013 var(--base-hue) / 0.05);
-	--highlight: oklch(1 0.013 var(--base-hue));
+	--warning: oklch(0.708 0.18 19.571);
+	--border: oklch(1 0.013 var(--base-hue) / 0.08);
+	--highlight: oklch(1 0.013 var(--base-hue) / 0.08);
 }
 
-@theme {
+@theme inline {
 	--font-sans:
 		'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 	--font-mono:
@@ -48,7 +67,8 @@ html {
 	--color-foreground: var(--foreground);
 	--color-foreground-muted: var(--foreground-muted);
 	--color-accent: var(--accent);
-	--color-accent-secoundary: var(--accent-secondary);
+	--color-accent-secondary: var(--accent-secondary);
+	--color-warning: var(--warning);
 	--color-border: var(--border);
 
 	--tracking-tighter: -0.06rem;
@@ -68,63 +88,160 @@ html {
 	--radius-4xl: calc(var(--radius-base) * 16);
 	--radius-full: 9999px;
 
-	--shadow-xs: 0px 1px 1px -0.5px rgba(0, 0, 0, 0.06);
-	--shadow-sm: 0px 1px 1px -0.5px rgba(0, 0, 0, 0.06), 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06);
-	--shadow-md:
-		0px 1px 1px -0.5px rgba(0, 0, 0, 0.06), 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06),
-		0px 6px 6px -3px rgba(0, 0, 0, 0.06);
+	--shadow-sm: 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06);
+	--shadow-md: 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06), 0px 6px 6px -3px rgba(0, 0, 0, 0.06);
 	--shadow-lg:
-		0px 1px 1px -0.5px rgba(0, 0, 0, 0.06), 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06),
-		0px 6px 6px -3px rgba(0, 0, 0, 0.06), 0px 12px 12px -6px rgba(0, 0, 0, 0.06);
+		0px 3px 3px -1.5px rgba(0, 0, 0, 0.06), 0px 6px 6px -3px rgba(0, 0, 0, 0.06),
+		0px 12px 12px -6px rgba(0, 0, 0, 0.06);
 	--shadow-xl:
-		0px 1px 1px -0.5px rgba(0, 0, 0, 0.06), 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06),
-		0px 6px 6px -3px rgba(0, 0, 0, 0.06), 0px 12px 12px -6px rgba(0, 0, 0, 0.06),
-		0px 24px 24px -12px rgba(0, 0, 0, 0.06);
+		0px 3px 3px -1.5px rgba(0, 0, 0, 0.06), 0px 6px 6px -3px rgba(0, 0, 0, 0.06),
+		0px 12px 12px -6px rgba(0, 0, 0, 0.06), 0px 24px 24px -12px rgba(0, 0, 0, 0.06);
 	--shadow-2xl:
-		0px 1px 1px -0.5px rgba(0, 0, 0, 0.06), 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06),
-		0px 6px 6px -3px rgba(0, 0, 0, 0.06), 0px 12px 12px -6px rgba(0, 0, 0, 0.06),
-		0px 24px 24px -12px rgba(0, 0, 0, 0.06), 0px 48px 48px -24px rgba(0, 0, 0, 0.06);
+		0px 3px 3px -1.5px rgba(0, 0, 0, 0.06), 0px 6px 6px -3px rgba(0, 0, 0, 0.06),
+		0px 12px 12px -6px rgba(0, 0, 0, 0.06), 0px 24px 24px -12px rgba(0, 0, 0, 0.06),
+		0px 48px 48px -24px rgba(0, 0, 0, 0.06);
 }
 
 @layer base {
 	body {
-		@apply bg-background font-sans text-foreground antialiased;
-	}
-
-	* {
-		outline: 2px solid transparent;
-		outline-offset: 2px;
-		transition:
-			outline-color 0.15s ease-out,
-			outline-offset 0.15s ease-out;
-	}
-
-	*:focus-visible {
-		outline-color: var(--color-accent);
-		outline-offset: 2px;
+		@apply bg-background-inset font-sans text-foreground antialiased;
 	}
 
 	::selection {
-		background-color: oklch(from var(--color-accent) l c h / 0.25);
+		background-color: var(--color-accent);
 		color: var(--color-foreground);
 	}
+}
+
+/*
+ * Keep animated focus shadows separate from the layered shadows used by card
+ * and inset-shadow. Moving the indicator onto a pseudo-element prevents the
+ * ring offset from visually enlarging the component surface.
+ */
+.focus-outline {
+	position: relative;
+}
+
+.focus-outline::after {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	content: '';
+	border-radius: var(--focus-outline-radius, inherit);
+	box-shadow: 0 0 0 0 oklch(from var(--color-accent) l c h / 0);
+	transition:
+		inset 150ms ease-out,
+		box-shadow 150ms ease-out;
+}
+
+.focus-outline.rounded-xs {
+	--focus-outline-radius: calc(var(--radius-xs) + 2px);
+}
+
+.focus-outline.rounded-sm {
+	--focus-outline-radius: calc(var(--radius-sm) + 2px);
+}
+
+.focus-outline.rounded-md {
+	--focus-outline-radius: calc(var(--radius-md) + 2px);
+}
+
+.focus-outline:focus-visible::after {
+	inset: -2px;
+	box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+@media (forced-colors: active) {
+	.focus-ring:focus-visible {
+		outline: 2px solid Highlight;
+		outline-offset: 2px;
+	}
+
+	.focus-outline:focus-visible {
+		outline: none;
+	}
+
+	.focus-outline:focus-visible::after {
+		box-shadow: 0 0 0 2px Highlight;
+	}
+}
+
+/*
+ * Invisible pointer areas for controls that are intentionally smaller than the
+ * recommended touch target. Neighbouring compact targets should meet at their
+ * edges instead of overlapping.
+ */
+.hit-target,
+.hit-target-compact {
+	--hit-target-inline-size: 2.75rem;
+	--hit-target-block-size: 2.75rem;
+
+	position: relative;
+}
+
+.hit-target-compact {
+	--hit-target-inline-size: 2.25rem;
+	--hit-target-block-size: 2.5rem;
+}
+
+.hit-target-inline-32 {
+	--hit-target-inline-size: 2rem;
+}
+
+.hit-target::before,
+.hit-target-compact::before {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	inline-size: max(100%, var(--hit-target-inline-size));
+	block-size: max(100%, var(--hit-target-block-size));
+	content: '';
+	transform: translate(-50%, -50%);
+}
+
+.hit-target-gap-1 {
+	position: relative;
+}
+
+.hit-target-gap-1::before {
+	position: absolute;
+	inset: -0.125rem;
+	content: '';
+}
+
+@utility card-outer {
+	position: relative;
+	isolation: isolate;
+	box-shadow:
+		inset 0px 1px 1px -1px rgba(0, 0, 0, 0.06),
+		inset 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06),
+		inset 0px 6px 6px -3px rgba(0, 0, 0, 0.06),
+		inset 0 0 0 1px var(--border);
 }
 
 @utility inset-shadow {
 	position: relative;
 	isolation: isolate;
 	box-shadow:
-		inset 0px 1px 1px -0.5px rgba(0, 0, 0, 0.06),
+		var(--tw-inset-shadow),
+		var(--tw-inset-ring-shadow),
+		var(--tw-ring-offset-shadow),
+		var(--tw-ring-shadow),
+		inset 0px 1px 1px -1px rgba(0, 0, 0, 0.06),
 		inset 0px 3px 3px -1.5px rgba(0, 0, 0, 0.06),
 		inset 0px 6px 6px -3px rgba(0, 0, 0, 0.06),
-		inset 0 -0.5px rgba(255, 255, 255, 0.08),
-		inset 0 0 0 0.5px oklch(from var(--highlight) l c h / 8%);
+		inset 0 -1px var(--highlight),
+		inset 0 0 0 1px var(--border);
 }
 
 @utility card {
 	box-shadow:
-		0 -0.5px rgba(255, 255, 255, 0.08),
+		var(--tw-inset-shadow),
+		var(--tw-inset-ring-shadow),
+		var(--tw-ring-offset-shadow),
+		var(--tw-ring-shadow),
+		0 -1px var(--highlight),
 		0 4px 8px rgba(0, 0, 0, 0.06),
-		0 0 0 0.5px oklch(from var(--highlight) l c h / 8%),
+		0 0 0 1px var(--border),
 		0 1px 6px -4px #000;
 }

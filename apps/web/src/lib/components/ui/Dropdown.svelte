@@ -3,6 +3,7 @@
 	import { AppChevronRightIcon } from '$lib/components/icons';
 	import { resolve } from '$app/paths';
 	import { type Component } from 'svelte';
+	import { motionDuration, motionDistance } from '$lib/utils/motion';
 
 	export type DropdownItem<T = string> = {
 		label: string;
@@ -31,26 +32,28 @@
 	let itemRefEls: (HTMLElement | undefined)[] = $state([]);
 	let clickRatioX = $state(0.5);
 
-	function open() {
+	function open(initialIndex?: number) {
 		isOpen = true;
 		const activeIdx = items.findIndex((item) => item.active);
-		focusedIndex = activeIdx >= 0 ? activeIdx : 0;
+		focusedIndex = initialIndex ?? (activeIdx >= 0 ? activeIdx : 0);
 	}
 
-	function openFromEvent(e: MouseEvent | KeyboardEvent) {
+	function openFromEvent(e: MouseEvent | KeyboardEvent, initialIndex?: number) {
 		if (e instanceof MouseEvent && triggerEl) {
 			const rect = triggerEl.getBoundingClientRect();
 			clickRatioX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
 		} else {
 			clickRatioX = 0.5;
 		}
-		open();
+		open(initialIndex);
 	}
 
-	function close() {
+	function close({ restoreFocus = true }: { restoreFocus?: boolean } = {}) {
 		isOpen = false;
 		focusedIndex = 0;
-		triggerEl?.focus();
+		if (restoreFocus) {
+			triggerEl?.focus();
+		}
 	}
 
 	function toggle(e: MouseEvent) {
@@ -62,9 +65,9 @@
 	}
 
 	function handleTriggerKeydown(e: KeyboardEvent) {
-		if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+		if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
 			e.preventDefault();
-			openFromEvent(e);
+			openFromEvent(e, e.key === 'ArrowUp' ? Math.max(0, items.length - 1) : undefined);
 		}
 	}
 
@@ -76,6 +79,7 @@
 
 	function onkeydown(e: KeyboardEvent) {
 		if (!isOpen) return;
+		if (e.key !== 'Escape' && items.length === 0) return;
 
 		switch (e.key) {
 			case 'Escape':
@@ -84,12 +88,22 @@
 				break;
 			case 'ArrowDown':
 				e.preventDefault();
-				focusedIndex = Math.min(focusedIndex + 1, items.length - 1);
+				focusedIndex = (focusedIndex + 1) % items.length;
 				itemRefEls[focusedIndex]?.focus();
 				break;
 			case 'ArrowUp':
 				e.preventDefault();
-				focusedIndex = Math.max(focusedIndex - 1, 0);
+				focusedIndex = (focusedIndex - 1 + items.length) % items.length;
+				itemRefEls[focusedIndex]?.focus();
+				break;
+			case 'Home':
+				e.preventDefault();
+				focusedIndex = 0;
+				itemRefEls[focusedIndex]?.focus();
+				break;
+			case 'End':
+				e.preventDefault();
+				focusedIndex = Math.max(0, items.length - 1);
 				itemRefEls[focusedIndex]?.focus();
 				break;
 			case 'Enter':
@@ -98,9 +112,14 @@
 				itemRefEls[focusedIndex]?.click();
 				break;
 			}
-			case 'Tab':
-				close();
-				break;
+		}
+	}
+
+	function handleFocusOut(e: FocusEvent) {
+		if (!isOpen || !containerEl) return;
+		const nextTarget = e.relatedTarget;
+		if (!(nextTarget instanceof Node) || !containerEl.contains(nextTarget)) {
+			close({ restoreFocus: false });
 		}
 	}
 
@@ -139,10 +158,11 @@
 
 	function popTransition(_node: Element) {
 		const originX = String(clickRatioX * 100);
+		const startScale = motionDistance(0.05);
 		return {
-			duration: 100,
+			duration: motionDuration(100),
 			css: (t: number) => {
-				const s = String(1 - (1 - 0.95) * (1 - t));
+				const s = String(1 - startScale * (1 - t));
 				return (
 					'opacity: ' +
 					String(t) +
@@ -159,9 +179,14 @@
 
 <div
 	bind:this={containerEl}
-	class={cn('relative inline-block', className)}
+	class={cn(
+		'inset-shadow relative inline-block rounded-sm bg-background-inset',
+		isOpen && 'z-50',
+		className
+	)}
 	{...restProps}
 	{onkeydown}
+	onfocusout={handleFocusOut}
 >
 	<div
 		bind:this={triggerEl}
@@ -171,7 +196,7 @@
 		aria-expanded={isOpen}
 		onclick={toggle}
 		onkeydown={handleTriggerKeydown}
-		class="inset-shadow inline-flex w-full cursor-default items-center justify-between gap-1 rounded-sm bg-background-inset px-3 py-1.5 text-sm font-medium text-foreground-muted/70 transition-colors hover:text-foreground-muted"
+		class="focus-ring relative inline-flex w-full cursor-default items-center justify-between gap-1 rounded-sm px-3 py-1.5 text-sm font-medium text-foreground-muted/70 transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
 	>
 		<span class="flex items-center gap-1.5 select-none">
 			{#if activeSection?.icon}
@@ -184,13 +209,13 @@
 
 	{#if isOpen}
 		<div
-			class="absolute z-50 mt-1 flex min-w-full flex-col gap-1 rounded-sm bg-background p-1 shadow-2xl card"
+			class="absolute top-full left-0 z-50 mt-1 flex min-w-full flex-col gap-1 rounded-sm bg-background p-1 shadow-2xl card"
 			role="listbox"
 			transition:popTransition
 		>
 			{#each items as item, i (item.value)}
 				{@const itemClass = cn(
-					'flex w-full items-start gap-3 rounded-xs px-3 py-1.5 text-left text-sm transition-colors duration-150 ease-out',
+					'focus-ring flex w-full items-start gap-3 rounded-xs px-3 py-1.5 text-left text-sm transition-[color,background-color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none',
 					item.active
 						? 'bg-accent/10 text-accent'
 						: 'text-foreground-muted hover:bg-background-muted hover:text-foreground'

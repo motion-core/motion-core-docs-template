@@ -8,6 +8,7 @@
 	} from '$lib/config/content-ui';
 	import { copyToClipboard } from '$lib/utils/copy';
 	import { AppCheckIcon, AppExternalLinkIcon, AppGitHubIcon } from '$lib/components/icons';
+	import { motionDuration, motionDistance } from '$lib/utils/motion';
 
 	type Props = {
 		rawPath?: string | null;
@@ -43,7 +44,7 @@
 		canShowCopy || canShowRepository || Boolean(chatGptUrl) || Boolean(claudeUrl)
 	);
 	const actionItemClass =
-		'relative z-10 flex items-center gap-2 rounded-sm px-3 py-1.5 text-left font-medium tracking-normal text-foreground-muted transition-colors duration-150 ease-out hover:text-foreground focus-visible:text-foreground';
+		'focus-ring relative z-10 flex items-center gap-2 rounded-sm px-3 py-1.5 text-left font-medium tracking-normal text-foreground-muted transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent motion-reduce:transition-none';
 
 	const copyLabel = $derived(
 		copyState === 'copying'
@@ -145,17 +146,21 @@
 			onmouseleave={hideHoverIndicator}
 			onfocusout={handleActionsFocusOut}
 			style={`
-				--doc-share-hover-top: ${hoverIndicatorTop}px;
-				--doc-share-hover-height: ${hoverIndicatorHeight}px;
-				--doc-share-hover-opacity: ${hoverIndicatorVisible ? 1 : 0};
+				--doc-share-hover-top: ${hoverIndicatorTop.toString()}px;
+				--doc-share-hover-height: ${hoverIndicatorHeight.toString()}px;
+				--doc-share-hover-opacity: ${hoverIndicatorVisible ? '1' : '0'};
 			`}
 		>
 			{#if canShowCopy}
 				<button
 					type="button"
 					onclick={() => void handleCopy()}
-					onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-					onfocus={(event) => showHoverIndicator(event.currentTarget)}
+					onmouseenter={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
+					onfocus={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
 					aria-live="polite"
 					aria-disabled={copyState === 'success'}
 					class={`${actionItemClass} overflow-hidden`}
@@ -165,8 +170,12 @@
 							<span
 								class="flex items-center gap-2"
 								style="grid-area: content;"
-								in:fly={{ y: 20, duration: 450, easing: backOut }}
-								out:fly={{ y: -20, duration: 300, easing: backOut }}
+								in:fly={{ y: motionDistance(20), duration: motionDuration(450), easing: backOut }}
+								out:fly={{
+									y: motionDistance(-20),
+									duration: motionDuration(300),
+									easing: backOut
+								}}
 							>
 								{#if copyState === 'success'}
 									<AppCheckIcon class="size-4 flex-none" />
@@ -177,6 +186,7 @@
 										fill="none"
 										aria-hidden="true"
 										class="size-4 flex-none"
+										class:text-warning={copyState === 'error'}
 									>
 										<title>Markdown</title>
 										<path
@@ -202,8 +212,12 @@
 					href={githubUrl}
 					target="_blank"
 					rel="external"
-					onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-					onfocus={(event) => showHoverIndicator(event.currentTarget)}
+					onmouseenter={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
+					onfocus={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
 				>
 					<AppGitHubIcon class="size-4 flex-none" />
 					<span>{pageActionsConfig.repositoryLinkLabel}</span>
@@ -218,8 +232,12 @@
 					href={chatGptUrl}
 					target="_blank"
 					rel="external"
-					onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-					onfocus={(event) => showHoverIndicator(event.currentTarget)}
+					onmouseenter={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
+					onfocus={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
 				>
 					<svg
 						role="img"
@@ -245,8 +263,12 @@
 					href={claudeUrl}
 					target="_blank"
 					rel="external"
-					onmouseenter={(event) => showHoverIndicator(event.currentTarget)}
-					onfocus={(event) => showHoverIndicator(event.currentTarget)}
+					onmouseenter={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
+					onfocus={(event) => {
+						showHoverIndicator(event.currentTarget);
+					}}
 				>
 					<svg
 						role="img"
@@ -287,5 +309,12 @@
 			opacity 150ms ease-out;
 		will-change: transform, height, opacity;
 		z-index: 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.doc-share-actions::before {
+			transition: none;
+			will-change: auto;
+		}
 	}
 </style>

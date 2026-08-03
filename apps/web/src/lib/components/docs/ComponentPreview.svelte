@@ -41,6 +41,7 @@
 	componentPreviewCounter += 1;
 	const tabsInstanceId = `component-preview-${componentPreviewCounter.toString()}`;
 	const panelId = `${tabsInstanceId}-panel`;
+	const codeScrollId = `${tabsInstanceId}-code-scroll`;
 
 	let previewKey = $state(0);
 
@@ -90,11 +91,13 @@
 			highlightedSources[tab.name] = {
 				light: highlighter.codeToHtml(tab.code, {
 					lang,
-					theme: 'github-light'
+					theme: 'github-light',
+					tabindex: false
 				}),
 				dark: highlighter.codeToHtml(tab.code, {
 					lang,
-					theme: 'github-dark'
+					theme: 'github-dark',
+					tabindex: false
 				})
 			};
 		}
@@ -215,7 +218,7 @@
 </script>
 
 <section
-	class={cn('inset-shadow relative w-full rounded-lg bg-background-inset p-1.5')}
+	class={cn('card-outer relative w-full rounded-lg bg-background-inset p-1.5')}
 	{...restProps}
 >
 	<div class="flex h-full flex-col rounded-md">
@@ -256,7 +259,7 @@
 					>
 						{#if activeIndicatorWidth > 0}
 							<div
-								class="tab-active-line pointer-events-none absolute bottom-0 left-0 z-10 h-0.5 transition-[transform,width] duration-150 ease-out"
+								class="tab-active-line pointer-events-none absolute bottom-0 left-0 z-10 h-0.5 transition-[transform,width] duration-150 ease-out motion-reduce:transition-none"
 								style={`
 									width: ${activeIndicatorWidth.toString()}px;
 									transform: translateX(${activeIndicatorLeft.toString()}px);
@@ -273,7 +276,7 @@
 								aria-controls={panelId}
 								tabindex={index === selectedTab ? 0 : -1}
 								class={cn(
-									'relative z-20 px-4 py-2.5 text-sm font-medium tracking-normal whitespace-nowrap transition-colors duration-150 ease-out outline-none select-none',
+									'focus-ring relative z-20 px-4 py-3 text-sm font-medium tracking-normal whitespace-nowrap transition-[color,box-shadow] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none',
 									index === selectedTab
 										? 'text-accent'
 										: 'text-foreground-muted hover:text-foreground'
@@ -299,9 +302,9 @@
 			{/if}
 			<div id={panelId} role="tabpanel" aria-labelledby={activeTabId} class="flex-1">
 				<ScrollArea
-					id="component-preview"
+					mode="both"
+					id={codeScrollId}
 					class="relative max-h-96"
-					thumbTabbable={false}
 					viewportTabbable={false}
 				>
 					<div
@@ -313,6 +316,7 @@
 								htmlLight={highlightedSources[activeSource.name].light}
 								htmlDark={highlightedSources[activeSource.name].dark}
 								unstyled={true}
+								scrollable={false}
 							/>
 						{:else if codeSlot}
 							{@render codeSlot()}

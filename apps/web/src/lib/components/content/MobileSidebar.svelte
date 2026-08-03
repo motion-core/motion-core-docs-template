@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { onDestroy } from 'svelte';
+	import { onDestroy, tick } from 'svelte';
 	import ContentSidebar from '$lib/components/content/ContentSidebar.svelte';
 	import { brandingConfig } from '$lib/config/branding';
 	import { contentUiDefaults, type SectionUiConfig } from '$lib/config/content-ui';
@@ -9,6 +9,7 @@
 	import { siteConfig } from '$lib/config/site';
 	import { AppCloseIcon, AppMenuIcon } from '$lib/components/icons';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
+	import { prefersReducedMotion } from '$lib/utils/motion';
 
 	const defaultSectionLinks = getContentSectionLinks();
 
@@ -67,6 +68,11 @@
 		return node instanceof HTMLButtonElement ? node : null;
 	}
 
+	async function focusCloseButtonAfterUpdate() {
+		await tick();
+		getCloseButton()?.focus();
+	}
+
 	function open() {
 		const activeElement =
 			canUseDocument && document.activeElement instanceof HTMLElement
@@ -77,16 +83,21 @@
 
 		if (isVisible) {
 			isOpen = true;
-			requestAnimationFrame(() => {
-				getCloseButton()?.focus();
-			});
+			void focusCloseButtonAfterUpdate();
+			return;
+		}
+
+		if (prefersReducedMotion()) {
+			isVisible = true;
+			isOpen = true;
+			void focusCloseButtonAfterUpdate();
 			return;
 		}
 
 		isVisible = true;
 		requestAnimationFrame(() => {
 			isOpen = true;
-			getCloseButton()?.focus();
+			void focusCloseButtonAfterUpdate();
 		});
 	}
 
@@ -102,6 +113,9 @@
 	function close(options: { restoreFocus?: boolean } = {}) {
 		const { restoreFocus = true } = options;
 		isOpen = false;
+		if (prefersReducedMotion()) {
+			isVisible = false;
+		}
 		setBodyOverflow('');
 
 		if (restoreFocus) {
@@ -192,7 +206,7 @@
 >
 	<a
 		href={resolve('/')}
-		class="inline-flex items-center gap-1 px-2 py-2 text-sm tracking-tight text-foreground transition-colors duration-150 ease-out hover:text-foreground"
+		class="focus-ring inline-flex items-center gap-1 rounded-sm px-2 py-2 text-sm tracking-tight text-foreground transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
 	>
 		<span
 			class="inline-flex shrink-0 items-center text-accent [&>svg]:size-4 [&>svg]:fill-current"
@@ -206,8 +220,10 @@
 	<button
 		id={toggleButtonId}
 		onclick={toggle}
-		class="-mr-2 inline-flex size-10 items-center justify-center gap-2 rounded-sm text-sm whitespace-nowrap text-foreground transition-colors duration-150 ease-out hover:bg-background-muted lg:hidden"
+		class="focus-ring -mr-2 inline-flex size-10 items-center justify-center gap-2 rounded-sm text-sm whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none lg:hidden"
 		aria-label="Toggle menu"
+		aria-controls={panelId}
+		aria-expanded={isOpen}
 	>
 		<AppMenuIcon size={20} />
 	</button>
@@ -234,10 +250,16 @@
 		role="dialog"
 		aria-modal="true"
 		aria-label={navigationLabel}
+		inert={!isOpen}
 		ontransitionend={handleSidebarTransitionEnd}
 	>
 		<div class="absolute top-0 right-0 flex justify-end p-4">
-			<button id={closeButtonId} onclick={closePanel} aria-label="Close menu">
+			<button
+				id={closeButtonId}
+				onclick={closePanel}
+				class="focus-ring hit-target inline-flex size-10 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
+				aria-label="Close menu"
+			>
 				<AppCloseIcon size={32} class="size-6" />
 			</button>
 		</div>
@@ -278,5 +300,19 @@
 
 	.sidebar.active {
 		transform: translateX(0);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.overlay {
+			transition: none;
+			will-change: auto;
+		}
+
+		.sidebar,
+		.sidebar.active {
+			transform: translateX(0);
+			transition: none;
+			will-change: auto;
+		}
 	}
 </style>

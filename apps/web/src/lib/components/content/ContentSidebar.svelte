@@ -8,11 +8,13 @@
 	import ScrollArea from '$lib/components/ui/ScrollArea.svelte';
 	import Dropdown from '$lib/components/ui/Dropdown.svelte';
 	import ThemeToggle from '$lib/components/ui/ThemeToggle.svelte';
+	import Tooltip from '$lib/components/ui/Tooltip.svelte';
 	import SearchTrigger from '$lib/components/content/search/SearchTrigger.svelte';
 	import { AppChevronRightIcon, AppGitHubIcon } from '$lib/components/icons';
 	import { getHref } from '$lib/content/manifest';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
 	import { resolve } from '$app/paths';
+	import { motionDuration, prefersReducedMotion } from '$lib/utils/motion';
 
 	const {
 		navigation,
@@ -118,7 +120,8 @@
 		const height = Math.max(0, node.scrollHeight);
 		return Math.min(420, Math.max(160, height / 1.2));
 	};
-	const groupSlide = (node: Element) => slide(node, { duration: getGroupSlideDuration(node) });
+	const groupSlide = (node: Element) =>
+		slide(node, { duration: motionDuration(getGroupSlideDuration(node)) });
 
 	function showHoverIndicator(node: HTMLElement) {
 		if (!navElement) return;
@@ -226,6 +229,12 @@
 
 		if (activeIndicatorFollowFrame !== null) {
 			window.cancelAnimationFrame(activeIndicatorFollowFrame);
+		}
+
+		if (prefersReducedMotion()) {
+			activeIndicatorFollowsLayout = false;
+			updateActiveIndicator();
+			return;
 		}
 
 		activeIndicatorFollowsLayout = true;
@@ -372,7 +381,10 @@
 
 <aside class="flex h-full min-h-0 flex-col bg-background" aria-label={navigationLabel + ' sidebar'}>
 	{#if showBranding}
-		<a href={resolve('/')} class="mb-4 flex items-center gap-2 p-4 pb-0 lg:p-0">
+		<a
+			href={resolve('/')}
+			class="focus-ring mb-4 flex items-center gap-2 rounded-sm p-4 pb-0 transition-[box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none lg:p-0"
+		>
 			<span
 				class="inline-flex shrink-0 items-center text-accent [&>svg]:size-6 [&>svg]:fill-current"
 				aria-hidden="true"
@@ -431,13 +443,16 @@
 								showHoverIndicator(event.currentTarget);
 							}}
 							class={cn(
-								'relative z-10 flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out hover:text-foreground',
+								'focus-ring relative z-10 flex w-full items-center justify-between rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none',
 								groupIsActive ? 'text-foreground' : 'text-foreground-muted'
 							)}
 						>
 							<span>{item.name}</span>
 							<AppChevronRightIcon
-								class={cn('size-4 transition-transform duration-150', groupIsActive && 'rotate-90')}
+								class={cn(
+									'size-4 transition-transform duration-150 motion-reduce:transition-none',
+									groupIsActive && 'rotate-90'
+								)}
 							/>
 						</button>
 						{#if groupIsActive}
@@ -459,7 +474,7 @@
 											}}
 											use:registerActiveChild={isActive}
 											class={cn(
-												'relative block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-colors duration-150 ease-out',
+												'focus-ring relative block rounded-sm px-3 py-1.5 text-sm font-medium tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none',
 												isActive
 													? 'sidebar-active-child text-accent'
 													: 'text-foreground-muted hover:text-foreground'
@@ -485,7 +500,7 @@
 							showHoverIndicator(event.currentTarget);
 						}}
 						class={cn(
-							'relative z-10 block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-colors duration-150 ease-out',
+							'focus-ring relative z-10 block rounded-sm px-3 py-1.5 text-sm tracking-normal transition-[color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none',
 							isActive ? 'text-accent' : 'text-foreground-muted hover:text-foreground'
 						)}
 					>
@@ -496,20 +511,30 @@
 		</nav>
 	</ScrollArea>
 
-	<div class="flex items-center gap-1 p-4 lg:p-0">
+	<div class="flex min-h-10 items-center gap-1 p-4 lg:p-0">
 		{#if showThemeToggle}
-			<ThemeToggle />
+			<ThemeToggle class="hit-target-inline-32" />
 		{/if}
 		{#if showRepositoryLink}
-			<a
-				class="group transition-scale inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95]"
-				href={repositoryUrl}
-				target="_blank"
-				rel="external"
-				aria-label={`${repositoryAriaLabel} (opens in a new tab)`}
-			>
-				<AppGitHubIcon class="size-4 flex-none" />
-			</a>
+			<Tooltip content="Opens in a new tab">
+				{#snippet tooltip()}
+					{repositoryAriaLabel}
+				{/snippet}
+				{#snippet children({ describedBy })}
+					<div class="flex size-8 items-center justify-center">
+						<a
+							class="focus-ring focus-outline hit-target-compact hit-target-inline-32 group inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground transition-[scale,box-shadow] duration-150 ease-out outline-none active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none"
+							href={repositoryUrl}
+							target="_blank"
+							rel="external"
+							aria-label={repositoryAriaLabel}
+							aria-describedby={describedBy}
+						>
+							<AppGitHubIcon class="size-4 flex-none" />
+						</a>
+					</div>
+				{/snippet}
+			</Tooltip>
 		{/if}
 	</div>
 </aside>
@@ -564,6 +589,15 @@
 
 	.sidebar-nav-layout-shift::after {
 		transition: opacity 150ms ease-out;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sidebar-nav::before,
+		.sidebar-nav::after,
+		.sidebar-nav-layout-shift::after {
+			transition: none;
+			will-change: auto;
+		}
 	}
 
 	@media (max-width: 1023.98px) {
