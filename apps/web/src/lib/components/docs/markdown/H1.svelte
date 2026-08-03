@@ -62,19 +62,19 @@
 
 		{#if id}
 			<div
-				class="inset-shadow flex items-center rounded-sm p-1 opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 focus-visible:opacity-100"
+				class="inset-shadow flex items-center rounded-sm p-1 opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none"
 			>
 				<button
 					type="button"
 					class={cn(
-						'relative inline-flex size-6 shrink-0 items-center justify-center rounded-xs bg-background text-foreground card transition-[scale] duration-150 ease-out active:scale-[0.95]'
+						'relative inline-flex size-6 shrink-0 items-center justify-center rounded-xs bg-background text-foreground card transition-[scale] duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none'
 					)}
 					onclick={copyHeadingUrl}
 					aria-label={copied ? 'Copied heading link' : 'Copy heading link'}
 				>
 					<span
 						class={cn(
-							'absolute inline-flex items-center justify-center transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale]',
+							'absolute inline-flex items-center justify-center transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale] motion-reduce:transform-none motion-reduce:blur-none motion-reduce:transition-none motion-reduce:will-change-auto',
 							copied ? 'scale-[0.25] opacity-0 blur-xs' : 'blur-0 scale-100 opacity-100'
 						)}
 					>
@@ -83,7 +83,7 @@
 
 					<span
 						class={cn(
-							'absolute inline-flex items-center justify-center transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale]',
+							'absolute inline-flex items-center justify-center transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale] motion-reduce:transform-none motion-reduce:blur-none motion-reduce:transition-none motion-reduce:will-change-auto',
 							copied ? 'blur-0 scale-100 opacity-100' : 'scale-[0.25] opacity-0 blur-xs'
 						)}
 					>

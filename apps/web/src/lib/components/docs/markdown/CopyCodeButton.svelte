@@ -39,7 +39,7 @@
 <button
 	type="button"
 	class={cn(
-		'group transition-scale inset-shadow relative flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95]',
+		'group transition-scale inset-shadow relative flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none',
 		className
 	)}
 	onclick={(event) => {
@@ -52,7 +52,7 @@
 	<span class="sr-only">{copied ? 'Copied code' : 'Copy code'}</span>
 	<span
 		class={cn(
-			'absolute transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale]',
+			'absolute transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale] motion-reduce:transform-none motion-reduce:blur-none motion-reduce:transition-none motion-reduce:will-change-auto',
 			copied ? 'scale-[0.25] opacity-0 blur-xs' : 'blur-0 scale-100 opacity-100'
 		)}
 	>
@@ -60,7 +60,7 @@
 	</span>
 	<span
 		class={cn(
-			'absolute transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale]',
+			'absolute transition-[opacity,filter,scale] duration-150 ease-out will-change-[opacity,filter,scale] motion-reduce:transform-none motion-reduce:blur-none motion-reduce:transition-none motion-reduce:will-change-auto',
 			copied ? 'blur-0 scale-100 opacity-100' : ' scale-[0.25] opacity-0 blur-xs'
 		)}
 	>
