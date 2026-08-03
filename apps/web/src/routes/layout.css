@@ -113,10 +113,56 @@ html {
 	}
 }
 
+/*
+ * Keep animated focus shadows separate from the layered shadows used by card
+ * and inset-shadow. Moving the indicator onto a pseudo-element prevents the
+ * ring offset from visually enlarging the component surface.
+ */
+.focus-outline {
+	position: relative;
+}
+
+.focus-outline::after {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	content: '';
+	border-radius: var(--focus-outline-radius, inherit);
+	box-shadow: 0 0 0 0 oklch(from var(--color-accent) l c h / 0);
+	transition:
+		inset 150ms ease-out,
+		box-shadow 150ms ease-out;
+}
+
+.focus-outline.rounded-xs {
+	--focus-outline-radius: calc(var(--radius-xs) + 2px);
+}
+
+.focus-outline.rounded-sm {
+	--focus-outline-radius: calc(var(--radius-sm) + 2px);
+}
+
+.focus-outline.rounded-md {
+	--focus-outline-radius: calc(var(--radius-md) + 2px);
+}
+
+.focus-outline:focus-visible::after {
+	inset: -2px;
+	box-shadow: 0 0 0 2px var(--color-accent);
+}
+
 @media (forced-colors: active) {
 	.focus-ring:focus-visible {
 		outline: 2px solid Highlight;
 		outline-offset: 2px;
+	}
+
+	.focus-outline:focus-visible {
+		outline: none;
+	}
+
+	.focus-outline:focus-visible::after {
+		box-shadow: 0 0 0 2px Highlight;
 	}
 }
 

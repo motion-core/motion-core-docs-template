@@ -235,7 +235,7 @@
 	});
 
 	const buttonClass =
-		"focus-ring card relative inline-flex h-11 w-full font-medium shrink-0 overflow-hidden items-center justify-center gap-2 rounded-sm bg-background px-4 py-2 text-sm whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 has-[>svg]:px-3 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 flex-1 motion-reduce:transition-none";
+		"focus-ring focus-outline card relative inline-flex h-11 w-full font-medium shrink-0 items-center justify-center gap-2 rounded-sm bg-background px-4 py-2 text-sm whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted disabled:pointer-events-none disabled:opacity-50 has-[>svg]:px-3 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 flex-1 motion-reduce:transition-none";
 </script>
 
 {#if hasActions}
@@ -249,7 +249,10 @@
 					aria-disabled={copyState === 'success'}
 					class={buttonClass}
 				>
-					<span class="grid place-items-center" style="grid-template-areas: 'content';">
+					<span
+						class="grid place-items-center overflow-hidden"
+						style="grid-template-areas: 'content';"
+					>
 						{#key copyState}
 							<span
 								class="flex items-center gap-2 font-medium tracking-normal text-foreground will-change-transform motion-reduce:will-change-auto"

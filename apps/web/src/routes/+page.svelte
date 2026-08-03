@@ -38,7 +38,7 @@
 				<a
 					// @ts-expect-error arg cannot be cast as `resolve`s expected type
 					href={resolve('/docs')}
-					class="focus-ring inline-flex items-center justify-center rounded-sm bg-background px-4 py-2.5 text-sm font-medium text-foreground no-underline card transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+					class="focus-ring focus-outline inline-flex items-center justify-center rounded-sm bg-background px-4 py-2.5 text-sm font-medium text-foreground no-underline card transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted motion-reduce:transition-none"
 				>
 					Open Docs
 				</a>
