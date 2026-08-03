@@ -11,7 +11,7 @@
 	const { children, class: className = '', ...restProps }: ComponentProps = $props();
 </script>
 
-<div class="inset-shadow mt-6 rounded-lg bg-background-inset p-1.5">
+<div class="card-outer mt-6 rounded-lg bg-background-inset p-1.5">
 	<blockquote
 		{...restProps}
 		class={cn(

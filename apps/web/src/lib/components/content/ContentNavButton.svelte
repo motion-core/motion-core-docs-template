@@ -21,7 +21,7 @@
 
 <div
 	class={cn(
-		'group inset-shadow rounded-lg bg-background-inset p-1.5',
+		'group card-outer rounded-lg bg-background-inset p-1.5',
 		align === 'right' && 'sm:text-right',
 		forceSecondColumn && 'sm:col-start-2'
 	)}

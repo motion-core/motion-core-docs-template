@@ -34,7 +34,7 @@
 			</h1>
 			<p class="text-lg font-medium text-foreground-muted">Documentation Template</p>
 
-			<div class="inset-shadow rounded-md bg-background-inset p-1.5">
+			<div class="card-outer rounded-md bg-background-inset p-1.5">
 				<a
 					// @ts-expect-error arg cannot be cast as `resolve`s expected type
 					href={resolve('/docs')}
