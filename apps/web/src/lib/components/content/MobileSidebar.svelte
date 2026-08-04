@@ -206,16 +206,16 @@
 >
 	<a
 		href={resolve('/')}
-		class="focus-ring inline-flex items-center gap-1 rounded-sm px-2 py-2 text-sm tracking-tight text-foreground transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+		class="focus-ring inline-flex items-center gap-1 rounded-sm py-2 text-sm tracking-tight text-foreground transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
 	>
 		<span
-			class="inline-flex shrink-0 items-center text-accent [&>svg]:size-4 [&>svg]:fill-current"
+			class="[&>svg:w-auto inline-flex shrink-0 items-center text-accent [&>svg]:h-4 [&>svg]:fill-current"
 			aria-hidden="true"
 		>
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html brandingConfig.logoRaw}
 		</span>
-		<span class="font-medium tracking-tight text-foreground">{brandingConfig.name}</span>
+		<span class="font-medium text-base tracking-tight text-foreground">{brandingConfig.name}</span>
 	</a>
 	<button
 		id={toggleButtonId}
