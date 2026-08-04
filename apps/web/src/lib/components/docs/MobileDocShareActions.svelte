@@ -235,7 +235,7 @@
 	});
 
 	const buttonClass =
-		"focus-ring focus-outline card relative inline-flex h-11 w-full font-medium shrink-0 items-center justify-center gap-2 rounded-sm bg-background px-4 py-2 text-sm whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted disabled:pointer-events-none disabled:opacity-50 has-[>svg]:px-3 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 flex-1 motion-reduce:transition-none";
+		"focus-ring focus-outline hit-target card relative inline-flex h-9 w-full font-medium shrink-0 items-center justify-center gap-2 rounded-sm bg-background px-4 py-2 text-sm whitespace-nowrap text-foreground transition-[background-color,box-shadow] duration-150 ease-out outline-none hover:bg-background-muted disabled:pointer-events-none disabled:opacity-50 has-[>svg]:px-3 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 flex-1 motion-reduce:transition-none";
 </script>
 
 {#if hasActions}
@@ -300,7 +300,7 @@
 					id={dropdownTriggerId}
 					type="button"
 					onclick={toggleDropdown}
-					class="{buttonClass} hit-target w-auto! overflow-visible! px-2.5!"
+					class="{buttonClass} w-auto! px-2.5!"
 					aria-label={pageActionsConfig.moreActionsAriaLabel}
 					aria-haspopup="menu"
 					aria-controls={dropdownId}
