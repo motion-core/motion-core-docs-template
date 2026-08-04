@@ -111,8 +111,8 @@ export const githubIcon = socialIcon(
 
 export const menuIcon = outlineIcon([
 	{ type: 'line', x1: '2.25', y1: '9', x2: '15.75', y2: '9', stroke: true },
-	{ type: 'line', x1: '2.25', y1: '3.75', x2: '15.75', y2: '3.75', stroke: true },
-	{ type: 'line', x1: '2.25', y1: '14.25', x2: '15.75', y2: '14.25', stroke: true }
+	{ type: 'line', x1: '2.25', y1: '4.75', x2: '15.75', y2: '4.75', stroke: true },
+	{ type: 'line', x1: '2.25', y1: '13.25', x2: '15.75', y2: '13.25', stroke: true }
 ]);
 
 const darkLightElements: readonly AppIconElement[] = [

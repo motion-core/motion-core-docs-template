@@ -225,7 +225,7 @@
 		aria-controls={panelId}
 		aria-expanded={isOpen}
 	>
-		<AppMenuIcon size={20} />
+		<AppMenuIcon size={18} />
 	</button>
 </div>
 
