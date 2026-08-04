@@ -67,7 +67,7 @@
 			>
 				<Tooltip>
 					{#snippet tooltip()}
-						{copied ? 'Copied heading link' : 'Copy heading link'}
+						{copied ? 'Heading link copied' : 'Copy heading link'}
 					{/snippet}
 					{#snippet children({ describedBy })}
 						<button
@@ -76,7 +76,7 @@
 								'focus-ring focus-outline hit-target relative inline-flex size-6 shrink-0 items-center justify-center rounded-xs bg-background text-foreground card transition-[scale,box-shadow] duration-150 ease-out outline-none active:scale-[0.95] motion-reduce:transform-none motion-reduce:transition-none'
 							)}
 							onclick={copyHeadingUrl}
-							aria-label={copied ? 'Copied heading link' : 'Copy heading link'}
+							aria-label={copied ? 'Heading link copied' : 'Copy heading link'}
 							aria-describedby={describedBy}
 						>
 							<span
