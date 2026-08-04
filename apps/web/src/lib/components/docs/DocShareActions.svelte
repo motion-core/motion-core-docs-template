@@ -181,21 +181,56 @@
 									<AppCheckIcon class="size-4 flex-none" />
 								{:else}
 									<svg
-										role="img"
-										viewBox="0 0 24 24"
-										fill="none"
+										xmlns="http://www.w3.org/2000/svg"
+										width="18px"
+										height="18px"
+										viewBox="0 0 18 18"
 										aria-hidden="true"
-										class="size-4 flex-none"
+										class="flex-none"
 										class:text-warning={copyState === 'error'}
 									>
-										<title>Markdown</title>
-										<path
-											class="stroke-current"
-											d="M1.212 5.5h21.576c.407 0 .712.317.712.679v11.549a.695.695 0 0 1-.712.677H1.212a.695.695 0 0 1-.712-.678V6.18c0-.362.305-.679.712-.679Z"
+										<rect
+											x=".75"
+											y="3.75"
+											width="16.5"
+											height="10.5"
+											rx="2"
+											ry="2"
+											fill="none"
+											stroke="currentColor"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="1.5"
 										/>
-										<path
-											class="fill-current"
-											d="M3.03 15.96V7.946h2.425l2.424 2.946 2.424-2.946h2.424v8.014h-2.424v-4.596L7.88 14.31l-2.424-2.946v4.596H3.03Zm15.152 0-3.636-3.89h2.424V7.947h2.424v4.125h2.424l-3.636 3.889Z"
+										<polyline
+											points="8.75 11.25 8.75 6.75 8.356 6.75 6.25 9.5 4.144 6.75 3.75 6.75 3.75 11.25"
+											fill="none"
+											stroke="currentColor"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="1.5"
+											data-color="color-2"
+										/>
+										<polyline
+											points="11.5 9.5 13.25 11.25 15 9.5"
+											fill="none"
+											stroke="currentColor"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="1.5"
+											data-color="color-2"
+										/>
+										<line
+											x1="13.25"
+											y1="11.25"
+											x2="13.25"
+											y2="6.75"
+											fill="none"
+											stroke="currentColor"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											stroke-width="1.5"
+											data-color="color-2"
 										/>
 									</svg>
 								{/if}

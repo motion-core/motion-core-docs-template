@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { Moon02Icon } from '@hugeicons/core-free-icons';
 	import type { ComponentProps } from 'svelte';
-	import AppHugeIcon from './AppHugeIcon.svelte';
+	import AppNucleoIcon from './AppNucleoIcon.svelte';
+	import { moonIcon } from './app-icon-data';
 
-	let { ...props }: Omit<ComponentProps<typeof AppHugeIcon>, 'icon'> = $props();
+	let { ...props }: Omit<ComponentProps<typeof AppNucleoIcon>, 'icon'> = $props();
 </script>
 
-<AppHugeIcon icon={Moon02Icon} {...props} />
+<AppNucleoIcon icon={moonIcon} {...props} />

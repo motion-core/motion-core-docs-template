@@ -206,16 +206,16 @@
 >
 	<a
 		href={resolve('/')}
-		class="focus-ring inline-flex items-center gap-1 rounded-sm px-2 py-2 text-sm tracking-tight text-foreground transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+		class="focus-ring inline-flex items-center gap-1 rounded-sm py-2 text-sm tracking-tight text-foreground transition-[color,box-shadow] duration-150 ease-out outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
 	>
 		<span
-			class="inline-flex shrink-0 items-center text-accent [&>svg]:size-4 [&>svg]:fill-current"
+			class="[&>svg:w-auto inline-flex shrink-0 items-center text-accent [&>svg]:h-4 [&>svg]:fill-current"
 			aria-hidden="true"
 		>
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html brandingConfig.logoRaw}
 		</span>
-		<span class="font-medium tracking-tight text-foreground">{brandingConfig.name}</span>
+		<span class="font-medium text-base tracking-tight text-foreground">{brandingConfig.name}</span>
 	</a>
 	<button
 		id={toggleButtonId}
@@ -225,7 +225,7 @@
 		aria-controls={panelId}
 		aria-expanded={isOpen}
 	>
-		<AppMenuIcon size={20} />
+		<AppMenuIcon size={18} />
 	</button>
 </div>
 
@@ -257,7 +257,7 @@
 			<button
 				id={closeButtonId}
 				onclick={closePanel}
-				class="focus-ring hit-target inline-flex size-10 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
+				class="focus-ring hit-target inline-flex items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
 				aria-label="Close menu"
 			>
 				<AppCloseIcon size={32} class="size-6" />
