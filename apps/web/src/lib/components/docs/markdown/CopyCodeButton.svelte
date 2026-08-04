@@ -38,7 +38,7 @@
 	});
 </script>
 
-<Tooltip content={copied ? 'Code copied' : 'Copies this code to the clipboard'}>
+<Tooltip content={copied ? 'Code copied' : 'Copy to clipboard'}>
 	{#snippet children({ describedBy })}
 		<button
 			type="button"
