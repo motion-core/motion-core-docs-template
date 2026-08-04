@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { ChevronRightIcon } from '@hugeicons/core-free-icons';
 	import type { ComponentProps } from 'svelte';
-	import AppHugeIcon from './AppHugeIcon.svelte';
+	import AppNucleoIcon from './AppNucleoIcon.svelte';
+	import { chevronRightIcon } from './app-icon-data';
 
-	let { ...props }: Omit<ComponentProps<typeof AppHugeIcon>, 'icon'> = $props();
+	let { ...props }: Omit<ComponentProps<typeof AppNucleoIcon>, 'icon'> = $props();
 </script>
 
-<AppHugeIcon icon={ChevronRightIcon} {...props} />
+<AppNucleoIcon icon={chevronRightIcon} {...props} />

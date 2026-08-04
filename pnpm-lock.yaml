@@ -17,9 +17,6 @@ importers:
       '@fontsource/inter':
         specifier: ^5.2.8
         version: 5.2.8
-      '@hugeicons/core-free-icons':
-        specifier: ^4.2.0
-        version: 4.2.3
       '@takumi-rs/image-response':
         specifier: 1.0.0-rc.12
         version: 1.0.0-rc.12(react@19.2.6)
@@ -529,9 +526,6 @@ packages:
 
   '@fontsource/inter@5.2.8':
     resolution: {integrity: sha512-P6r5WnJoKiNVV+zvW2xM13gNdFhAEpQ9dQJHt3naLvfg+LkF2ldgSLiF4T41lf1SQCM9QmkqPTn4TH568IRagg==}
-
-  '@hugeicons/core-free-icons@4.2.3':
-    resolution: {integrity: sha512-fpiU0qFZkv4ABi23xJ2m4qNr0BBfuIaYjPboN8WDA6aj9D+OzXa7eykxKOpACZRuGbDz1U9S5DsNx1d5KNnsgA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2509,8 +2503,6 @@ snapshots:
       levn: 0.4.1
 
   '@fontsource/inter@5.2.8': {}
-
-  '@hugeicons/core-free-icons@4.2.3': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
