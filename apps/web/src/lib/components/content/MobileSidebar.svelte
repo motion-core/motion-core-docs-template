@@ -257,7 +257,7 @@
 			<button
 				id={closeButtonId}
 				onclick={closePanel}
-				class="focus-ring hit-target inline-flex size-10 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
+				class="focus-ring hit-target inline-flex items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
 				aria-label="Close menu"
 			>
 				<AppCloseIcon size={32} class="size-6" />
