@@ -243,7 +243,7 @@
 			</div>
 		</div>
 		<div
-			class="mt-2 flex flex-1 flex-col overflow-hidden rounded-md rounded-b-md bg-background card"
+			class="mt-2 flex flex-1 flex-col overflow-hidden rounded-md rounded-b-md bg-background card relative"
 		>
 			{#if tabs.length}
 				<div
