@@ -202,7 +202,7 @@
 <svelte:document onkeydown={handleDocumentKeydown} />
 
 <div
-	class="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b border-border bg-background px-4 py-1.5 lg:hidden"
+	class="fixed inset-x-0 top-0 z-50 flex items-center justify-between bg-background px-4 py-1.5 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:guide after:content-[''] lg:hidden"
 >
 	<a
 		href={resolve('/')}
@@ -215,7 +215,7 @@
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html brandingConfig.logoRaw}
 		</span>
-		<span class="font-medium text-base tracking-tight text-foreground">{brandingConfig.name}</span>
+		<span class="text-base font-medium tracking-tight text-foreground">{brandingConfig.name}</span>
 	</a>
 	<button
 		id={toggleButtonId}
@@ -245,7 +245,7 @@
 
 	<div
 		id={panelId}
-		class="sidebar fixed inset-y-0 right-0 z-50 w-3/4 max-w-sm overflow-hidden border-l border-border bg-background-inset text-foreground-muted lg:hidden"
+		class="sidebar fixed inset-y-0 right-0 z-50 w-3/4 max-w-sm overflow-hidden bg-background-inset text-foreground-muted before:absolute before:inset-y-0 before:left-0 before:w-px before:guide before:content-[''] lg:hidden"
 		class:active={isOpen}
 		role="dialog"
 		aria-modal="true"

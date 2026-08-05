@@ -700,7 +700,7 @@
                     -webkit-mask-size: 100% 100%;
                 `}
 					>
-						<div class="absolute inset-0 h-full w-full bg-border"></div>
+						<div class="absolute inset-0 h-full w-full guide"></div>
 
 						{#if indicatorHeight > 0}
 							<div

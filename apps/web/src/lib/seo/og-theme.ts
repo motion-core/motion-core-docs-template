@@ -6,7 +6,7 @@ type OgThemeColors = {
 	foreground: string;
 	foregroundMuted: string;
 	accent: string;
-	border: string;
+	shadowHighlight: string;
 };
 
 export function extractCustomProperties(css: string, selector: string): Map<string, string> {
@@ -106,7 +106,7 @@ const resolveTheme = (properties: Map<string, string>): OgThemeColors => ({
 	foreground: resolveCustomProperty('--foreground', properties),
 	foregroundMuted: resolveCustomProperty('--foreground-muted', properties),
 	accent: resolveCustomProperty('--accent', properties),
-	border: resolveCustomProperty('--border', properties)
+	shadowHighlight: resolveCustomProperty('--shadow-highlight-color', properties)
 });
 
 export const ogThemeColors = {

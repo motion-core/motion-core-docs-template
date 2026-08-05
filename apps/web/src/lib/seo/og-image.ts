@@ -88,7 +88,7 @@ const colors = {
 	background: toSvgColor(ogThemeColors.dark.background),
 	foreground: toSvgColor(ogThemeColors.dark.foreground),
 	accent: toSvgColor(ogThemeColors.dark.accent),
-	border: toSvgColor(ogThemeColors.dark.border)
+	guide: withAlpha(ogThemeColors.dark.shadowHighlight, 0.08)
 };
 
 const logoDataUri = `data:image/svg+xml,${encodeURIComponent(
@@ -118,7 +118,7 @@ const verticalDivider = (left: number) =>
 					width: 1,
 					height: DIVIDER_DASH_LENGTH,
 					flexShrink: 0,
-					background: colors.border
+					background: colors.guide
 				}
 			})
 		)
@@ -146,7 +146,7 @@ const horizontalDivider = (top: number) =>
 					width: DIVIDER_DASH_LENGTH,
 					height: 1,
 					flexShrink: 0,
-					background: colors.border
+					background: colors.guide
 				}
 			})
 		)
