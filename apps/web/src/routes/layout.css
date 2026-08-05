@@ -46,9 +46,9 @@ html {
 }
 
 .dark {
-	--background-inset: oklch(0.2099 0.0039 var(--base-hue));
-	--background: oklch(0.2574 0.0056 var(--base-hue));
-	--background-muted: oklch(0.3017 0.0073 var(--base-hue));
+	--background-inset: oklch(0.1913 0.0039 var(--base-hue));
+	--background: oklch(0.235 0.0056 var(--base-hue));
+	--background-muted: oklch(0.265 0.0073 var(--base-hue));
 	--foreground: oklch(0.9674 0.0013 var(--base-hue));
 	--foreground-muted: oklch(0.669 0.0107 var(--base-hue));
 	--accent: oklch(0.6996 0.181959 44.4414);
@@ -99,6 +99,15 @@ html {
 		0px 19px 8px -3px oklch(from var(--shadow-color) l c h / 0.012) inset,
 		0px 0px 0px 1px oklch(from var(--shadow-highlight-color) l c h / 0.051) inset,
 		0px -1px 0px 0px oklch(from var(--shadow-highlight-color) l c h / 0.122) inset,
+		0px 0px 0px 1px oklch(from var(--shadow-color) l c h / 0.071) inset,
+		0px 1px 0px 0px oklch(from var(--shadow-color) l c h / 0.039) inset;
+
+	--shadow-highlight-inset:
+		0px 1px 3px 0px oklch(from var(--shadow-color) l c h / 0.051) inset,
+		0px 5px 5px -1px oklch(from var(--shadow-color) l c h / 0.051) inset,
+		0px 11px 6px -2px oklch(from var(--shadow-color) l c h / 0.031) inset,
+		0px 19px 8px -3px oklch(from var(--shadow-color) l c h / 0.012) inset,
+		0px 0px 0px 1px oklch(from var(--shadow-highlight-color) l c h / 0.051) inset,
 		0px 0px 0px 1px oklch(from var(--shadow-color) l c h / 0.071) inset,
 		0px 1px 0px 0px oklch(from var(--shadow-color) l c h / 0.039) inset;
 
@@ -293,7 +302,7 @@ html {
 	overflow: hidden;
 	box-shadow:
 		var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
-		var(--tw-ring-shadow), var(--shadow-inset);
+		var(--tw-ring-shadow), var(--shadow-highlight-inset);
 }
 
 @utility inset-shadow {
