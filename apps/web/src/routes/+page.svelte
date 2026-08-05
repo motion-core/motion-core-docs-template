@@ -16,10 +16,10 @@
 	class="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-background p-8"
 >
 	<section
-		class="relative aspect-4/3 w-200 before:pointer-events-none before:absolute before:-top-px before:left-1/2 before:w-screen before:-translate-x-1/2 before:border-t before:border-dashed before:border-border before:content-[''] after:pointer-events-none after:absolute after:right-1/2 after:-bottom-px after:w-screen after:translate-x-1/2 after:border-t after:border-dashed after:border-border after:content-['']"
+		class="relative aspect-4/3 w-200 before:pointer-events-none before:absolute before:-top-px before:left-1/2 before:w-screen before:-translate-x-1/2 before:border-t before:border-dashed before:guide before:content-[''] after:pointer-events-none after:absolute after:right-1/2 after:-bottom-px after:w-screen after:translate-x-1/2 after:border-t after:border-dashed after:guide after:content-['']"
 	>
 		<div
-			class="relative flex h-full w-full flex-col items-center justify-center gap-4 p-10 text-center before:pointer-events-none before:absolute before:top-1/2 before:-left-px before:h-dvh before:-translate-y-1/2 before:border-l before:border-dashed before:border-border before:content-[''] after:pointer-events-none after:absolute after:top-1/2 after:-right-px after:h-dvh after:-translate-y-1/2 after:border-l after:border-dashed after:border-border after:content-['']"
+			class="relative flex h-full w-full flex-col items-center justify-center gap-4 p-10 text-center before:pointer-events-none before:absolute before:top-1/2 before:-left-px before:h-dvh before:-translate-y-1/2 before:border-l before:border-dashed before:guide before:content-[''] after:pointer-events-none after:absolute after:top-1/2 after:-right-px after:h-dvh after:-translate-y-1/2 after:border-l after:border-dashed after:guide after:content-['']"
 		>
 			<span
 				class="inline-flex text-accent [&_svg]:size-14 [&_svg]:fill-current md:[&_svg]:size-22"

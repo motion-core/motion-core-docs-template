@@ -223,11 +223,9 @@
 >
 	<div class="flex h-full flex-col rounded-md">
 		<div
-			class="relative flex min-h-96 flex-1 flex-col items-center justify-center rounded-md bg-background card"
+			class="relative flex min-h-96 flex-1 flex-col items-center justify-center overflow-hidden rounded-md bg-background card"
 		>
-			<div
-				class="group/preview relative flex h-full w-full flex-1 flex-col overflow-hidden rounded-md bg-background"
-			>
+			<div class="group/preview relative flex h-full w-full flex-1 flex-col">
 				<ScrollArea
 					mode="both"
 					id="component-preview-live"
@@ -249,7 +247,7 @@
 		>
 			{#if tabs.length}
 				<div
-					class="relative flex items-center bg-background text-sm after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border after:shadow-2xs after:shadow-white after:content-[''] dark:after:bg-background-inset dark:after:shadow-border"
+					class="relative flex items-center text-sm after:absolute after:inset-x-0 after:bottom-0 after:h-px after:guide-duotone after:content-['']"
 				>
 					<div
 						class="relative flex flex-1 items-center overflow-x-auto"

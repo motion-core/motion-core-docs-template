@@ -223,9 +223,7 @@
 						/>
 					{/if}
 				</div>
-				<hr
-					class="h-px border-0 bg-border shadow-2xs shadow-white dark:bg-black dark:shadow-border"
-				/>
+				<hr class="h-px border-0 guide-duotone" />
 			{/if}
 
 			<div class="flex-1">

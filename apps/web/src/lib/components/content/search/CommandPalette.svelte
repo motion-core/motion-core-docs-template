@@ -296,7 +296,7 @@
 				the palette input would compete with that selected-result treatment.
 			-->
 			<div
-				class="relative flex items-center px-3 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border after:shadow-2xs after:shadow-white after:content-[''] dark:after:bg-background-inset dark:after:shadow-border"
+				class="relative flex items-center px-3 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:guide-duotone after:content-['']"
 			>
 				<AppSearchIcon size={24} class="mr-2 text-foreground-muted/70" />
 				<input
@@ -368,7 +368,7 @@
 										use:registerResult={{ selected: isSelected, child: isChild }}
 									>
 										{#if isChild}
-											<div class={cn('absolute top-0 bottom-0 left-3 w-px bg-border')}></div>
+											<div class={cn('absolute top-0 bottom-0 left-3 w-px guide')}></div>
 										{/if}
 
 										<div class="flex w-full flex-col items-start gap-0.5">
@@ -414,7 +414,7 @@
 				</div>
 			</div>
 			<div
-				class="relative flex w-full flex-row items-center justify-start gap-2 rounded-b-lg bg-background p-2 after:absolute after:inset-x-0 after:top-0 after:h-px after:bg-border after:shadow-2xs after:shadow-white after:content-[''] dark:after:bg-background-inset dark:after:shadow-border"
+				class="relative flex w-full flex-row items-center justify-start gap-2 rounded-b-lg bg-background p-2 after:absolute after:inset-x-0 after:top-0 after:h-px after:guide-duotone after:content-['']"
 			>
 				<kbd
 					class="pointer-events-none inset-shadow relative hidden h-5 items-center gap-1 rounded-[calc(var(--radius-base)*1.5)] bg-background-inset px-1.5 font-mono text-[10px] font-medium text-foreground-muted/70 select-none sm:flex"

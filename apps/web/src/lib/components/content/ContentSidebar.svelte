@@ -383,7 +383,7 @@
 	{#if showBranding}
 		<a
 			href={resolve('/')}
-			class="focus-ring mb-4 flex items-center gap-2 rounded-sm p-4 pb-0 transition-[box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none lg:p-0"
+			class="focus-ring mb-4 flex items-center gap-2 rounded-sm p-4 pb-0 transition-shadow duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none lg:p-0"
 		>
 			<span
 				class="inline-flex shrink-0 items-center text-accent [&>svg]:size-6 [&>svg]:fill-current"
@@ -458,7 +458,7 @@
 						{#if groupIsActive}
 							<div data-sidebar-group-panel transition:groupSlide class="overflow-hidden">
 								<div
-									class="relative z-10 flex flex-col gap-0 pl-5 before:absolute before:top-0 before:bottom-0 before:left-3 before:w-px before:bg-border"
+									class="relative z-10 flex flex-col gap-0 pl-5 before:absolute before:top-0 before:bottom-0 before:left-3 before:w-px before:guide"
 								>
 									{#each item.items as child (child.slug)}
 										{@const href = contentHref(child.slug)}
