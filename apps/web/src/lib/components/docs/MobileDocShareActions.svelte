@@ -335,7 +335,7 @@
 					id={dropdownTriggerId}
 					type="button"
 					onclick={toggleDropdown}
-					class="{buttonClass} w-auto! px-2.5!"
+					class="{buttonClass}"
 					aria-label={pageActionsConfig.moreActionsAriaLabel}
 					aria-haspopup="menu"
 					aria-controls={dropdownId}
