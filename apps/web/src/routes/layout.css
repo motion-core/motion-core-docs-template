@@ -279,6 +279,7 @@ html {
 @utility guide {
 	border-color: var(--guide-ink);
 	background-color: var(--guide-ink);
+	background-clip: padding-box;
 }
 
 @utility guide-duotone {
